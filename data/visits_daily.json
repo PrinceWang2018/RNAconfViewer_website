@@ -40,5 +40,6 @@
 "2026-11-30": {"uniques":225,"requests":1570,"page_views":119,"countries":{"AU":23,"BD":4,"BE":614,"BR":7,"CH":2,"CN":8,"DE":46,"FR":5,"GB":66,"HK":9,"ID":12,"IN":11,"JP":8,"KR":5,"MA":4,"MX":4,"NL":146,"SE":9,"SG":89,"SI":6,"TH":2,"TW":1,"UA":1,"US":488}},
 "2026-12-01": {"uniques":204,"requests":2765,"page_views":137,"countries":{"AL":1,"BE":1712,"BR":16,"CA":7,"CH":1,"CN":10,"DE":51,"FI":1,"FR":457,"GB":55,"HK":10,"ID":6,"IE":1,"IN":6,"JP":3,"KR":5,"LT":171,"MX":2,"MY":1,"NL":11,"PL":17,"RO":1,"SE":29,"SG":27,"TW":3,"US":160,"VN":1}},
 "2026-12-02": {"uniques":196,"requests":4358,"page_views":172,"countries":{"BO":4,"BR":7,"CA":33,"CN":7,"DE":39,"DO":1,"FI":4,"FR":5,"GB":65,"HK":3054,"ID":4,"IE":3,"JP":7,"KR":12,"MA":2,"NL":696,"PL":194,"SG":77,"TW":3,"US":141}},
-"2026-12-03": {"uniques":10,"requests":331,"page_views":4,"countries":{"BR":3,"CN":1,"DE":1,"HK":2,"NL":317,"SG":2,"US":5}}
+"2026-12-03": {"uniques":137,"requests":967,"page_views":59,"countries":{"BE":3,"BO":2,"BR":15,"CN":21,"DE":53,"FI":14,"FR":1,"HK":7,"ID":2,"IN":1,"JP":2,"KR":281,"MA":2,"MX":3,"NL":319,"RU":15,"SG":47,"TH":5,"TW":3,"US":171}},
+"2026-12-04": {"uniques":34,"requests":73,"page_views":12,"countries":{"AU":3,"BE":1,"BR":4,"CN":2,"DE":9,"HK":2,"JP":5,"NL":4,"PL":6,"RU":8,"SG":2,"US":27}}
 }
