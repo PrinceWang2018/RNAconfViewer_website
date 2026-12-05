@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-04 04:17 UTC",
+ "updated": "2026-12-05 11:57 UTC",
  "visits": {
-  "total": 7104,
+  "total": 7319,
   "since": "2026-10-23",
-  "requests": 87905,
-  "page_views": 8594,
+  "requests": 91602,
+  "page_views": 8716,
   "monthly": [
    {
     "month": "2026-10",
@@ -16,29 +16,29 @@
    },
    {
     "month": "2026-12",
-    "count": 571
+    "count": 786
    }
   ],
   "countries": [
    {
     "code": "US",
-    "count": 1299,
-    "requests": 10723
+    "count": 1448,
+    "requests": 12336
    },
    {
     "code": "BE",
-    "count": 1071,
-    "requests": 10151
+    "count": 1123,
+    "requests": 11869
    },
    {
     "code": "NL",
-    "count": 708,
-    "requests": 6827
+    "count": 707,
+    "requests": 6831
    },
    {
     "code": "SG",
-    "count": 682,
-    "requests": 5253
+    "count": 691,
+    "requests": 5397
    },
    {
     "code": "CA",
@@ -48,42 +48,42 @@
    {
     "code": "HK",
     "count": 498,
-    "requests": 11213
+    "requests": 11228
    },
    {
     "code": "PL",
-    "count": 352,
-    "requests": 4304
+    "count": 350,
+    "requests": 4308
    },
    {
     "code": "DE",
-    "count": 286,
-    "requests": 2507
+    "count": 285,
+    "requests": 2524
    },
    {
     "code": "FR",
     "count": 217,
-    "requests": 2472
+    "requests": 2477
    },
    {
     "code": "GB",
-    "count": 209,
-    "requests": 1526
+    "count": 210,
+    "requests": 1535
    },
    {
     "code": "CN",
     "count": 167,
-    "requests": 1043
+    "requests": 1057
    },
    {
     "code": "TW",
     "count": 164,
-    "requests": 1063
+    "requests": 1065
    },
    {
     "code": "KR",
-    "count": 126,
-    "requests": 981
+    "count": 127,
+    "requests": 999
    },
    {
     "code": "CH",
@@ -92,23 +92,23 @@
    },
    {
     "code": "SE",
-    "count": 91,
-    "requests": 1009
-   },
-   {
-    "code": "JP",
-    "count": 87,
-    "requests": 1099
+    "count": 94,
+    "requests": 1029
    },
    {
     "code": "IN",
-    "count": 84,
-    "requests": 506
+    "count": 86,
+    "requests": 525
+   },
+   {
+    "code": "JP",
+    "count": 85,
+    "requests": 1103
    },
    {
     "code": "FI",
-    "count": 83,
-    "requests": 1002
+    "count": 84,
+    "requests": 1012
    },
    {
     "code": "RO",
@@ -117,13 +117,13 @@
    },
    {
     "code": "AU",
-    "count": 57,
+    "count": 56,
     "requests": 638
    },
    {
     "code": "BR",
-    "count": 55,
-    "requests": 387
+    "count": 54,
+    "requests": 393
    },
    {
     "code": "ID",
@@ -133,7 +133,7 @@
    {
     "code": "TH",
     "count": 17,
-    "requests": 108
+    "requests": 110
    },
    {
     "code": "LT",
@@ -142,13 +142,13 @@
    },
    {
     "code": "RU",
-    "count": 10,
-    "requests": 59
+    "count": 12,
+    "requests": 119
    },
    {
     "code": "IE",
     "count": 7,
-    "requests": 35
+    "requests": 41
    },
    {
     "code": "BD",
@@ -183,12 +183,12 @@
    {
     "code": "MX",
     "count": 3,
-    "requests": 19
+    "requests": 20
    },
    {
     "code": "BO",
     "count": 2,
-    "requests": 18
+    "requests": 20
    },
    {
     "code": "IT",
@@ -266,17 +266,17 @@
     "requests": 5
    },
    {
+    "code": "CL",
+    "count": 1,
+    "requests": 4
+   },
+   {
     "code": "CO",
     "count": 1,
     "requests": 3
    },
    {
     "code": "BS",
-    "count": 1,
-    "requests": 3
-   },
-   {
-    "code": "CL",
     "count": 1,
     "requests": 3
    },
@@ -302,6 +302,11 @@
    },
    {
     "code": "IL",
+    "count": 0,
+    "requests": 3
+   },
+   {
+    "code": "NZ",
     "count": 0,
     "requests": 3
    },
@@ -396,16 +401,16 @@
     "requests": 1
    }
   ],
-  "country_count": 74,
+  "country_count": 75,
   "source": "cloudflare"
  },
  "downloads": {
-  "total": 323,
+  "total": 330,
   "by_platform": {
-   "Linux": 133,
-   "Windows": 78,
-   "macOS (Apple Silicon)": 53,
-   "macOS (Intel)": 52,
+   "Linux": 137,
+   "Windows": 79,
+   "macOS (Apple Silicon)": 54,
+   "macOS (Intel)": 53,
    "Source code (Zenodo)": 7
   },
   "releases": [
@@ -414,32 +419,32 @@
     "name": "RCV v0.7.6",
     "date": "2026-11-21",
     "repo": "PrinceWang2018/RNAconfViewer_website",
-    "total": 50,
+    "total": 57,
     "assets": [
      {
       "name": "RCV-0.7.6-Linux-amd64.deb",
       "platform": "Linux",
-      "count": 13
+      "count": 15
      },
      {
       "name": "RCV-0.7.6-Linux-x86_64.rpm",
       "platform": "Linux",
-      "count": 11
+      "count": 13
      },
      {
       "name": "RCV-0.7.6-macOS-arm64.dmg",
       "platform": "macOS (Apple Silicon)",
-      "count": 9
+      "count": 10
      },
      {
       "name": "RCV-0.7.6-macOS-x86_64.dmg",
       "platform": "macOS (Intel)",
-      "count": 7
+      "count": 8
      },
      {
       "name": "RCV-0.7.6-Windows-x64-Setup.exe",
       "platform": "Windows",
-      "count": 10
+      "count": 11
      }
     ]
    },
@@ -615,7 +620,7 @@
    }
   ],
   "sources": {
-   "github": 316,
+   "github": 323,
    "zenodo": 7
   }
  },
@@ -787,6 +792,10 @@
   {
    "date": "2026-12-04",
    "total": 323
+  },
+  {
+   "date": "2026-12-05",
+   "total": 330
   }
  ]
 }
