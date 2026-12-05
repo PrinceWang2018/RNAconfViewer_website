@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- Written by scripts/build_site.py from site.src.html: edit that file and run the script. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About RCV – how it works, limitations, privacy, how to cite</title>
+<meta name="description" content="How RCV predicts RNA conformations from templates and physics without deep learning, its limitations, its privacy statement, how to cite it, and who develops it.">
+<meta name="author" content="Zixiang Wang">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.rnaconfviewer.com/about">
+<link rel="icon" href="/favicon.ico">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="RCV described for language models (llms.txt)">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCV: RNA Conformation Viewer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="About RCV – how it works, limitations, privacy, how to cite">
+<meta property="og:description" content="How RCV predicts RNA conformations from templates and physics without deep learning, its limitations, its privacy statement, how to cite it, and who develops it.">
+<meta property="og:url" content="https://www.rnaconfviewer.com/about">
+<meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About RCV – how it works, limitations, privacy, how to cite">
+<meta name="twitter:description" content="How RCV predicts RNA conformations from templates and physics without deep learning, its limitations, its privacy statement, how to cite it, and who develops it.">
+<meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "AboutPage",
+   "@id": "https://www.rnaconfviewer.com/about#webpage",
+   "url": "https://www.rnaconfviewer.com/about",
+   "name": "About RCV – how it works, limitations, privacy, how to cite",
+   "description": "How RCV predicts RNA conformations from templates and physics without deep learning, its limitations, its privacy statement, how to cite it, and who develops it.",
+   "isPartOf": {
+    "@id": "https://www.rnaconfviewer.com/#website"
+   },
+   "about": {
+    "@id": "https://www.rnaconfviewer.com/#software"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.rnaconfviewer.com/images/rcv_social.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "RCV",
+     "item": "https://www.rnaconfviewer.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "About",
+     "item": "https://www.rnaconfviewer.com/about"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.rnaconfviewer.com/#software",
+   "name": "RCV",
+   "alternateName": [
+    "RNA Conformation Viewer",
+    "RCV: RNA Conformation Viewer",
+    "RNAconformer",
+    "RNAconfSwitch",
+    "RNAconformer Viewer"
+   ],
+   "url": "https://www.rnaconfviewer.com/",
+   "applicationCategory": "Science",
+   "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
+   "softwareVersion": "0.7.7",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.rnaconfviewer.com/#website",
+   "url": "https://www.rnaconfviewer.com/",
+   "name": "RCV: RNA Conformation Viewer",
+   "alternateName": [
+    "RCV",
+    "RNA Conformation Viewer"
+   ],
+   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.rnaconfviewer.com/#developer"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.rnaconfviewer.com/#developer",
+   "name": "Zixiang Wang",
+   "url": "https://github.com/PrinceWang2018"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="images/icon.svg" alt="">
+      <span><span class="name">RCV</span><span class="sub">RNA Conformation Viewer</span></span>
+    </a>
+    <div class="ext">
+      <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://github.com/PrinceWang2018/RCV/issues">Report an Issue</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/download">Download</a></li>
+    <li><a href="/install">Install</a></li>
+    <li><a href="/tutorial">Tutorial</a></li>
+    <li><a href="/benchmark">Benchmark</a></li>
+    <li><a href="/releases">Release Notes</a></li>
+    <li><a href="/plugins">Plugins</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <li><a href="/about" class="active" aria-current="page">About</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/statistics">Statistics</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="about" class="page active">
+  <h1 class="page-title">About</h1>
+  <p>RCV (RNA Conformation Viewer) predicts, explores and presents the conformations of an RNA. Many RNAs do not
+  have a single structure but switch between several; RCV is built to look at these ensembles as a whole rather
+  than at one model at a time.</p>
+
+  <h3>How it works</h3>
+  <p>The <em>rnafold3d</em> engine combines physics with known structures and does not use deep learning:</p>
+<pre><code>sequence ─► template search in 3,964 PDB RNA chains (built in, 21.5 MB)
+         ─► secondary-structure hypotheses: template base pairs + ViennaRNA MFE and suboptimals
+         ─► rigid all-atom A-form stems (calibrated geometry)
+         ─► fold-tree search in torsion space (template and junction-shape restraints)
+         ─► loop closure in the template's shape, clash relief
+         ─► all-atom refinement onto the template
+         ─► independent all-atom validation
+         ─► ranked, structurally distinct ensemble</code></pre>
+  <p>Predictions run on your CPU cores and the 3D view is rendered on your GPU. No data leave your computer.
+  Runs are deterministic for a given seed and version.</p>
+
+  <h3 id="limitations">Limitations</h3>
+  <ul>
+    <li>Without a related experimental structure, accuracy is good for hairpins and small motifs (about 2–4 Å)
+        but limited for large multi-branched RNAs.</li>
+    <li>Switch and pathway analyses are at the secondary-structure level (ViennaRNA); 3D energies are model
+        scores, not free energies, and the mechanism morph illustrates the analysed mechanism rather than
+        simulating a trajectory.</li>
+    <li>Non-canonical base-pair annotation and multi-chain complexes are not yet supported.</li>
+  </ul>
+  <p>Benchmark details: <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/V2_STATUS.md">engine status and benchmark</a>.</p>
+
+  <h3 id="privacy">Privacy</h3>
+  <p>RCV collects no personal data and has no telemetry, account or advertising. Sequences, structures, predictions
+  and settings stay on your computer. RCV connects to the internet only when you ask it to: <i>Fetch from the
+  PDB</i> downloads an entry from the RCSB PDB, and links you click (this website, the user guide online) open in
+  your browser. If you run your own AlphaFold&nbsp;3 installation from RCV, it runs on your computer too.</p>
+  <p class="muted">This website counts visitors from the daily totals of Cloudflare, which serves it (no cookies,
+  no tracking script, no personal data). Feedback sent from the <a href="/feedback">Feedback</a> page is stored with the country, the
+  browser name and a salted hash of the IP address (to stop abuse), and is used only to read and answer it; an
+  email address is optional and used only to reply.</p>
+
+  <h3 id="cite">How to cite</h3>
+  <p><a href="https://zenodo.org/records/24862270"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.24862270" style="vertical-align:middle"></a></p>
+  <p>If you use RCV in your work, please cite:</p>
+  <pre><code>Wang Z. RCV: RNA Conformation Viewer, version 0.7.7 (2026). Zenodo.
+https://zenodo.org/records/24862270</code></pre>
+  <p>
+    <a class="btn" href="cite/RCV.bib" download="RCV.bib">Download citation (BibTeX)</a>&nbsp;
+    <a class="btn secondary" href="cite/RCV.ris" download="RCV.ris">RIS (EndNote, Zotero, Mendeley)</a>
+  </p>
+  <p class="muted">This is the Zenodo record of version 0.7.7 (DOI 10.5281/zenodo.24862270). Every version has its own record; all of them are listed there under <i>Versions</i>.</p>
+  <p>Please also cite ViennaRNA when you use predictions from sequence:<br>
+  Lorenz R. et al. ViennaRNA Package 2.0. <i>Algorithms for Molecular Biology</i> 6, 26 (2011).</p>
+  <p class="muted">The methods text generated by RCV (<i>Export &rsaquo; Methods text</i>) includes the exact versions and parameters of each run.</p>
+
+  <h3>Developer</h3>
+  <p>RCV is developed by Zixiang Wang.</p>
+
+  <h3>Acknowledgements</h3>
+  <p>RCV uses <a href="https://www.tbi.univie.ac.at/RNA/">ViennaRNA</a>, <a href="https://numpy.org/">NumPy</a>,
+  <a href="https://scipy.org/">SciPy</a>, <a href="https://threejs.org/">three.js</a> and
+  <a href="https://pywebview.flowrl.com/">pywebview</a>. Benchmark structures are from the
+  <a href="https://www.rcsb.org/">RCSB Protein Data Bank</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Zixiang Wang. RCV is free software under the GPL-3.0 license.</span>
+    <span style="flex:1"></span>
+    <span id="footer-stats" hidden><a href="/statistics"><span data-stat="visits"></span> visitors<span hidden> &middot;
+      <span data-stat="downloads"></span> downloads</span></a> &middot; </span>
+    <span><a href="https://github.com/PrinceWang2018/RCV">GitHub</a> &middot; <a href="/contact">Contact</a></span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

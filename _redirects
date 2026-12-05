@@ -1,3 +1,47 @@
+# Other spellings of the page addresses. Cloudflare would forward them with a temporary redirect (307), which
+# search engines keep re-checking and report as "Page with redirect"; a permanent one (301) tells them that the
+# address in rel=canonical and sitemap.xml is the only one. Fixed addresses come before the rules with
+# placeholders. Tested with `wrangler dev`: no loop, "/" and "/guide/" are served directly. The list follows the
+# pages of the website and is written by scripts/build_site.py.
+# pages:begin (written by scripts/build_site.py; do not edit)
+/index.html             /                   301
+/index                  /                   301
+/download.html          /download           301
+/download/              /download           301
+/install.html           /install            301
+/install/               /install            301
+/tutorial.html          /tutorial           301
+/tutorial/              /tutorial           301
+/benchmark.html         /benchmark          301
+/benchmark/             /benchmark          301
+/releases.html          /releases           301
+/releases/              /releases           301
+/plugins.html           /plugins            301
+/plugins/               /plugins            301
+/faq.html               /faq                301
+/faq/                   /faq                301
+/about.html             /about              301
+/about/                 /about              301
+/contact.html           /contact            301
+/contact/               /contact            301
+/feedback.html          /feedback           301
+/feedback/              /feedback           301
+/statistics.html        /statistics         301
+/statistics/            /statistics         301
+/guide                  /guide/             301
+/guide/index.html       /guide/             301
+/guide/index            /guide/             301
+/guide/plugins.html     /guide/plugins      301
+/guide/plugins/         /guide/plugins      301
+/guide/changelog.html   /guide/changelog    301
+/guide/changelog/       /guide/changelog    301
+# pages:end
+
+# Microsoft Store page of RCV ("RNA Conformation Viewer", Store ID 9MXR72RKWS7Q). The website links to the listing
+# directly; the READMEs and older copies of the user guide link to https://www.rnaconfviewer.com/store, which
+# forwards here. Without hl/gl the Store page opens in the visitor's own language and market.
+/store                  https://apps.microsoft.com/detail/9mxr72rkws7q  302
+
 # Download addresses of www.rnaconfviewer.com (Cloudflare Pages reads this file; it is not served).
 #
 # Cloudflare Pages serves at most 25 MiB per file and the RCV installers are larger (Windows ~41 MiB), so the
@@ -8,8 +52,3 @@
 #   https://www.rnaconfviewer.com/download/RCV-0.6.0-Windows-x64-Setup.exe          (newest release)
 /download/:file         https://github.com/PrinceWang2018/RNAconfViewer_website/releases/latest/download/:file  302
 /download/:tag/:file    https://github.com/PrinceWang2018/RNAconfViewer_website/releases/download/:tag/:file    302
-
-# Microsoft Store page of RCV ("RNA Conformation Viewer", Store ID 9MXR72RKWS7Q). The website links to the listing
-# directly; the READMEs and older copies of the user guide link to https://www.rnaconfviewer.com/store, which
-# forwards here. Without hl/gl the Store page opens in the visitor's own language and market.
-/store                  https://apps.microsoft.com/detail/9mxr72rkws7q  302

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- Written by scripts/build_site.py from site.src.html: edit that file and run the script. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCV plugins – extend the RNA Conformation Viewer</title>
+<meta name="description" content="Extend RCV with plugins: interface plugins in JavaScript and analysis plugins in Python that add menu commands, panels and metrics. Where to put them and how to write one.">
+<meta name="author" content="Zixiang Wang">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.rnaconfviewer.com/plugins">
+<link rel="icon" href="/favicon.ico">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="RCV described for language models (llms.txt)">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCV: RNA Conformation Viewer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="RCV plugins – extend the RNA Conformation Viewer">
+<meta property="og:description" content="Extend RCV with plugins: interface plugins in JavaScript and analysis plugins in Python that add menu commands, panels and metrics. Where to put them and how to write one.">
+<meta property="og:url" content="https://www.rnaconfviewer.com/plugins">
+<meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RCV plugins – extend the RNA Conformation Viewer">
+<meta name="twitter:description" content="Extend RCV with plugins: interface plugins in JavaScript and analysis plugins in Python that add menu commands, panels and metrics. Where to put them and how to write one.">
+<meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.rnaconfviewer.com/plugins#webpage",
+   "url": "https://www.rnaconfviewer.com/plugins",
+   "name": "RCV plugins – extend the RNA Conformation Viewer",
+   "description": "Extend RCV with plugins: interface plugins in JavaScript and analysis plugins in Python that add menu commands, panels and metrics. Where to put them and how to write one.",
+   "isPartOf": {
+    "@id": "https://www.rnaconfviewer.com/#website"
+   },
+   "about": {
+    "@id": "https://www.rnaconfviewer.com/#software"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.rnaconfviewer.com/images/rcv_social.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "RCV",
+     "item": "https://www.rnaconfviewer.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Plugins",
+     "item": "https://www.rnaconfviewer.com/plugins"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.rnaconfviewer.com/#software",
+   "name": "RCV",
+   "alternateName": [
+    "RNA Conformation Viewer",
+    "RCV: RNA Conformation Viewer",
+    "RNAconformer",
+    "RNAconfSwitch",
+    "RNAconformer Viewer"
+   ],
+   "url": "https://www.rnaconfviewer.com/",
+   "applicationCategory": "Science",
+   "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
+   "softwareVersion": "0.7.7",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.rnaconfviewer.com/#website",
+   "url": "https://www.rnaconfviewer.com/",
+   "name": "RCV: RNA Conformation Viewer",
+   "alternateName": [
+    "RCV",
+    "RNA Conformation Viewer"
+   ],
+   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.rnaconfviewer.com/#developer"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.rnaconfviewer.com/#developer",
+   "name": "Zixiang Wang",
+   "url": "https://github.com/PrinceWang2018"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="images/icon.svg" alt="">
+      <span><span class="name">RCV</span><span class="sub">RNA Conformation Viewer</span></span>
+    </a>
+    <div class="ext">
+      <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://github.com/PrinceWang2018/RCV/issues">Report an Issue</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/download">Download</a></li>
+    <li><a href="/install">Install</a></li>
+    <li><a href="/tutorial">Tutorial</a></li>
+    <li><a href="/benchmark">Benchmark</a></li>
+    <li><a href="/releases">Release Notes</a></li>
+    <li><a href="/plugins" class="active" aria-current="page">Plugins</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/statistics">Statistics</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="plugins" class="page active">
+  <h1 class="page-title">Plugins</h1>
+  <p>RCV can be extended with two kinds of plugins. Place the plugin file in the <code>plugins</code> folder of
+  the RCV user data folder and restart RCV. Plugins appear in the <i>Plugins</i> menu, as tabs in the right
+  panel, or as new metrics in the energy panel.</p>
+
+  <table>
+    <tr><th style="width:24%">System</th><th>Plugin folder</th></tr>
+    <tr><td>Windows</td><td><code>%APPDATA%\RCV\plugins</code></td></tr>
+    <tr><td>macOS</td><td><code>~/Library/Application Support/RCV/plugins</code></td></tr>
+    <tr><td>Linux</td><td><code>~/.local/share/rcv/plugins</code></td></tr>
+  </table>
+
+  <div class="note">Plugins run with your user rights. Install only plugins from sources you trust.</div>
+
+  <h3>Available plugins</h3>
+  <table>
+    <tr><th style="width:24%">Plugin</th><th style="width:12%">Type</th><th>Description</th></tr>
+    <tr><td>Distance tracker</td><td>Built-in</td><td>Measure distances between residues and follow them across conformations; each distance becomes a metric.</td></tr>
+    <tr><td>Similarity matrix</td><td>Built-in</td><td>Pairwise RMSD matrix of all conformations in the ensemble.</td></tr>
+    <tr><td><a href="https://github.com/PrinceWang2018/RCV/blob/master/examples/viewer_plugins/tertiary_contacts.py">Tertiary contacts</a></td><td>Python</td><td>Counts tertiary contacts and the 5′–3′ end distance for each conformation. Example plugin.</td></tr>
+  </table>
+  <p>Have you written a plugin that others could use? Tell us on the <a href="/feedback">Feedback</a> page
+  and we will list it here.</p>
+
+  <h3>Writing an interface plugin (JavaScript)</h3>
+  <p>An interface plugin is an ES module whose default export has an <code>activate(api)</code> function.
+  The API gives read-only access to the current ensemble and selection, events (<code>ensemble</code>,
+  <code>conformation</code>, <code>morph</code>, <code>selection</code>, &hellip;), panels, menu items,
+  overlays, colour schemes and metrics.</p>
+<pre><code>// my-plugin.js
+export default {
+  id: 'my-plugin',
+  name: 'My plugin',
+  version: '1.0',
+  description: 'Short description shown in the Plugins menu.',
+  activate(api) {
+    api.metrics.register({
+      key: 'n_residues', label: 'Residues', unit: '', lower_is_better: null,
+      description: 'Number of residues (example).',
+      compute: (ens, k) =&gt; ens.residues.length,
+    });
+  },
+};</code></pre>
+
+  <h3>Writing an analysis plugin (Python)</h3>
+  <p>An analysis plugin defines a <code>PLUGIN</code> dictionary and a <code>compute(sequence, residues)</code>
+  function that returns one value per metric. <code>residues</code> is a list (5′ to 3′) of
+  <code>{atom_name: xyz}</code> dictionaries after superposition.</p>
+<pre><code># end_distance.py
+import numpy as np
+
+PLUGIN = {
+    'id': 'end_distance',
+    'name': 'End distance',
+    'metrics': [{'key': 'end_to_end', 'label': "5'-3' distance", 'unit': 'Å',
+                 'lower_is_better': None, 'description': "C4'-C4' distance of the chain ends."}],
+}
+
+def compute(sequence, residues):
+    a, b = residues[0].get("C4'"), residues[-1].get("C4'")
+    if a is None or b is None:
+        return {'end_to_end': None}
+    return {'end_to_end': round(float(np.linalg.norm(a - b)), 2)}</code></pre>
+  <p>The plugin API is version 3 (RCV 0.6 added console commands, annotations, the active palette, surface and
+  transparency control and chart export; 0.6.1 added per-ensemble metrics and plugin state saved in
+  <code>.rcv</code> files); plugins written for versions 1 and 2 keep working. The complete
+  <a href="guide/plugins">plugin developer guide</a> explains everything; the built-in plugins in
+  <a href="https://github.com/PrinceWang2018/RCV/tree/master/src/rcv/static/plugins"><code>src/rcv/static/plugins</code></a>
+  are complete examples.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Zixiang Wang. RCV is free software under the GPL-3.0 license.</span>
+    <span style="flex:1"></span>
+    <span id="footer-stats" hidden><a href="/statistics"><span data-stat="visits"></span> visitors<span hidden> &middot;
+      <span data-stat="downloads"></span> downloads</span></a> &middot; </span>
+    <span><a href="https://github.com/PrinceWang2018/RCV">GitHub</a> &middot; <a href="/contact">Contact</a></span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

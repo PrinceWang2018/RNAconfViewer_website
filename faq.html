@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<!-- Written by scripts/build_site.py from site.src.html: edit that file and run the script. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCV FAQ – questions about the RNA Conformation Viewer</title>
+<meta name="description" content="Answers to common questions about RCV: whether it is free, which systems it runs on, whether it needs a GPU, how accurate it is, how it differs from AlphaFold 3, file formats, privacy, citation and updates.">
+<meta name="author" content="Zixiang Wang">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.rnaconfviewer.com/faq">
+<link rel="icon" href="/favicon.ico">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="RCV described for language models (llms.txt)">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCV: RNA Conformation Viewer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="RCV FAQ – questions about the RNA Conformation Viewer">
+<meta property="og:description" content="Answers to common questions about RCV: whether it is free, which systems it runs on, whether it needs a GPU, how accurate it is, how it differs from AlphaFold 3, file formats, privacy, citation and updates.">
+<meta property="og:url" content="https://www.rnaconfviewer.com/faq">
+<meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RCV FAQ – questions about the RNA Conformation Viewer">
+<meta name="twitter:description" content="Answers to common questions about RCV: whether it is free, which systems it runs on, whether it needs a GPU, how accurate it is, how it differs from AlphaFold 3, file formats, privacy, citation and updates.">
+<meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.rnaconfviewer.com/faq#webpage",
+   "url": "https://www.rnaconfviewer.com/faq",
+   "name": "RCV FAQ – questions about the RNA Conformation Viewer",
+   "description": "Answers to common questions about RCV: whether it is free, which systems it runs on, whether it needs a GPU, how accurate it is, how it differs from AlphaFold 3, file formats, privacy, citation and updates.",
+   "isPartOf": {
+    "@id": "https://www.rnaconfviewer.com/#website"
+   },
+   "about": {
+    "@id": "https://www.rnaconfviewer.com/#software"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.rnaconfviewer.com/images/rcv_social.png"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is RCV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts the 3D conformations an RNA can adopt, shows how it switches between them, and turns the result into publication-ready figures. Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer are in one program for Linux, Windows and macOS."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is RCV free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. RCV is open-source software under the GPL-3.0 license, and its source code is on GitHub. There is no paid version, no account and no registration."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which operating systems does RCV run on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "64-bit Linux (a .deb for Debian, Ubuntu and Linux Mint, an .rpm for Fedora, RHEL and openSUSE), Windows 10 and 11 (from the Microsoft Store or with a Setup.exe) and macOS 14 or later (Apple Silicon and Intel). It needs 2 processor cores and 4 GB of memory; 8 cores and 16 GB are recommended."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a GPU, a server or an internet connection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Predictions run on the CPU cores of your own computer; the RNAs of the CASP16 benchmark took 1 to 8 minutes each on a laptop, with at most 1.3 GB of memory. The installers contain everything, including the 3,964 experimental RNA chains used as templates. RCV connects to the internet only when you ask it to fetch an entry from the PDB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How accurate are the predictions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On the 15 single-chain RNA targets of the CASP16 blind test, the first model of RCV 0.7.7 has a mean TM-score of 0.50; AlphaFold 3 has 0.48, the trRosettaRNA server 0.49, and the expert groups Vfold and GuangzhouRNA 0.53. All were scored the same way, with US-align. Without a related experimental structure, accuracy is good for hairpins and small motifs and limited for large multi-branched RNAs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is RCV different from AlphaFold 3?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RCV does not use deep learning: it builds models on related experimental structures where they exist and by a physics-based search where they do not. It returns an ensemble of distinct conformations and analyses how the RNA switches between them, and it runs on a laptop without a GPU. AlphaFold 3 is not included in RCV, but RCV opens AlphaFold Server results as ensembles and can start your own AlphaFold 3 installation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which files can RCV open and export?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RCV opens PDB and mmCIF files, multi-model (NMR) files, AlphaFold Server results and its own .rcv files, and predicts from a sequence given as plain text or FASTA. It exports images (PNG, TIFF, PDF), figure panels, plots, videos (MP4, WebM), an interactive HTML page and a methods paragraph."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can RCV predict RNAs with modified nucleotides?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. 97 modifications, among them m6A, pseudouridine, inosine, 2′-O-methyl, LNA and phosphorothioate, can be used in the 2D and 3D prediction. This is marked as an experimental feature."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can RCV predict complexes of several chains?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. RCV predicts one RNA chain at a time; multi-chain complexes are not yet supported."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do my sequences and structures leave my computer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. RCV collects no personal data and has no telemetry or account. Sequences, structures, predictions and settings stay on your computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I cite RCV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The citation with its DOI, and BibTeX and RIS files, are under How to cite. Please also cite ViennaRNA when you use predictions from sequence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows or macOS shows a security warning when I install RCV. What should I do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Windows Setup.exe is not code-signed yet: if SmartScreen shows a warning, choose More info and then Run anyway, or install RCV from the Microsoft Store, where no warning appears. On macOS, right-click RCV the first time and choose Open, because the app is not yet notarised by Apple."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I update RCV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Microsoft Store keeps the Store version up to date. For the other installers, download the new version and install it over the old one; projects, settings and plugins are kept. RCV itself does not check for updates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do I get help or report a problem?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The user guide and the tutorial describe every function. Bugs and questions go to GitHub Issues; comments and suggestions to the Feedback page."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "RCV",
+     "item": "https://www.rnaconfviewer.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "FAQ",
+     "item": "https://www.rnaconfviewer.com/faq"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.rnaconfviewer.com/#software",
+   "name": "RCV",
+   "alternateName": [
+    "RNA Conformation Viewer",
+    "RCV: RNA Conformation Viewer",
+    "RNAconformer",
+    "RNAconfSwitch",
+    "RNAconformer Viewer"
+   ],
+   "url": "https://www.rnaconfviewer.com/",
+   "applicationCategory": "Science",
+   "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
+   "softwareVersion": "0.7.7",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.rnaconfviewer.com/#website",
+   "url": "https://www.rnaconfviewer.com/",
+   "name": "RCV: RNA Conformation Viewer",
+   "alternateName": [
+    "RCV",
+    "RNA Conformation Viewer"
+   ],
+   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.rnaconfviewer.com/#developer"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.rnaconfviewer.com/#developer",
+   "name": "Zixiang Wang",
+   "url": "https://github.com/PrinceWang2018"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="images/icon.svg" alt="">
+      <span><span class="name">RCV</span><span class="sub">RNA Conformation Viewer</span></span>
+    </a>
+    <div class="ext">
+      <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://github.com/PrinceWang2018/RCV/issues">Report an Issue</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/download">Download</a></li>
+    <li><a href="/install">Install</a></li>
+    <li><a href="/tutorial">Tutorial</a></li>
+    <li><a href="/benchmark">Benchmark</a></li>
+    <li><a href="/releases">Release Notes</a></li>
+    <li><a href="/plugins">Plugins</a></li>
+    <li><a href="/faq" class="active" aria-current="page">FAQ</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/statistics">Statistics</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="faq" class="page active">
+  <h1 class="page-title">Frequently asked questions</h1>
+
+  <h3 id="q-what">What is RCV?</h3>
+  <div class="answer"><p>RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts
+  the 3D conformations an RNA can adopt, shows how it switches between them, and turns the result into
+  publication-ready figures. Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer
+  are in one program for Linux, Windows and macOS.</p></div>
+
+  <h3 id="q-free">Is RCV free?</h3>
+  <div class="answer"><p>Yes. RCV is open-source software under the GPL-3.0 license, and its source code is on
+  <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>. There is no paid version, no account and no
+  registration. <span class="see"><a href="/download">Download</a></span></p></div>
+
+  <h3 id="q-systems">Which operating systems does RCV run on?</h3>
+  <div class="answer"><p>64-bit Linux (a <code>.deb</code> for Debian, Ubuntu and Linux Mint, an <code>.rpm</code>
+  for Fedora, RHEL and openSUSE), Windows 10 and 11 (from the Microsoft Store or with a Setup.exe) and macOS 14 or
+  later (Apple Silicon and Intel). It needs 2 processor cores and 4 GB of memory; 8 cores and 16 GB are
+  recommended. <span class="see"><a href="/download">Download</a> &middot; <a href="/install">Install</a></span></p></div>
+
+  <h3 id="q-gpu">Do I need a GPU, a server or an internet connection?</h3>
+  <div class="answer"><p>No. Predictions run on the CPU cores of your own computer; the RNAs of the CASP16
+  benchmark took 1 to 8 minutes each on a laptop, with at most 1.3 GB of memory. The installers contain
+  everything, including the 3,964 experimental RNA chains used as templates. RCV connects to the internet only
+  when you ask it to fetch an entry from the PDB.</p></div>
+
+  <h3 id="q-accuracy">How accurate are the predictions?</h3>
+  <div class="answer"><p>On the 15 single-chain RNA targets of the CASP16 blind test, the first model of RCV 0.7.7
+  has a mean TM-score of 0.50; AlphaFold 3 has 0.48, the trRosettaRNA server 0.49, and the expert groups Vfold and
+  GuangzhouRNA 0.53. All were scored the same way, with US-align. Without a related experimental structure,
+  accuracy is good for hairpins and small motifs and limited for large multi-branched RNAs.
+  <span class="see"><a href="/benchmark">Benchmark</a></span></p></div>
+
+  <h3 id="q-alphafold">How is RCV different from AlphaFold 3?</h3>
+  <div class="answer"><p>RCV does not use deep learning: it builds models on related experimental structures
+  where they exist and by a physics-based search where they do not. It returns an ensemble of distinct
+  conformations and analyses how the RNA switches between them, and it runs on a laptop without a GPU.
+  AlphaFold 3 is not included in RCV, but RCV opens AlphaFold Server results as ensembles and can start your own
+  AlphaFold 3 installation. <span class="see"><a href="/tutorial#t-af3">AlphaFold 3 in RCV</a></span></p></div>
+
+  <h3 id="q-files">Which files can RCV open and export?</h3>
+  <div class="answer"><p>RCV opens PDB and mmCIF files, multi-model (NMR) files, AlphaFold Server results and its
+  own <code>.rcv</code> files, and predicts from a sequence given as plain text or FASTA. It exports images (PNG,
+  TIFF, PDF), figure panels, plots, videos (MP4, WebM), an interactive HTML page and a methods paragraph.
+  <span class="see"><a href="/tutorial#t-open">Open your own structures</a> &middot; <a href="/tutorial#t-export">Publication output</a></span></p></div>
+
+  <h3 id="q-modified">Can RCV predict RNAs with modified nucleotides?</h3>
+  <div class="answer"><p>Yes. 97 modifications, among them m6A, pseudouridine, inosine, 2&prime;-O-methyl, LNA
+  and phosphorothioate, can be used in the 2D and 3D prediction. This is marked as an experimental feature.
+  <span class="see"><a href="/tutorial#t-mods">Modified nucleotides</a></span></p></div>
+
+  <h3 id="q-complexes">Can RCV predict complexes of several chains?</h3>
+  <div class="answer"><p>Not yet. RCV predicts one RNA chain at a time; multi-chain complexes are not yet
+  supported. <span class="see"><a href="/about#limitations">Limitations</a></span></p></div>
+
+  <h3 id="q-privacy">Do my sequences and structures leave my computer?</h3>
+  <div class="answer"><p>No. RCV collects no personal data and has no telemetry or account. Sequences,
+  structures, predictions and settings stay on your computer. <span class="see"><a href="/about#privacy">Privacy</a></span></p></div>
+
+  <h3 id="q-cite">How do I cite RCV?</h3>
+  <div class="answer"><p>The citation with its DOI, and BibTeX and RIS files, are under
+  <a href="/about#cite">How to cite</a>. Please also cite ViennaRNA when you use predictions from sequence.</p></div>
+
+  <h3 id="q-warning">Windows or macOS shows a security warning when I install RCV. What should I do?</h3>
+  <div class="answer"><p>The Windows Setup.exe is not code-signed yet: if SmartScreen shows a warning, choose
+  <i>More info</i> and then <i>Run anyway</i>, or install RCV from the Microsoft Store, where no warning appears.
+  On macOS, right-click RCV the first time and choose <i>Open</i>, because the app is not yet notarised by Apple.
+  <span class="see"><a href="/install">Install</a></span></p></div>
+
+  <h3 id="q-update">How do I update RCV?</h3>
+  <div class="answer"><p>The Microsoft Store keeps the Store version up to date. For the other installers,
+  download the new version and install it over the old one; projects, settings and plugins are kept. RCV itself
+  does not check for updates. <span class="see"><a href="/releases">Release notes</a></span></p></div>
+
+  <h3 id="q-help">Where do I get help or report a problem?</h3>
+  <div class="answer"><p>The <a href="guide/">user guide</a> and the <a href="/tutorial">tutorial</a> describe
+  every function. Bugs and questions go to
+  <a href="https://github.com/PrinceWang2018/RCV/issues">GitHub Issues</a>; comments and suggestions to the
+  <a href="/feedback">Feedback</a> page.</p></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Zixiang Wang. RCV is free software under the GPL-3.0 license.</span>
+    <span style="flex:1"></span>
+    <span id="footer-stats" hidden><a href="/statistics"><span data-stat="visits"></span> visitors<span hidden> &middot;
+      <span data-stat="downloads"></span> downloads</span></a> &middot; </span>
+    <span><a href="https://github.com/PrinceWang2018/RCV">GitHub</a> &middot; <a href="/contact">Contact</a></span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

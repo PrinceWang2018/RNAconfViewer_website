@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<!-- Written by scripts/build_site.py from site.src.html: edit that file and run the script. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCV release notes – what is new in each version</title>
+<meta name="description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.">
+<meta name="author" content="Zixiang Wang">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.rnaconfviewer.com/releases">
+<link rel="icon" href="/favicon.ico">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="RCV described for language models (llms.txt)">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCV: RNA Conformation Viewer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="RCV release notes – what is new in each version">
+<meta property="og:description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.">
+<meta property="og:url" content="https://www.rnaconfviewer.com/releases">
+<meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RCV release notes – what is new in each version">
+<meta name="twitter:description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.">
+<meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.rnaconfviewer.com/releases#webpage",
+   "url": "https://www.rnaconfviewer.com/releases",
+   "name": "RCV release notes – what is new in each version",
+   "description": "What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.",
+   "isPartOf": {
+    "@id": "https://www.rnaconfviewer.com/#website"
+   },
+   "about": {
+    "@id": "https://www.rnaconfviewer.com/#software"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.rnaconfviewer.com/images/rcv_social.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "RCV",
+     "item": "https://www.rnaconfviewer.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Release Notes",
+     "item": "https://www.rnaconfviewer.com/releases"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.rnaconfviewer.com/#software",
+   "name": "RCV",
+   "alternateName": [
+    "RNA Conformation Viewer",
+    "RCV: RNA Conformation Viewer",
+    "RNAconformer",
+    "RNAconfSwitch",
+    "RNAconformer Viewer"
+   ],
+   "url": "https://www.rnaconfviewer.com/",
+   "applicationCategory": "Science",
+   "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
+   "softwareVersion": "0.7.7",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.rnaconfviewer.com/#website",
+   "url": "https://www.rnaconfviewer.com/",
+   "name": "RCV: RNA Conformation Viewer",
+   "alternateName": [
+    "RCV",
+    "RNA Conformation Viewer"
+   ],
+   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.rnaconfviewer.com/#developer"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.rnaconfviewer.com/#developer",
+   "name": "Zixiang Wang",
+   "url": "https://github.com/PrinceWang2018"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="images/icon.svg" alt="">
+      <span><span class="name">RCV</span><span class="sub">RNA Conformation Viewer</span></span>
+    </a>
+    <div class="ext">
+      <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://github.com/PrinceWang2018/RCV/issues">Report an Issue</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/download">Download</a></li>
+    <li><a href="/install">Install</a></li>
+    <li><a href="/tutorial">Tutorial</a></li>
+    <li><a href="/benchmark">Benchmark</a></li>
+    <li><a href="/releases" class="active" aria-current="page">Release Notes</a></li>
+    <li><a href="/plugins">Plugins</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/statistics">Statistics</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="releases" class="page active">
+  <h1 class="page-title">Release Notes</h1>
+
+  <h3>RCV 0.7.7 &mdash; 5 December 2026</h3>
+  <p>What the CASP17 results showed about templates, taken into the prediction; structure files that open with a
+  double-click; base pairing as the default colouring; a new interface theme.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>A template in another order.</b> When the parts of a known structure follow in another order in your
+        sequence (a circularly permuted construct, a domain moved along the chain), RCV now uses the whole
+        template and places the parts against each other as in it. On 13 library RNAs permuted in silico the
+        TM-score of the first model rose from 0.38 to 0.68 (12 better, none worse); on the permuted group&nbsp;I
+        intron of CASP17 from 0.44 to 0.80 (<a href="/benchmark">benchmark</a>).</li>
+    <li><b>Remote relatives aligned by their helices.</b> A relative that sequence alone does not prove is
+        aligned in several segments, and each of its helices is moved to the place where your sequence can form
+        it. On the 25 library RNAs whose template this changes, the first model rose from 0.43 to 0.48; the
+        other RNAs are unchanged.</li>
+    <li><b>CASP17.</b> RCV is scored on the CASP17 RNA targets that can be scored today
+        (<a href="/benchmark#casp17">results</a>), and
+        <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/CASP17.md">a summary</a> describes what
+        the leading CASP17 methods did, the physical rules behind their gains, and what was tested for RCV and
+        not adopted.</li>
+  </ul>
+  <h4>Changed</h4>
+  <ul>
+    <li><b>Structure files open in RCV with a double-click.</b> The Windows Setup makes RCV the program for
+        <code>.pdb</code>, <code>.cif</code>, <code>.mmcif</code> and <code>.ent</code> files unless you untick the
+        box; with the Microsoft Store version Windows asks once which program to use; on Linux the file manager
+        offers RCV. On macOS a file double-clicked in Finder still only starts RCV: open it from inside RCV or
+        drag it onto the window.</li>
+    <li><b>Colour by base pairing is the default</b> (paired, pseudoknot, unpaired), so the fold is visible
+        before anything is clicked. A colour scheme you chose yourself is kept.</li>
+    <li><b>Interface theme.</b> White panels with pale blue headers under a navy title band, and a dark blue
+        instead of a neutral black for the dark interface. Menus, panels and shortcuts are where they were. The
+        viewport backgrounds <i>Ice blue</i> and <i>Navy</i> replace <i>Light gray</i> and <i>Slate</i>.</li>
+  </ul>
+
+  <h3>RCV 0.7.6 &mdash; 21 November 2026</h3>
+  <p>Modified nucleotides in the prediction, Z-RNA, and RCV in the Microsoft Store.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>Modified nucleotides</b> <i>(experimental)</i>: 97 modifications in the sequence
+        (<code>GGC[m6A]CU[Y]A*G</code>) or chosen in the <i>&Psi; Modified nucleotides&hellip;</i> editor of the start
+        page, used by the 2D prediction (ViennaRNA&rsquo;s measured parameters where they exist) and inside the 3D
+        search (pucker, syn/anti, the modification&rsquo;s own hydrogen bonds, water bridge and stacking). Colour by
+        modification, <code>select modified</code>, HETATM/MODRES in PDB output (<a href="/tutorial#t-mods">tutorial</a>).</li>
+    <li><b>Z-RNA identification</b>, on by default: left-handed helices marked in every displayed frame, in 3D, 2D
+        and exports; high-confidence regions only (<a href="/tutorial#t-zrna">tutorial</a>).</li>
+    <li><b>Z-RNA prediction</b> <i>(experimental, off by default)</i>: in <i>Advanced settings</i>, from salt,
+        sequence, 8-substituted purines and a Z-binding protein.</li>
+    <li><b>Microsoft Store</b>: RCV for Windows is also available from the Store, signed by Microsoft and updated
+        by the Store.</li>
+    <li>Duplexes: the RNA chain option takes several chains (<code>A+B</code>); pairs across a chain break are
+        annotated and the 2D energy is the co-folding energy of the strands.</li>
+  </ul>
+  <h4>Removed</h4>
+  <ul>
+    <li>The update check of 0.7.5. RCV no longer contacts any server on its own and never points to or runs an
+        installer; get new versions from the Store or from this website (<a href="/install#updates">Updates</a>).</li>
+  </ul>
+
+  <h3>RCV 0.7.5 &mdash; 15 November 2026</h3>
+  <p>Compound screening for RNAs that switch, seven advanced analyses inside the existing tabs, experimental data
+  beyond probing, and a more accurate engine. The main interface is unchanged: the new functions sit in closed
+  sections of the tabs or in a window of their own. This release also contains 0.7.4, which was not released on
+  its own.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>Compound screening</b> <i>(experimental)</i>: <i>Tools &rsaquo; Compound screening&hellip;</i> (also a
+        button in the Switch tab) screens an SDF, MOL or MOL2 file against two conformations at a pocket or at the
+        nucleotides you select, and ranks the compounds by <b>selectivity</b>: how much better they fit
+        conformation A than B. Live progress, a sortable table, CSV and SDF export, and <i>Show in 3D</i> for the
+        pose. RCV&rsquo;s own pocket finding, an RNA scoring function (stacking on the bases, electrostatics with
+        the phosphate charges, desolvation) and a docking search, all on your computer. Four example compounds
+        are included; no library ships with RCV. Command line: <code>rnafold3d pockets</code>,
+        <code>dock</code> and <code>screen</code> (<a href="/tutorial#t-screening">tutorial</a>).</li>
+    <li>What it was measured at, shown in the screening window: known binders against property-matched decoys,
+        mean AUC <b>0.864</b> over six RNA targets (random 0.5), but chance on the TPP riboswitch, whose ligand
+        binds through Mg<sup>2+</sup>; redocking of 30 experimental complexes, right pose (&lt;&nbsp;2.5&nbsp;&Aring;)
+        in 10 of 30. The selectivity benchmark is still to come. Scores are a ranking, never an affinity.</li>
+    <li><b>Advanced analyses</b>, as closed sections at the bottom of the tabs, computed only when you open
+        them (<a href="/tutorial#t-advanced">tutorial</a>):
+      <ul>
+        <li><i>Switch</i>: <b>experiments that tell A from B</b> (disrupt-and-rescue double mutants, SHAPE/DMS
+            segments, FRET/DEER label pairs) and <b>variants</b> (paste <code>G34U</code>,
+            <code>A12C+G30C</code>: change of the pairing profile, pairs gained and lost, &Delta;&Delta;G);</li>
+        <li><i>Pathway</i>: <b>folding during transcription</b>, the structure of the growing RNA at every length;</li>
+        <li><i>Details</i>: <b>structural motifs</b> (loop types, junctions, coaxial stacks, non-canonical pairs,
+            base triples, A-minor contacts), <b>pockets</b> where a compound could bind and how they differ
+            between two conformations, <b>target sites</b> for antisense oligonucleotides, siRNAs and probes,
+            and <b>comparison with another ensemble</b> of the same RNA.</li>
+      </ul></li>
+    <li><b>SAXS, FRET and cryo-EM maps</b>: <i>Tools &rsaquo; Load SAXS, FRET or cryo-EM data&hellip;</i> shows
+        what each conformation predicts, how well it agrees, and reweights the ensemble to fit several datasets
+        together (<a href="/tutorial#t-expdata">tutorial</a>).</li>
+    <li><b>Your own data in the prediction</b>: SHAPE reactivities and an alignment of homologs on the start page
+        (<i>Advanced settings</i>).</li>
+    <li><b>Window</b>: drag the side panels to the width you want (double-click for the default); a hidden panel
+        folds to a strip of icons; <b>presentation mode</b> (<kbd>F5</kbd>) shows only the 3D view, full screen,
+        with large labels. A more compact window leaves more room for the structure.</li>
+    <li><b>Check for updates</b> (<i>Help</i> menu, and once a day at start-up): RCV offers the installer for your
+        computer; nothing is installed automatically (<a href="/install#updates">details</a>).</li>
+    <li>The software citation in <i>Export &rsaquo; Methods text</i> now gives the Zenodo DOI (<a href="/about#cite">How to cite</a>).</li>
+  </ul>
+  <h4>Engine (rnafold3d 2.3.0)</h4>
+  <ul>
+    <li><b>Structure-aware template search</b>: related structures whose sequence has diverged are found by
+        aligning sequence and secondary structure together, and the five models now cover the different templates
+        found (template benchmark of 916 chains: mean TM-score of the first template 0.416 &rarr; 0.428).</li>
+    <li><b>Motif fragments</b>: hairpin loops take their shape from library loops with a matching sequence (26
+        development chains: mean TM-score of model 1 0.284 &rarr; 0.291, without a template 0.216 &rarr; 0.227).</li>
+    <li>CASP16 (15 targets): model 1 0.490 &rarr; 0.495, best of 5 0.511 &rarr; 0.527 (AlphaFold&nbsp;3: 0.480
+        and 0.501); with 15 targets the gain is not statistically established.</li>
+    <li>Optional and off by default, with the measurements that say why: pseudoknots in the search
+        (<code>--pseudoknots auto</code>) and domain assembly for RNAs of 240&nbsp;nt and more
+        (<code>--domains auto</code>, experimental). Predictions differ from 0.7.3 for the same seed.</li>
+  </ul>
+  <h4>Fixed</h4>
+  <ul>
+    <li>An advanced section could close itself again when its tab redrew a moment after the click.</li>
+  </ul>
+
+  <h3>RCV 0.7.3 &mdash; 7 November 2026</h3>
+  <p>The prediction engine builds on related experimental structures and is as accurate as AlphaFold&nbsp;3 on the
+  CASP16 blind test, still on a laptop CPU without GPU. AlphaFold&nbsp;3 predictions open in RCV.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>3D models from related experimental structures (templates).</b> RCV carries a library of 3,964 RNA
+        chains from the PDB (21.5 MB, no internet needed) and searches it in 1&ndash;3 seconds. A related structure
+        gives the base pairs, distances and loop shapes; every atom is then refined onto it with exact bond
+        lengths and angles. Parts without a template are modelled by the physics search, and some trajectories
+        explore other folds, so the ensemble still shows alternative conformations. On by default
+        (<i>Advanced settings</i>); on the command line <code>--templates off</code>,
+        <code>--template-cutoff</code> and <code>--template-exclude</code>.</li>
+    <li><b>Junction shapes from known structures.</b> Without a template, the 3D arrangement of the helices at
+        internal loops and multi-way junctions is sampled from junctions seen in experimental structures.</li>
+    <li><b>AlphaFold&nbsp;3 in RCV</b> (optional): <i>Engine: AlphaFold&nbsp;3 (local)</i> on the start page runs
+        your own AlphaFold&nbsp;3 installation, and <i>AlphaFold Server results</i> opens the <code>.zip</code> of
+        a server job. All models open as one ensemble, coloured by pLDDT, with the ranking score, pTM and fraction
+        disordered as metrics (<a href="/tutorial#t-af3">tutorial</a>).</li>
+    <li>The <i>Details</i> tab shows the template of every conformation, with a link to its PDB entry; the
+        progress notes name the templates found.</li>
+    <li><b>Benchmark</b>: CASP16 results of 0.7.3 and a comparison of size, hardware, speed and RNAs that move
+        with AlphaFold&nbsp;3, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (<a href="/benchmark">Benchmark</a>).</li>
+  </ul>
+  <h4>Changed and fixed</h4>
+  <ul>
+    <li>Models with small local strain are repaired instead of discarded, so more trajectories are valid.</li>
+    <li>Engine rnafold3d 2.1.0: predictions differ from 0.7.2 for the same seed. The installers are about
+        20&nbsp;MB larger (the structure library).</li>
+    <li>CASP16 target R1296 is labelled correctly: HIV-1 RRE stem-loop II with the G34U mutation.</li>
+  </ul>
+
+  <h3>RCV 0.7.2 &mdash; 6 November 2026</h3>
+  <p>Bug fixes and a <a href="/benchmark">blind-test comparison</a> of the prediction engine with AlphaFold&nbsp;3
+  and the best groups of CASP16.</p>
+  <h4>Fixed</h4>
+  <ul>
+    <li><b>Folds lost next to G&middot;U wobble pairs.</b> In about 5% of helices containing a G&middot;U pair, the
+        engine built two atoms on top of each other. Every model of that fold then failed validation and the fold
+        silently dropped out of the results, even when it was the most stable one. Helices are now built clash-free
+        (0 of 1600 test helices clash, before 81), with better base-pair geometry. On CASP16 target R1205, 18 of 20
+        trajectories are valid instead of 4.</li>
+    <li><b>Command-line tools</b> (<code>rcv info</code>, <code>extract</code>, <code>convert</code> and the others)
+        report a missing file, a file that is not an <code>.rcv</code> file, or a folder given by mistake in one line
+        with a hint, instead of a Python error dump.</li>
+  </ul>
+  <h4>New</h4>
+  <ul>
+    <li><b>CASP16 benchmark</b>: RCV&rsquo;s engine on 15 blind RNA targets next to AlphaFold&nbsp;3, trRosettaRNA,
+        Vfold and GuangzhouRNA, all scored the same way as the official assessment. Results, scripts and notes are on
+        the <a href="/benchmark">Benchmark</a> tab and on GitHub.</li>
+  </ul>
+
+  <h3>RCV 0.7.1 &mdash; 27 October 2026</h3>
+  <p>The first public release of the 0.7 series. It includes 0.6.1 and 0.7.0, which were not released
+  separately, and adds the analysis of how an RNA switches between its conformations.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>Pathway tab: how A turns into B.</b> A and B relax into their basins of the 2D energy landscape; RCV
+        finds the direct refolding path and routes through intermediates, ranks them by transition-path-theory
+        flux, and reports the time to switch (mean first-passage time), the half-life of A, traps and a
+        plain-language verdict.</li>
+    <li><b>Bottleneck and coordinated motions</b>: the cooperative unit of base pairs that open before the saddle,
+        the nucleus of B, rigid 3D modules with their turn, shift and hinges, and the rate-limiting coordinated
+        motion. A <b>mechanism morph</b> (and video) plays A turning into B in that order.</li>
+    <li><b>&phi;-value scan</b> of all point mutations along the route: the mutations that speed the switch up or
+        slow it down, with colour by kinetic sensitivity.</li>
+    <li><b>Topology-aware ensemble map</b>: one region per secondary-structure topology, conformations placed by
+        RMSD inside it, routes drawn on top (Energy and Pathway tabs, plot studio, HTML page).</li>
+    <li><b>Conditions</b>: temperature, Na<sup>+</sup> and a ligand binding to an aptamer (theophylline preset, or
+        your own motif and K<sub>d</sub>), saved per ensemble.</li>
+    <li><b>Probing data</b>: SHAPE and DMS reactivities, agreement of every conformation (AUC) and
+        maximum-entropy reweighting of the ensemble.</li>
+    <li><b>Optional confidence model</b>: the predicted accuracy (lDDT) of every nucleotide as a metric and a
+        colour scheme, from a small neural network that needs no GPU.</li>
+    <li>Command line <code>rcv pathway</code>, <code>rcv probing</code>, <code>rcv confidence</code>; methods text
+        and references for the new analyses; plugin API version 3.</li>
+  </ul>
+  <h4>Changed and fixed</h4>
+  <ul>
+    <li><b>Start page with the two ways to use RCV</b>: predict conformations from sequence(s), or view
+        experimental or predicted structures of one RNA.</li>
+    <li><b>Several structure files open as one ensemble</b>, also from the command line
+        (<code>rcv models/*.pdb</code>; wildcards also work in the Windows Command Prompt and PowerShell). Files
+        of different RNAs given together open as one ensemble per RNA.</li>
+    <li>Structure files are read in file-name order (<code>model_2</code> before <code>model_10</code>).</li>
+    <li>Tracked distances are saved in <code>.rcv</code> files and can be undone; removing one removes its
+        metric.</li>
+  </ul>
+
+  <h3>RCV 0.6.0 &mdash; 24 October 2026</h3>
+  <h4>New</h4>
+  <ul>
+    <li><b>Eleven interface languages</b>: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch,
+        Italiano, Português (Brasil) and Русский. Figures, charts and exports stay in English.</li>
+    <li><b>Window layout</b>: show, hide or maximise every panel and window; <kbd>H</kbd> shows only the 3D view,
+        <kbd>F11</kbd> switches to full screen.</li>
+    <li><b>Plot studio</b>: clustered pairwise RMSD matrix, RMSD to a reference, per-residue RMSF, energy funnel and
+        energy profile at journal sizes, as vector PDF/SVG or PNG/TIFF up to 1200 dpi.</li>
+    <li><b>Annotations</b>, <b>colour palettes</b> with a colour-vision check, <b>molecular surfaces</b> and
+        per-object <b>transparency</b>.</li>
+    <li><b>Mouse tools</b> (select, pull, paint, label, measure) and <b>undo / redo / clear</b>; RCV's own
+        right-click menus; the command-line tools and <i>Fetch from the PDB</i> in a <b>Tools</b> menu.</li>
+    <li>The <b>user guide inside RCV</b> (<kbd>F1</kbd>); installers with Start-menu entries for the demo and the
+        guide; <b>Linux packages</b> (<code>.deb</code>, <code>.rpm</code>) with a menu entry.</li>
+  </ul>
+  <h4>Changed and fixed</h4>
+  <ul>
+    <li>Simpler start page; figure text uses the open-licence font Liberation Sans, embedded in PDFs.</li>
+    <li>Fixed: <i>Try the demo ensembles</i> error, the old logo in the title bar and taskbar, and 2D dot sizes in
+        exported figure panels.</li>
+  </ul>
+
+  <h3>RCV 0.5.0 &mdash; 23 October 2026</h3>
+  <h4>Changed</h4>
+  <ul>
+    <li>Renamed to <b>RCV (RNA Conformation Viewer)</b> with a new logo. Command <code>rcv</code>, user folders <code>RCV</code>.
+        Settings, plugins and projects of RNAconfSwitch 0.4 are still read.</li>
+    <li><kbd>Ctrl+S</kbd> now saves an <code>.rcv</code> file; the JSON session is now called a workspace (<kbd>Ctrl+Shift+S</kbd>).</li>
+  </ul>
+  <h4>New</h4>
+  <ul>
+    <li><b><code>.rcv</code> file format</b>: all conformations of one RNA with energies, 2D structures, validation,
+        provenance and the viewer state, 10–14× smaller than PDB. Command-line tools <code>rcv convert</code>,
+        <code>rcv info</code>, <code>rcv extract</code>.</li>
+    <li><b>2D structure window</b> linked to the 3D view, morphing in step with it.</li>
+    <li><b>Transition video A &rarr; B</b>, directly or through intermediate conformations.</li>
+    <li><b>Batch prediction</b> from a multi-sequence FASTA file (<code>rcv batch</code>).</li>
+    <li><b>Command console</b> with an RNA selection language and about 45 commands; script files.</li>
+    <li><b>Switch analysis</b>: 2D-state populations and point-mutation scan.</li>
+    <li><b>Figure panels</b>, <b>interactive HTML export</b> and <b>methods text</b>.</li>
+  </ul>
+
+  <h3>rnafold3d engine 2.0.1 &mdash; 22 October 2026</h3>
+  <ul>
+    <li>Valid all-atom ensembles from sequence alone for 26/26 benchmark targets (14–192 nt).</li>
+    <li>About 2–4 Å accuracy for hairpins and small motifs. Large multi-branched RNAs are not yet predicted
+        accurately (no tertiary-contact term).</li>
+  </ul>
+
+  <h3>Earlier versions</h3>
+  <ul>
+    <li>0.4 &mdash; released as RNAconfSwitch.</li>
+    <li>0.3 &mdash; released as RNAconformer Viewer.</li>
+  </ul>
+  <p>Full history: <a href="guide/changelog">changelog</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Zixiang Wang. RCV is free software under the GPL-3.0 license.</span>
+    <span style="flex:1"></span>
+    <span id="footer-stats" hidden><a href="/statistics"><span data-stat="visits"></span> visitors<span hidden> &middot;
+      <span data-stat="downloads"></span> downloads</span></a> &middot; </span>
+    <span><a href="https://github.com/PrinceWang2018/RCV">GitHub</a> &middot; <a href="/contact">Contact</a></span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<!--
+  SOURCE of the website www.rnaconfviewer.com. This file is not served.
+
+  Every <section class="page"> below becomes a page of its own (download.html -> /download, ...), written by
+      python scripts/build_site.py
+  together with assets/site.css, assets/site.js, the structured data, llms.txt and sitemap.xml. Edit here, run
+  the script, commit both. Opened in a browser, this file shows all pages as tabs, as the website was until
+  December 2026: use it to look at a change before building.
+
+  Links between pages are written as #id here (href="#download", href="#t-pull", href="#cite"); the script turns
+  them into /download, /tutorial#t-pull, /about#cite. Title and description of each page: PAGES in the script.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCV: RNA Conformation Viewer – RNA 3D structure prediction software</title>
+<meta name="description" content="RCV (RNA Conformation Viewer): free, open-source desktop software that predicts RNA 3D conformational ensembles, analyses how RNAs switch between conformations and produces publication figures. AlphaFold 3-level accuracy on CASP16 on a laptop CPU, no GPU. Linux, Windows (Microsoft Store) and macOS.">
+<meta name="keywords" content="RNA 3D structure prediction, RNA conformational ensemble, RNA conformational switching, riboswitch, modified nucleotides, Z-RNA, RNA structure viewer, molecular visualization, bioinformatics software">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://www.rnaconfviewer.com/">
+<meta name="author" content="Zixiang Wang">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="RCV described for language models (llms.txt)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCV: RNA Conformation Viewer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="RCV: RNA Conformation Viewer">
+<meta property="og:description" content="The RNA conformational ensemble, from sequence to figure, on your own computer. Free, open-source RNA 3D structure prediction and analysis for Linux, Windows and macOS.">
+<meta property="og:url" content="https://www.rnaconfviewer.com/">
+<meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_viewer.png">
+<meta property="og:image:width" content="3200">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="RCV main window: an RNA conformational ensemble in 3D with the linked 2D structure and the Switch tab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RCV: RNA Conformation Viewer">
+<meta name="twitter:description" content="Free, open-source software that predicts RNA 3D conformational ensembles on a laptop CPU and shows how an RNA switches between them.">
+<meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_viewer.png">
+<style>
+  :root {
+    --blue: #1f4e8c;
+    --blue-dark: #163c6e;
+    --link: #1a5aa6;
+    --text: #222;
+    --muted: #5c5c5c;
+    --line: #d9dde3;
+    --bg-soft: #f4f6f9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background: #fff;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: Consolas, Menlo, "Courier New", monospace; font-size: 13.5px; }
+  code { background: var(--bg-soft); padding: 1px 4px; border-radius: 2px; }
+  pre {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    overflow-x: auto;
+    line-height: 1.45;
+  }
+  pre code { background: none; padding: 0; }
+  h1, h2, h3 { font-weight: 600; color: #111; line-height: 1.3; }
+  h2, h1.page-title { font-size: 24px; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  h4 { font-size: 15px; margin: 18px 0 4px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 16px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); font-weight: 600; }
+  img { max-width: 100%; height: auto; }
+  figure { margin: 10px 0 20px; }
+  figure img { border: 1px solid var(--line); display: block; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 5px; }
+
+  /* header */
+  .masthead { border-bottom: 1px solid var(--line); }
+  .masthead .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: inherit; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 44px; height: 44px; }
+  .brand .name { font-size: 22px; font-weight: 700; letter-spacing: .5px; color: #111; }
+  .brand .sub { display: block; font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .masthead .ext { font-size: 14px; }
+  .masthead .ext a { margin-left: 18px; }
+
+  nav.tabs { background: var(--blue); }
+  nav.tabs ul { list-style: none; margin: 0 auto; padding: 0 12px; max-width: 1040px; display: flex; flex-wrap: wrap; }
+  nav.tabs li { margin: 0; }
+  nav.tabs a {
+    display: block; padding: 11px 14px; color: #fff; font-size: 14.5px;
+    border-bottom: 3px solid transparent;
+  }
+  nav.tabs a:hover { background: var(--blue-dark); text-decoration: none; }
+  nav.tabs a.active { background: var(--blue-dark); border-bottom-color: #fff; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  main { padding: 28px 20px 40px; min-height: 60vh; }
+  section.page { display: none; }
+  section.page.active { display: block; }
+  .no-js section.page { display: block; margin-bottom: 48px; }
+
+  /* home */
+  .lead { font-size: 17px; color: #333; max-width: 760px; }
+  .keywords { font-size: 14px; color: var(--muted); max-width: 760px; }
+  .motto {
+    margin: 0 0 18px; padding: 2px 0 2px 14px; max-width: 760px;
+    border-left: 3px solid var(--blue); font-size: 16px; font-style: italic; color: var(--muted);
+  }
+  .motto p { margin: 0; }
+  .home-grid { display: grid; grid-template-columns: 1fr 300px; gap: 32px; margin-top: 18px; }
+  .sidebox { border: 1px solid var(--line); padding: 14px 16px; margin-bottom: 18px; background: #fff; }
+  .sidebox h4 { margin-top: 0; }
+  .sidebox ul { padding-left: 18px; margin-bottom: 0; }
+  .btn {
+    display: inline-block; padding: 8px 16px; border: 1px solid var(--blue);
+    background: var(--blue); color: #fff; font-size: 14px; border-radius: 2px;
+  }
+  .btn:hover { background: var(--blue-dark); text-decoration: none; }
+  .btn.secondary { background: #fff; color: var(--blue); }
+  .btn.secondary:hover { background: var(--bg-soft); }
+  .news dt { font-weight: 600; font-size: 13px; color: var(--muted); }
+  .news dd { margin: 0 0 10px; }
+  .features { columns: 2; column-gap: 32px; padding-left: 18px; }
+  .features li { break-inside: avoid; }
+  .new {
+    display: inline-block; margin-left: 3px; padding: 0 5px; border-radius: 2px; vertical-align: 1px;
+    background: #2e7d4f; color: #fff; font-size: 10.5px; font-weight: 600; line-height: 16px; letter-spacing: .4px;
+    text-transform: uppercase;
+  }
+
+
+  /* home (0.7.6 layout) */
+  .hero { max-width: 860px; }
+  .hero-title { font-size: 27px; border-bottom: 0; padding-bottom: 0; margin: 0 0 10px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 6px; }
+  .btn.big { padding: 11px 22px; font-size: 15.5px; font-weight: 600; }
+  .store-badge { display: inline-block; line-height: 0; }
+  .store-badge img { height: 48px; width: auto; }
+  .platforms { font-size: 13.5px; margin: 6px 0 16px; }
+  .numbers { margin: 22px 0 24px; }
+  .numbers b { color: var(--blue-dark); }
+  .hero-fig { margin-top: 0; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pillars > div { border-top: 3px solid var(--blue); background: var(--bg-soft); padding: 10px 16px 6px; }
+  .pillars h4 { margin: 4px 0 6px; color: var(--blue-dark); }
+  .pillars p { font-size: 14.5px; }
+  .novel li, .trust li { margin-bottom: 7px; }
+  .section-note { margin-top: -4px; font-size: 13.5px; }
+  .features.exp li::marker { color: #b07d10; }
+  .small { font-size: 13px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 14px 0 12px; }
+  .dl-card { border: 1px solid var(--line); border-top: 3px solid var(--blue); padding: 12px 16px 4px; }
+  .dl-card h4 { margin: 0 0 10px; font-size: 17px; }
+  .dl-card h4 .muted { font-size: 13px; font-weight: 400; }
+  .dl-card .btn { display: block; width: fit-content; min-width: 130px; text-align: center; margin-bottom: 6px; }
+  .dl-card .store-badge { margin-bottom: 6px; }
+
+  .note {
+    border-left: 3px solid #c9a227; background: #fbf8ec; padding: 8px 12px; margin: 10px 0 16px; font-size: 14px;
+  }
+  .muted { color: var(--muted); }
+  .steps h3 { counter-increment: step; }
+  .steps { counter-reset: step; }
+  .steps h3::before { content: counter(step) ". "; color: var(--muted); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .side-img { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+
+  /* home: learn-more links */
+  a.more { white-space: nowrap; font-size: 13.5px; }
+
+  /* tutorial: contents sidebar */
+  .tut { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 18px; }
+  .toc {
+    position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto;
+    border: 1px solid var(--line); background: var(--bg-soft); padding: 10px 0 12px; font-size: 13.5px;
+    counter-reset: toc;
+  }
+  .toc-title { font-weight: 600; color: #111; padding: 0 14px; margin: 0 0 4px; }
+  .toc-group { margin: 10px 0 2px; padding: 0 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .5px;
+    text-transform: uppercase; color: var(--muted); }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; counter-increment: toc; }
+  .toc a { display: block; padding: 3px 14px 3px 11px; border-left: 3px solid transparent; color: var(--text); line-height: 1.4; }
+  .toc a::before { content: counter(toc) ". "; color: var(--muted); }
+  .toc a:hover { background: #e8ecf2; text-decoration: none; }
+  .toc a.active { border-left-color: var(--blue); background: #e3eaf4; color: var(--blue-dark); font-weight: 600; }
+  .tut-body { min-width: 0; }
+  .tut-body h3 { margin-top: 34px; padding-top: 4px; }
+  .t-group { margin: 40px 0 0; padding-bottom: 4px; border-bottom: 2px solid var(--blue); font-size: 12.5px;
+    font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--blue); }
+  .t-group:first-child { margin-top: 0; }
+  .t-group + h3 { margin-top: 16px; }
+  .try { border-left: 3px solid var(--blue); background: #eef3fa; padding: 8px 12px; margin: 10px 0 16px; font-size: 14px; }
+  .ref { font-size: 13px; color: var(--muted); }
+  kbd { font-family: Consolas, Menlo, monospace; font-size: 12.5px; padding: 0 4px; border: 1px solid var(--line);
+    border-bottom-width: 2px; border-radius: 3px; background: #fff; white-space: nowrap; }
+
+  /* statistics */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin: 6px 0 22px; }
+  .stat-row.three { grid-template-columns: repeat(3, 1fr); }
+  .stat-row div[hidden] { display: none; }
+  .stat-row div { padding: 12px 16px; border-left: 1px solid var(--line); }
+  .stat-row div:first-child { border-left: 0; }
+  .stat-row b { display: block; font-size: 24px; font-weight: 600; color: #111; line-height: 1.2; }
+  .stat-row span { font-size: 13px; color: var(--muted); }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.bar { width: 40%; }
+  td.bar i { display: block; height: 10px; background: #7d9cc4; min-width: 1px; }
+  .geo { position: relative; margin: 6px 0 22px; }
+  .geo svg { display: block; width: 100%; height: auto; }
+  .geo path { fill: #e8e8e6; stroke: #fff; stroke-width: .5; stroke-linejoin: round; }
+  .geo .has { cursor: default; }
+  .geo .has:hover, .geo .has.hot { stroke: #1d2430; stroke-width: 1.2; }
+  .geo circle.dot { stroke: #fff; stroke-width: 1.5; }
+  .geo circle.hit { fill: transparent; }
+  .geo-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  .geo-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .geo-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 6px;
+    padding: 6px 9px; font-size: 13px; line-height: 1.4; box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap; }
+  .geo-tip b { display: block; }
+  .geo-tip span { color: var(--muted); }
+  .stats-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  .fb-form { max-width: 680px; }
+  .fb-form label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  .fb-form textarea, .fb-form input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+    border-radius: 3px; background: #fff; }
+  .fb-form textarea:focus, .fb-form input:focus { outline: 2px solid #9db8dd; border-color: var(--blue); }
+  .fb-form button.btn { border: 1px solid var(--blue); cursor: pointer; font: inherit; }
+  .fb-form button.btn[disabled] { opacity: .6; cursor: default; }
+  .fb-count { text-align: right; font-size: 12px; margin-top: 2px; }
+  .fb-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  #fb-status { margin-left: 10px; }
+  #fb-status.ok { color: #23703a; } #fb-status.err { color: #b3261e; }
+
+  footer { border-top: 1px solid var(--line); background: var(--bg-soft); font-size: 13px; color: var(--muted); }
+  footer .wrap { padding: 18px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 820px) {
+    .home-grid, .two-col, .side-img, .stats-cols, .pillars, .dl-grid { grid-template-columns: 1fr; }
+    .tut { grid-template-columns: minmax(0, 1fr); }
+    .toc { position: static; max-height: none; }
+    .stat-row, .stat-row.three { grid-template-columns: 1fr 1fr; }
+    .stat-row div:nth-child(3) { border-left: 0; }
+    .features { columns: 1; }
+    .masthead .ext { display: none; }
+    nav.tabs a { padding: 9px 10px; font-size: 14px; }
+  }
+</style>
+</head>
+<body class="no-js">
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <img src="images/icon.svg" alt="">
+      <span><span class="name">RCV</span><span class="sub">RNA Conformation Viewer</span></span>
+    </a>
+    <div class="ext">
+      <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://github.com/PrinceWang2018/RCV/issues">Report an Issue</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#download">Download</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#tutorial">Tutorial</a></li>
+    <li><a href="#benchmark">Benchmark</a></li>
+    <li><a href="#releases">Release Notes</a></li>
+    <li><a href="#plugins">Plugins</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#statistics">Statistics</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================== HOME ============================== -->
+<section id="home" class="page">
+  <div class="hero">
+    <h1 class="hero-title">The RNA conformational ensemble, from sequence to figure, on your own computer</h1>
+    <p class="lead">
+      RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts the 3D conformations
+      an RNA can adopt, shows how it switches between them, and turns the result into publication-ready figures.
+      Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer, in one program that
+      runs on a laptop CPU: no GPU, no cloud service, no account.
+    </p>
+    <div class="cta">
+      <a class="btn big" href="#download">Download RCV 0.7.7</a>
+      <a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a>
+      <a class="btn secondary" href="#tutorial">Get started</a>
+      <a class="btn secondary" href="#cite">Cite RCV</a>
+    </div>
+    <p class="platforms muted">Linux &middot; Windows &middot; macOS &nbsp;|&nbsp; GPL-3.0 &nbsp;|&nbsp;
+      <a href="https://zenodo.org/records/24862270"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.24862270" style="vertical-align:middle"></a></p>
+    <blockquote class="motto">
+      <p>RNA structure is not confined to a single answer, and neither is life.</p>
+    </blockquote>
+  </div>
+
+  <div class="stat-row numbers">
+    <div><b>0.501</b><span>mean TM-score of model&nbsp;1 on the CASP16 blind test (AlphaFold&nbsp;3: 0.480)</span></div>
+    <div><b>1&ndash;8 min</b><span>per RNA on a laptop CPU, no GPU, at most 1.3&nbsp;GB of memory</span></div>
+    <div><b>~70 MB</b><span>installer, everything included (AlphaFold&nbsp;3: 1&nbsp;GB weights + 630&nbsp;GB databases)</span></div>
+    <div><b>3,964</b><span>experimental RNA chains built in as templates; nothing is downloaded</span></div>
+  </div>
+
+  <figure class="hero-fig">
+    <img src="images/rcv_viewer.png" width="1600" height="1000" alt="RCV main window showing an RNA ensemble with the sequence bar, the 2D window and the Switch tab">
+    <figcaption>HIV-1 TAR ensemble with the sequence bar, the linked 2D structure window and the Switch tab.</figcaption>
+  </figure>
+
+  <h3>What RCV does</h3>
+  <div class="pillars">
+    <div>
+      <h4>1 &middot; Predict</h4>
+      <p>From a sequence (or a FASTA file of many) to a ranked ensemble of distinct, validated all-atom
+      conformations. Templates from known structures where they exist, physics where they do not. Or open your own:
+      NMR ensembles, MD snapshots, any predictor&rsquo;s models, a PDB entry.</p>
+    </div>
+    <div>
+      <h4>2 &middot; Understand the switch</h4>
+      <p>Populations of the 2D states, the refolding pathway from A to B with its barrier and rate-limiting motion,
+      the mutations that shift or speed up the switch, the effect of temperature, salt and ligand, and agreement
+      with SHAPE/DMS, SAXS, FRET and cryo-EM data.</p>
+    </div>
+    <div>
+      <h4>3 &middot; Present</h4>
+      <p>Figures and multi-conformation panels, plots, transition videos, an interactive web page for reviewers,
+      and a methods paragraph with every version and parameter. All conformations in one open <code>.rcv</code>
+      file.</p>
+    </div>
+  </div>
+
+  <h3>What is new about it</h3>
+  <ul class="novel">
+    <li><b>Ensembles, not a single answer.</b> Most structure tools return one model. RCV is built around the set of
+        conformations an RNA visits and the paths between them: riboswitches, RNA thermometers and other switches.</li>
+    <li><b>AlphaFold&nbsp;3-level accuracy without deep learning.</b> Templates and physics, on a CPU, in minutes;
+        on the 15 blind CASP16 RNA targets as accurate as AlphaFold&nbsp;3 on average. <a class="more" href="#benchmark">Benchmark&nbsp;&rsaquo;</a></li>
+    <li><b>Interactive switching.</b> Drag a residue and the structure moves to the nearest stable conformation; the
+        Pathway tab explains how one fold turns into the other. <a class="more" href="#t-pathway">Learn more&nbsp;&rsaquo;</a></li>
+    <li><b>Chemistry beyond A, C, G, U.</b> 97 modified nucleotides in the prediction, and left-handed Z-RNA marked
+        automatically in every frame. <a class="more" href="#t-mods">Learn more&nbsp;&rsaquo;</a></li>
+  </ul>
+
+  <h3>Why you can rely on it</h3>
+  <ul class="trust">
+    <li><b>Blind-tested.</b> Compared with AlphaFold&nbsp;3, trRosettaRNA and the best CASP16 groups on the same
+        targets with the official scoring (US-align), including where RCV is behind. <a class="more" href="#benchmark">Results&nbsp;&rsaquo;</a></li>
+    <li><b>Every model checked.</b> An independent all-atom validation (bonds, angles, chirality, clashes) runs on every
+        conformation; models that fail are not shown.</li>
+    <li><b>Reproducible.</b> Deterministic for a given seed and version; provenance and parameters travel with the
+        file; the methods text is generated from them.</li>
+    <li><b>Open and private.</b> GPL-3.0 source code, an open file format, a Zenodo DOI. Your sequences and structures
+        never leave your computer. <a class="more" href="#privacy">Privacy&nbsp;&rsaquo;</a></li>
+    <li><b>Honest about limits.</b> Experimental functions are marked as such and show what they were measured at.
+        <a class="more" href="#limitations">Limitations&nbsp;&rsaquo;</a></li>
+  </ul>
+
+  <div class="home-grid">
+    <div>
+      <h3>Core features</h3>
+      <p class="muted section-note">Established, validated functions for everyday work.</p>
+      <ul class="features">
+        <li><b>Prediction from sequence.</b> <span class="new">New</span> One sequence or a FASTA batch; a ranked, validated all-atom ensemble. Templates now also when their parts follow in another order. <a class="more" href="#t-predict">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Open your own structures.</b> <span class="new">New</span> NMR ensembles, MD snapshots, PDB/mmCIF of any predictor, AlphaFold Server results; fetch from the PDB; structure files open with a double-click. <a class="more" href="#t-open">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Linked 2D and 3D.</b> The secondary structure follows the 3D view, with shared colours, hover and selection. <a class="more" href="#t-2d">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Pull to switch.</b> Drag a residue; the structure moves to the nearest stable conformation. <a class="more" href="#t-pull">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Switch analysis.</b> Boltzmann populations of the 2D states and a point-mutation scan. <a class="more" href="#t-switch">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Pathways: how A turns into B.</b> Barrier, routes, time to switch, rate-limiting motion, &phi;-value scan, mechanism morph. <a class="more" href="#t-pathway">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Topology-aware ensemble map.</b> Each 2D topology in its own region, routes drawn on top. <a class="more" href="#t-map">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Conditions and ligands.</b> Temperature, Na<sup>+</sup> and aptamer&ndash;ligand binding. <a class="more" href="#t-conditions">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Experimental data.</b> SHAPE/DMS, SAXS, FRET and cryo-EM: agreement per conformation and reweighting. <a class="more" href="#t-probing">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Z-RNA identification.</b> Left-handed helices marked in every frame; high-confidence regions only. <a class="more" href="#t-zrna">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Publication output.</b> Figures, panels, plot studio, palettes, surfaces, videos, interactive HTML, methods text. <a class="more" href="#t-export">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Console and command line.</b> An RNA selection language, viewer commands, batch and file tools. <a class="more" href="#t-console">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>One file per RNA.</b> The open <code>.rcv</code> format, 10&ndash;14&times; smaller than PDB. <a class="more" href="#t-rcv">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Your language, layout and plugins.</b> Eleven languages, flexible panels, presentation mode, JavaScript and Python plugins. <a class="more" href="#t-layout">Learn more&nbsp;&rsaquo;</a></li>
+      </ul>
+
+      <h3>Experimental and optional features</h3>
+      <p class="muted section-note">Working and tested, but not yet established on a benchmark of their own, or
+      relying on software outside RCV. Each says so where it is used.</p>
+      <ul class="features exp">
+        <li><b>Modified nucleotides.</b> 97 modifications (m6A, &Psi;, m1&Psi;, inosine, 2&prime;-O-methyl, LNA, phosphorothioate&hellip;) in the 2D and 3D prediction. <a class="more" href="#t-mods">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Z-RNA prediction.</b> Builds a helix as left-handed Z-form when it is likely; off by default. <a class="more" href="#t-zrna">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Compound screening for RNAs that switch.</b> Rank compounds by how much better they fit one conformation than the other. <a class="more" href="#t-screening">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Advanced analyses.</b> Experiments that tell two states apart, variants, co-transcriptional folding, motifs, antisense sites. <a class="more" href="#t-advanced">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Per-nucleotide confidence.</b> A small neural network estimates the local accuracy of a model. <a class="more" href="#t-confidence">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>AlphaFold&nbsp;3 inside RCV.</b> Run your own AlphaFold&nbsp;3 installation from the start page. <a class="more" href="#t-af3">Learn more&nbsp;&rsaquo;</a></li>
+      </ul>
+    </div>
+
+    <aside>
+      <div class="sidebox">
+        <h4>Current version</h4>
+        <p style="margin:0">RCV 0.7.7 &middot; December 2026<br>
+        Linux &middot; Windows &middot; macOS<br>
+        <a href="#download">Download</a> &middot; <a href="#releases">What's new</a></p>
+      </div>
+      <div class="sidebox">
+        <h4>News</h4>
+        <dl class="news" style="margin:0">
+          <dt>2026-12-05</dt>
+          <dd>RCV 0.7.7: <b>templates in another order</b> and remote relatives in the prediction, structure
+              files that open with a <b>double-click</b>, a new interface theme. <a href="#releases">What's new</a></dd>
+          <dt>2026-11-21</dt>
+          <dd>RCV 0.7.6: <b>modified nucleotides</b> in the prediction, <b>Z-RNA</b> identification, and RCV in the
+              <b>Microsoft Store</b>. <a href="#releases">What's new</a></dd>
+          <dt>2026-11-15</dt>
+          <dd>RCV 0.7.5: compound screening for RNAs that switch (experimental), advanced analyses, SAXS, FRET and
+              cryo-EM data. <a href="#releases">What's new</a></dd>
+          <dt>2026-11-07</dt>
+          <dd>RCV 0.7.3: 3D models from related experimental structures, as accurate as AlphaFold&nbsp;3 on the
+              CASP16 blind test. <a href="#benchmark">Benchmark</a></dd>
+        </dl>
+        <p style="margin:8px 0 0;font-size:13px"><a href="#releases">All releases&nbsp;&rsaquo;</a></p>
+      </div>
+      <div class="sidebox">
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="guide/">User guide</a></li>
+          <li><a href="#tutorial">Tutorial</a></li>
+          <li><a href="#benchmark">Benchmark (CASP16)</a></li>
+          <li><a href="#cite">How to cite</a></li>
+          <li><a href="#feedback">Send feedback</a></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="images/rcv_pathway.png" width="1600" height="1000" alt="RCV Pathway tab: how one tRNA conformation turns into another" loading="lazy">
+        <figcaption>The Pathway tab: how one tRNA conformation turns into another.</figcaption>
+      </figure>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== DOWNLOAD ============================== -->
+<section id="download" class="page">
+  <h2>Download</h2>
+  <p>RCV is free and open-source software (GPL-3.0). The installers include Python, the prediction engine,
+  ViennaRNA, the demo data and the user guide; nothing else needs to be installed.</p>
+
+  <h3>RCV 0.7.7 <span class="muted" style="font-size:14px;font-weight:400">(December 2026)</span></h3>
+  <p>New in this version: templates are used when their parts follow in another order in your sequence, remote
+  relatives are aligned by their helices, structure files open in RCV with a double-click, base pairing is the
+  default colouring, and the interface has a new theme. <a href="#releases">Release notes</a>.</p>
+
+  <div class="dl-grid">
+    <div class="dl-card">
+      <h4>Linux <span class="muted">64-bit</span></h4>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-amd64.deb">.deb</a>
+      Debian, Ubuntu, Linux Mint<br><span class="muted">Ubuntu 20.04, Debian 11 or newer</span></p>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-x86_64.rpm">.rpm</a>
+      Fedora, RHEL, Rocky, AlmaLinux, openSUSE<br><span class="muted">Fedora 32, RHEL 9, openSUSE Leap 15.6 or newer</span></p>
+      <p class="muted small">Adds the <code>rcv</code> command and a menu entry. <a href="#install">Install</a></p>
+    </div>
+    <div class="dl-card">
+      <h4>Windows <span class="muted">10/11, 64-bit</span></h4>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Windows-x64-Setup.exe">Setup.exe</a>
+      installer<br><span class="muted">Start-menu entries; <code>.rcv</code> and structure files open with RCV (optional)</span></p>
+      <p><a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a><br>
+      <span class="muted">Signed by Microsoft, no security prompt, updated automatically.</span></p>
+      <p class="muted small">The Setup.exe is not code-signed yet; if SmartScreen asks, see <a href="#install">Install</a>.</p>
+    </div>
+    <div class="dl-card">
+      <h4>macOS <span class="muted">14 or later</span></h4>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-arm64.dmg">Apple Silicon</a>
+      Macs with an M-series chip</p>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-x86_64.dmg">Intel</a>
+      Intel-based Macs</p>
+      <p class="muted small">Drag RCV to Applications. <a href="#install">Install</a></p>
+    </div>
+  </div>
+
+  <p class="muted small">Installers are 65&ndash;71&nbsp;MB.
+  <a href="https://www.rnaconfviewer.com/download/v0.7.7/SHA256SUMS.txt">SHA-256 checksums</a> &middot;
+  <a href="https://github.com/PrinceWang2018/RCV/archive/refs/tags/v0.7.7.zip">source code (zip)</a>, Python 3.10 or later, see <a href="#install">Install</a> &middot;
+  earlier versions on the <a href="https://github.com/PrinceWang2018/RNAconfViewer_website/releases">releases page</a>.
+  Earlier releases were named RNAconfSwitch (0.4) and RNAconformer Viewer (0.3); their settings, plugins and
+  projects are read by RCV 0.7.</p>
+
+  <h3>System requirements</h3>
+  <table>
+    <tr><th style="width:24%"></th><th>Minimum</th><th>Recommended</th></tr>
+    <tr><td>Operating system</td><td>64-bit Linux (Ubuntu 20.04, Debian 11, Fedora 32, RHEL 9 or newer),
+      Windows 10 (64-bit), macOS 14</td><td>A current Linux with Chrome or Chromium, Windows 11, macOS 15</td></tr>
+    <tr><td>Processor</td><td>2 cores</td><td>8 or more cores (predictions run in parallel)</td></tr>
+    <tr><td>Memory</td><td>4 GB</td><td>16 GB</td></tr>
+    <tr><td>Graphics</td><td colspan="2">Any GPU with WebGL 2 support</td></tr>
+    <tr><td>Internet</td><td colspan="2">Not required. Only the optional <i>Fetch from the PDB</i> downloads entries.</td></tr>
+  </table>
+
+  <h3>License</h3>
+  <p>RCV is distributed under the <a href="https://github.com/PrinceWang2018/RCV/blob/master/LICENSE">GPL-3.0 license</a>.
+  The installers also contain ViennaRNA, which is free for research, educational and commercial use under its
+  own license (credit to its authors: Lorenz et al. 2011, Institute for Theoretical Chemistry, University of
+  Vienna), Python, NumPy, SciPy and three.js; their licenses are listed in <code>THIRD-PARTY-NOTICES.txt</code>
+  in the installation folder.</p>
+</section>
+
+<!-- ============================== INSTALL ============================== -->
+<section id="install" class="page">
+  <h2>Install</h2>
+
+  <h3>Linux</h3>
+  <ol>
+    <li>Download the <code>.deb</code> (Debian, Ubuntu, Linux Mint) or the <code>.rpm</code> (Fedora, RHEL, Rocky,
+        AlmaLinux, openSUSE).</li>
+    <li>Install it from the download folder:
+<pre><code>sudo apt install ./RCV-0.7.7-Linux-amd64.deb                 # Debian, Ubuntu, Linux Mint
+sudo dnf install ./RCV-0.7.7-Linux-x86_64.rpm                # Fedora, RHEL, Rocky, AlmaLinux
+sudo zypper install --allow-unsigned-rpm ./RCV-0.7.7-Linux-x86_64.rpm   # openSUSE</code></pre></li>
+    <li>Start RCV from the applications menu or type <code>rcv</code> in a terminal. Right-click the menu entry
+        for <i>RCV with demo ensembles</i> and the <i>RCV User Guide</i>; <code>.rcv</code> files open with RCV, and
+        the file manager offers RCV for structure files (<code>.pdb</code>, <code>.cif</code>).</li>
+  </ol>
+  <p class="muted">RCV opens in a Chrome, Chromium or Edge app window when one of them is installed, otherwise in
+  your default browser, and quits when you close that window. The user guide is also in
+  <code>/opt/rcv/docs</code>.</p>
+
+  <div class="two-col">
+    <div>
+      <h3>Windows</h3>
+      <p><b>Microsoft Store (recommended).</b> Click <i>Get it from Microsoft</i> on the
+      <a href="#download">Download</a> page and then <i>Get</i> in the Store. Windows installs RCV for your
+      account, keeps it up to date and removes it cleanly; no security prompt appears.</p>
+      <p><b>Setup.exe.</b></p>
+      <ol>
+        <li>Download <code>RCV-0.7.7-Windows-x64-Setup.exe</code> and run it. Optionally create a desktop
+            shortcut. <code>.rcv</code> files and structure files (<code>.pdb</code>, <code>.cif</code>,
+            <code>.mmcif</code>, <code>.ent</code>) then open with RCV; untick the two boxes under
+            <i>File types</i> to leave them with their present program.</li>
+        <li>Start RCV from the Start menu, which also has <i>RCV with demo ensembles</i>, the
+            <i>RCV User Guide</i> and <i>What is new in RCV</i>.</li>
+      </ol>
+      <p class="muted">The Setup.exe is not code-signed yet: if Windows SmartScreen shows a warning, choose
+      <i>More info</i> &rsaquo; <i>Run anyway</i>, or use the Store version. RCV uses the Microsoft Edge WebView2
+      runtime, which is part of Windows 11 and current Windows 10.</p>
+    </div>
+    <div>
+      <h3>macOS</h3>
+      <ol>
+        <li>Download the <code>.dmg</code> for your Mac (Apple Silicon or Intel).</li>
+        <li>Open the disk image and drag <b>RCV</b> to the Applications folder.</li>
+        <li>The first time, right-click RCV and choose <i>Open</i> (or <i>System Settings &rsaquo; Privacy &amp;
+            Security &rsaquo; Open Anyway</i>), because the app is not yet notarised by Apple.</li>
+      </ol>
+      <p class="muted">To open an <code>.rcv</code> or structure file on macOS, use <i>File &rsaquo; Open</i> inside RCV or drag the file onto its window.
+      RCV needs macOS 14 (Sonoma) or later.</p>
+    </div>
+  </div>
+
+  <h3>Installation from source (any system)</h3>
+  <p>Requirements: Python 3.10 or later with <code>numpy</code> and <code>scipy</code>. ViennaRNA is needed for
+  prediction from sequence and for the switch analysis.</p>
+<pre><code>git clone https://github.com/PrinceWang2018/RCV.git
+cd RCV
+pip install -e .                        # installs the rcv and rnafold3d commands
+conda install -c bioconda viennarna     # or: pip install ViennaRNA
+pip install pywebview                   # optional: native window</code></pre>
+
+  <h3>Check the installation</h3>
+<pre><code>rcv --demo        # opens RCV with the HIV-1 TAR NMR ensemble and two predictions
+rcv               # opens the start page</code></pre>
+  <p>Without pywebview, RCV opens in an Edge or Chrome application window. Useful options:
+  <code>--port 8765</code>, <code>--projects-dir DIR</code>, <code>--shell auto|webview|window|browser</code>.</p>
+
+  <h3>Where RCV keeps its files</h3>
+  <table>
+    <tr><th style="width:24%">System</th><th>Settings, logs and plugins</th></tr>
+    <tr><td>Linux</td><td><code>~/.local/share/rcv</code></td></tr>
+    <tr><td>Windows</td><td><code>%APPDATA%\RCV</code> (the Microsoft Store version: files it creates there are kept in its own package folder)</td></tr>
+    <tr><td>macOS</td><td><code>~/Library/Application Support/RCV</code></td></tr>
+  </table>
+  <p>Predictions are saved in <code>Documents/RCV/projects</code> by default (<i>View &rsaquo; Preferences</i>).</p>
+
+  <h3 id="updates">Updates</h3>
+  <p>The Microsoft Store keeps the Store version up to date. For the other installers, download the new version
+  from this website and install it over the old one; projects, settings and plugins are kept. RCV itself does not
+  check for updates and never downloads or runs an installer (the update check of 0.7.5 was removed in 0.7.6).</p>
+
+  <h3>Uninstall</h3>
+  <p>Linux: <code>sudo apt remove rcv</code>, <code>sudo dnf remove rcv</code> or <code>sudo zypper remove rcv</code>.
+  Windows: <i>Settings &rsaquo; Apps &rsaquo; RCV &rsaquo; Uninstall</i> (both versions). macOS: move RCV from
+  Applications to the Trash. Source install: <code>pip uninstall rna-conformation-viewer</code>. Your projects and
+  settings are kept unless you delete the folders listed above.</p>
+</section>
+
+<!-- ============================== TUTORIAL ============================== -->
+<section id="tutorial" class="page">
+  <h2>Tutorial</h2>
+  <p>This tutorial walks through everything RCV does, from the first prediction to a publication figure. Each
+  section explains what a feature is for, how to use it step by step, and how to read the result. Most sections
+  can be followed with the <b>demo ensembles</b> (start page &rsaquo; <i>Demo ensembles</i>, or
+  <code>rcv --demo</code>): the HIV-1 TAR NMR ensemble (PDB 1ANR, 20 models), a prediction of HIV-1 TAR (29 nt) and
+  a prediction of yeast tRNA<sup>Phe</sup> (76 nt), so you do not have to wait for a prediction. Use the contents
+  to jump to a section; every menu, option and command is listed in the full <a href="guide/">user guide</a>.</p>
+
+  <div class="tut">
+  <nav class="toc" aria-label="Tutorial contents">
+    <p class="toc-title">Contents</p>
+    <p class="toc-group">Get started</p>
+    <ol>
+      <li><a href="#t-start">The start page</a></li>
+      <li><a href="#t-predict">Predict from sequence</a></li>
+      <li><a href="#t-mods">Modified nucleotides</a></li>
+      <li><a href="#t-open">Open your own structures</a></li>
+      <li><a href="#t-af3">AlphaFold&nbsp;3 in RCV</a></li>
+    </ol>
+    <p class="toc-group">Explore</p>
+    <ol>
+      <li><a href="#t-window">Explore the ensemble</a></li>
+      <li><a href="#t-2d">Linked 2D and 3D</a></li>
+      <li><a href="#t-zrna">Z-RNA</a></li>
+      <li><a href="#t-pull">Pull to switch</a></li>
+      <li><a href="#t-tools">Mouse tools, annotations, undo</a></li>
+      <li><a href="#t-measure">Measurements, selections, scenes</a></li>
+      <li><a href="#t-style">Colours, palettes, surface</a></li>
+    </ol>
+    <p class="toc-group">Analyse</p>
+    <ol>
+      <li><a href="#t-switch">Switch analysis</a></li>
+      <li><a href="#t-pathway">Pathway A &rarr; B</a></li>
+      <li><a href="#t-map">Topology-aware ensemble map</a></li>
+      <li><a href="#t-conditions">Conditions and ligands</a></li>
+      <li><a href="#t-probing">Probing data (SHAPE, DMS)</a></li>
+      <li><a href="#t-confidence">Per-nucleotide confidence</a></li>
+      <li><a href="#t-expdata">SAXS, FRET, cryo-EM</a></li>
+      <li><a href="#t-advanced">Advanced analyses</a></li>
+      <li><a href="#t-screening">Compound screening</a></li>
+      <li><a href="#t-metrics">Energies and metrics</a></li>
+    </ol>
+    <p class="toc-group">Share and automate</p>
+    <ol>
+      <li><a href="#t-export">Publication output</a></li>
+      <li><a href="#t-rcv">The .rcv file</a></li>
+      <li><a href="#t-console">Command console</a></li>
+      <li><a href="#t-cli">Command line and batch</a></li>
+    </ol>
+    <p class="toc-group">Customise</p>
+    <ol>
+      <li><a href="#t-layout">Language and layout</a></li>
+      <li><a href="#t-plugins">Plugins</a></li>
+      <li><a href="#t-keys">Keyboard shortcuts</a></li>
+    </ol>
+  </nav>
+
+  <div class="tut-body steps">
+
+    <!-- ---------------- GET STARTED ---------------- -->
+    <p class="t-group">Get started</p>
+
+    <h3 id="t-start">The start page</h3>
+    <p>When RCV starts, it shows the two ways to use it, side by side:</p>
+    <ol>
+      <li><b>Predict RNA conformations from sequence(s).</b> Paste one RNA sequence, or several in FASTA format,
+          and click <i>Predict conformations</i> (<a href="#t-predict">next section</a>).</li>
+      <li><b>View experimental or predicted structures of one RNA.</b> Click <i>Open files&hellip;</i> or drop files
+          on the card: PDB/mmCIF files, a multi-model NMR file, an <code>.rcv</code> file or a prediction folder.
+          Several structure files of the same RNA open together as one ensemble. <i>Fetch PDB&hellip;</i> downloads
+          an entry from the PDB; <i>Demo ensembles</i> opens examples to look around first
+          (<a href="#t-open">Open your own structures</a>).</li>
+    </ol>
+    <p><b>Recent predictions</b>, below the two cards, lists the latest runs in your projects folder; click one to
+    reopen it instantly. <i>Browse folders&hellip;</i> and <i>All prediction runs&hellip;</i> find older ones. You can
+    come back to the start page at any time with the start-page button in the toolbar or <kbd>Ctrl+H</kbd>, and the
+    <b>globe button</b> at the top chooses the interface language.</p>
+    <figure>
+      <img src="images/rcv_welcome.png" width="1200" height="630" alt="RCV start page with the two ways to use RCV" loading="lazy">
+      <figcaption>The start page: 1 &middot; predict from sequence(s), 2 &middot; view structures of one RNA.</figcaption>
+    </figure>
+    <div class="try"><b>Try it:</b> click <i>Demo ensembles</i>. Three ensembles open in the left panel: the TAR
+    NMR ensemble and the TAR and tRNA predictions. The rest of this tutorial uses them.</div>
+
+    <h3 id="t-predict">Predict from sequence</h3>
+    <p>RCV predicts an <b>ensemble</b> of distinct all-atom 3D conformations from a sequence with its built-in
+    <em>rnafold3d</em> engine. The engine looks for related experimental structures (templates) in its built-in
+    library of 3,964 RNA chains from the PDB and builds 3D models on them; it also builds models for several
+    ViennaRNA secondary-structure hypotheses (the MFE and distinct suboptimal structures), with junction shapes
+    taken from known structures, searches their folds, validates every model and keeps a ranked set of
+    structurally different conformations (<a href="#about">How it works</a>). Everything runs on your own CPU
+    cores; no internet connection and no GPU are needed.</p>
+    <h4>One sequence</h4>
+    <ol>
+      <li>Paste the sequence into the box on the start page: plain text or FASTA, T is read as U. The line under the
+          box checks the input as you type and estimates the run time. Leave the box empty to run the demo sequence
+          (HIV-1 TAR, 29 nt).</li>
+      <li>Optional: open <i>Advanced settings</i> to set
+        <ul>
+          <li>a <b>name</b> for the run;</li>
+          <li>the <b>number of conformations</b> to keep;</li>
+          <li>the <b>sampling depth</b>: <i>Fast</i>, <i>Standard</i> or <i>Thorough</i> (2, 4 or 8 trajectories per
+              kept conformation; deeper sampling takes longer and explores more);</li>
+          <li>the number of <b>CPU cores</b>;</li>
+          <li>a <b>known secondary structure</b> in dot-bracket notation, if you have one;</li>
+          <li>the <b>random seed</b>. The same seed and version always give the same result;</li>
+          <li><b>Use related experimental structures (templates)</b>, on by default. Switch it off for a
+              physics-only prediction, for example to test whether a design folds on its own.</li>
+        </ul></li>
+      <li>Click <b>Predict conformations</b> (or press <kbd>Ctrl+Enter</kbd>).</li>
+    </ol>
+    <p>The progress view shows each stage (secondary structures &rarr; 3D sampling &rarr; validation and selection
+    &rarr; opening the viewer), a progress bar with the time left, and plain-language notes on what the engine is
+    doing: the templates found, the ViennaRNA hypotheses and their energies, the cores used, trajectories that were
+    rejected and why, and the conformations kept. <i>Cancel</i> stops the engine. When the run finishes, the viewer opens. The run
+    folder holds PDB and mmCIF files, the engine manifest and a <code>&lt;name&gt;.rcv</code> file.</p>
+    <h4>Several sequences (batch)</h4>
+    <ol>
+      <li>Paste a multi-record FASTA text, or use <i>Load a FASTA file&hellip;</i> (dropping a FASTA file on the box
+          works too). A dot-bracket line after a sequence is used as its known secondary structure.</li>
+      <li>RCV lists the sequences with a check for each and offers <b>Predict N sequences</b> (up to 100). The
+          sequences run one after another, each on all chosen cores.</li>
+      <li>The progress view shows one stage per sequence and an overall time estimate. A failed sequence does not
+          stop the batch.</li>
+      <li>When the batch ends, a table lists every sequence (conformations, best score, MFE &Delta;G, number of 2D
+          states, time, status). <b>Choose the prediction to open</b> (radio button or double-click, then
+          <i>Open selected in the viewer</i>). The others stay in the batch folder as <code>.rcv</code> files, with
+          <code>batch_summary.csv</code> and <code>batch.json</code>.</li>
+    </ol>
+    <p>The <i>Details</i> tab shows the template of every conformation, with a link to its PDB entry.</p>
+    <p class="muted">Typical run times on an 8-core laptop: a 12–14 nt hairpin with Fast sampling, 10–60 s;
+    a 29 nt hairpin with Standard sampling, 5–7 minutes. With 16 cores and Thorough sampling, the 60&ndash;250 nt
+    CASP16 RNAs took 1&ndash;7 minutes each (<a href="#benchmark">Benchmark</a>).</p>
+    <p class="ref">Reference: user guide <a href="guide/#2-start-page">§2</a>,
+    <a href="guide/#3-prediction-progress-and-batch-results">§3</a>,
+    <a href="guide/#31-how-the-rcv-engine-builds-3d-models-073">§3.1</a>.</p>
+
+    <h3 id="t-mods">Modified nucleotides <span class="muted" style="font-size:14px;font-weight:400">(experimental)</span></h3>
+    <p>RNAs in cells and RNA drugs carry modified nucleotides. RCV knows <b>97</b> of them: methylations (m6A, m1A,
+    m5C, m7G&hellip;), pseudouridine and m1&Psi;, inosine and other editing products, oxidative damage (8-oxo-G),
+    hypermodified tRNA nucleosides, and sugar and backbone modifications (2&prime;-O-methyl, 2&prime;-F, LNA,
+    phosphorothioate).</p>
+    <ol>
+      <li>Write them in the sequence with brackets, and <code>*</code> for a phosphorothioate:
+          <code>GGC[m6A]CU[Y]A*G</code>. Or click <i>&Psi; Modified nucleotides&hellip;</i> on the start page: a map of
+          the sequence, a searchable list per base with pairing badges, and presets (m6A at DRACH motifs, every U
+          &rarr; m1&Psi;).</li>
+      <li>Predict as usual. The 2D prediction uses ViennaRNA&rsquo;s measured parameters where they exist (m6A, &Psi;,
+          inosine, dihydrouridine&hellip;) and estimated corrections otherwise; modifications that block pairing keep
+          their nucleotide unpaired. The 3D search builds the modification&rsquo;s atoms and uses its sugar pucker,
+          syn/anti preference, hydrogen bonds, water bridge (&Psi; N1-H) and stacking.</li>
+      <li>In the viewer, <i>Colour by &rsaquo; Modified nucleotides</i>, <code>select modified</code> or
+          <code>resn m6A</code> in the console; the methods text lists them.</li>
+    </ol>
+    <p class="muted">Experimental: the corrections for modifications without measured parameters are estimates.
+    The command line takes <code>--modifications POS:CODE,&hellip;</code>; <code>rnafold3d modifications</code>
+    lists the catalogue.</p>
+
+    <h3 id="t-open">Open your own structures</h3>
+    <p>RCV is also a viewer and analysis tool for structures from anywhere: NMR ensembles, MD snapshots, or models
+    from any 3D predictor.</p>
+    <ul>
+      <li><b>Formats:</b> PDB, mmCIF, multi-model (NMR) files, <em>rnafold3d</em> prediction folders,
+          <code>.rcv</code> files and RCV workspaces.</li>
+      <li><b>How to open:</b> <i>Open files&hellip;</i> on the start page, <i>File &rsaquo; Open</i>
+          (<kbd>Ctrl+O</kbd>), or drop files anywhere on the window.</li>
+      <li><b>One ensemble from several files.</b> Several structure files, or the models of one multi-model file,
+          open together as <b>one ensemble</b> of the same RNA, in file-name order (<code>model_2</code> before
+          <code>model_10</code>). The first is the reference for superposition. Residues are matched by position when
+          the sequences are identical, otherwise by author numbering. Files of different RNAs opened together give
+          one ensemble per RNA.</li>
+      <li><b>Fetch from the PDB</b> (<i>Fetch PDB&hellip;</i>, <kbd>Ctrl+Shift+F</kbd>, or console
+          <code>fetch 1ANR</code>): type a 4-character PDB ID, optionally a chain. RCV downloads the mmCIF file from
+          the RCSB PDB into <code>projects/fetched/</code> and opens it. This is the only time RCV uses the internet,
+          and only when you ask.</li>
+    </ul>
+    <p>From a terminal:</p>
+<pre><code>rcv models/*.pdb          # several files of one RNA: one ensemble, one conformation per file
+rcv models/               # the same from a folder
+rcv 1ANR.cif              # multi-model file: one conformation per model
+rcv 1ANR.cif --chain B    # one chain of a multi-chain file
+rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
+    <p class="muted">Wildcards such as <code>models\*.pdb</code> also work in the Windows Command Prompt and
+    PowerShell. Multi-chain complexes and non-canonical base-pair annotation are not supported yet.</p>
+    <div class="try"><b>Try it:</b> press <kbd>Ctrl+Shift+F</kbd>, type <code>1EHZ</code> and compare the crystal
+    structure of tRNA<sup>Phe</sup> with the demo prediction.</div>
+    <p class="ref">Reference: user guide <a href="guide/#11-files-rcv-structures-workspaces">§11</a>.</p>
+
+    <h3 id="t-af3">AlphaFold&nbsp;3 in RCV</h3>
+    <p>RCV can show AlphaFold&nbsp;3 predictions as ensembles, with all its analyses (switching, pathways, probing
+    data, publication output). AlphaFold&nbsp;3 is not included in RCV.</p>
+    <ul>
+      <li><b>AlphaFold Server results.</b> Download the <code>.zip</code> of a job from the
+          <a href="https://alphafoldserver.com/">AlphaFold Server</a> and open it with <i>AlphaFold Server
+          results</i> on the start page (card 2). All sampled models open as one ensemble, best ranking score
+          first, with the pLDDT of every nucleotide (colour by <i>Confidence</i>), the ranking score, pTM and the
+          fraction disordered as metrics. The output folder of a local AlphaFold&nbsp;3 run opens the same way.</li>
+      <li><b>Your own AlphaFold&nbsp;3 installation.</b> On the start page (card 1) choose <i>Engine: AlphaFold&nbsp;3
+          (local)</i> and fill in <i>AlphaFold&nbsp;3 settings&hellip;</i> once: the Python of the AlphaFold&nbsp;3
+          environment, <code>run_alphafold.py</code>, the model parameters and, optionally, the databases. For
+          Docker, WSL or a cluster, give a custom command instead. <i>Check</i> tests the installation. RCV writes
+          the input, runs AlphaFold&nbsp;3, shows its log and opens every model as one ensemble.</li>
+    </ul>
+    <p class="ref">Reference: user guide <a href="guide/#2-start-page">§2</a>,
+    <a href="guide/#32-alphafold-3-on-this-computer-073-optional">§3.2</a>.</p>
+
+    <!-- ---------------- EXPLORE ---------------- -->
+    <p class="t-group">Explore</p>
+
+    <h3 id="t-window">Explore the ensemble</h3>
+    <figure>
+      <img src="images/rcv_viewer.png" width="1600" height="1000" alt="RCV main window" loading="lazy">
+      <figcaption>The main window: conformations on the left, the 3D view with the 2D window and the sequence bar,
+      and the analysis panel on the right.</figcaption>
+    </figure>
+    <table>
+      <tr><th style="width:24%">Area</th><th>What it does</th></tr>
+      <tr><td>Left panel</td><td>Open ensembles and their conformations, ordered by energy or any other metric, each
+          with a value bar, a validation mark and a small 2D drawing. <b>Hover</b> = orange ghost preview,
+          <b>click</b> = morph to it, <b>right-click</b> = transition video, compare, save as PDB.</td></tr>
+      <tr><td>3D view</td><td>Drag to rotate, right-drag or Shift-drag to pan, wheel to zoom, Ctrl-drag to roll,
+          double-click to centre. <b>Right-click a residue</b> for its menu: select the residue, its pair, helix or
+          neighbours; show sticks or spheres, hide, label, colour; zoom; measure from here. Inside a selection, the
+          action applies to the whole selection.</td></tr>
+      <tr><td>Sequence bar</td><td>The sequence coloured like the structure, with the dot-bracket of the shown
+          conformation underneath (<a href="#t-2d">Linked 2D and 3D</a>).</td></tr>
+      <tr><td>Timeline</td><td>Previous / play / next, a scrubber with an energy sparkline (drag it to morph
+          continuously), morph and hold times, loop.</td></tr>
+      <tr><td>Right panel</td><td><b>Energy</b> (below), <b>Switch</b> (<a href="#t-switch">10</a>),
+          <b>Pathway</b> (<a href="#t-pathway">11</a>), <b>Details</b> (selection, named selections and scenes,
+          measurements, probing data, conformation facts, all metrics, all conformations, provenance) and plugin
+          tabs.</td></tr>
+    </table>
+    <h4>Step through the conformations</h4>
+    <ul>
+      <li><kbd>&larr;</kbd>/<kbd>&rarr;</kbd> previous/next, <kbd>Home</kbd>/<kbd>End</kbd> first/last,
+          <kbd>Space</kbd> plays through all conformations.</li>
+      <li><kbd>E</kbd> overlays the whole ensemble; <kbd>P</kbd> shows putty (tube width = flexibility across the
+          ensemble).</li>
+      <li>Morphs are smooth interpolations between superposed conformations: a visual aid, not a simulated
+          pathway.</li>
+    </ul>
+    <h4>The Energy tab</h4>
+    <p>Choose a <b>metric</b> at the top (energy, scores, descriptors, measurements, confidence…). The large value
+    shows it for the shown conformation, with the change from the previous one. Below are the energy profile, a
+    landscape view (<i>Funnel</i>, the topology-aware <i>Map</i> of <a href="#t-map">section 12</a>, or classical
+    <i>MDS</i>) whose marker follows every morph, the additive energy terms and a two-sided base-pair arc diagram.
+    Every chart has an <b>export button</b> (PDF, SVG, PNG, TIFF, copy, or <i>Open in the plot studio</i>); right-click
+    a table to copy it as tab- or comma-separated text.</p>
+    <p class="muted">The window behaves like a desktop program: text is not selected by accident, right-click shows
+    RCV's own menus, and browser shortcuts are replaced (<kbd>Ctrl+F</kbd> selects residues, <kbd>Ctrl+P</kbd>
+    exports an image).</p>
+    <p class="ref">Reference: user guide <a href="guide/#4-the-window">§4</a>.</p>
+
+    <h3 id="t-2d">Linked 2D and 3D</h3>
+    <p>The secondary structure is always in view and always in step with the 3D model.</p>
+    <h4>The 2D window</h4>
+    <p>Press <kbd>D</kbd> (or <i>View &rsaquo; 2D structure window</i>) for a small window in a corner of the 3D view.
+    It draws the secondary structure of the shown conformation (ViennaRNA NAView layout, 5′/3′ ends at the bottom):</p>
+    <ul>
+      <li>nucleotides are <b>coloured exactly like the 3D structure</b>, in any scheme and with custom colours;</li>
+      <li><b>hover</b> a nucleotide to highlight it in 3D and in the sequence bar (and the other way round);
+          <b>click</b> selects (Shift adds), <b>double-click</b> centres the 3D view on it;</li>
+      <li>when the conformation changes, the drawing <b>morphs with the 3D model</b>: pairs that break fade out in
+          the first half, new pairs fade in during the second half and stay <b>orange</b>; pseudoknotted pairs are
+          <b>purple</b> arcs;</li>
+      <li>buttons move it to another corner and switch between small, medium and large; maximise it from its title
+          bar.</li>
+    </ul>
+    <h4>The sequence bar</h4>
+    <p>The sequence, numbered and coloured like the structure, with the dot-bracket of the shown conformation
+    underneath. Positions whose pairing changed since the previous conformation are <b>underlined</b>. Click,
+    Shift+click or drag to select; hover to highlight in 3D and 2D.</p>
+    <p>The same 2D drawing appears in transition videos, figure panels and the interactive HTML page.</p>
+    <div class="try"><b>Try it:</b> open the TAR prediction, press <kbd>D</kbd>, then step with <kbd>&rarr;</kbd>.
+    Watch which pairs turn orange and which positions are underlined in the sequence bar.</div>
+    <p class="ref">Reference: user guide <a href="guide/#5-the-2d-structure-window">§5</a>.</p>
+
+    <h3 id="t-zrna">Z-RNA: left-handed helices</h3>
+    <p>Some GC-rich RNA helices turn into the left-handed <b>Z-form</b> at high salt, with 8-substituted purines or
+    when a Z-binding protein (Z&alpha; of ADAR1, ZBP1) holds them; Z-RNA is studied in innate immunity and
+    necroptosis. RCV finds it on its own.</p>
+    <ul>
+      <li><b>Identification</b> (on by default): every displayed frame &mdash; a conformation, a morph, a pull, a
+          video frame &mdash; is checked for runs of at least three stacked Watson&ndash;Crick pairs with a left-handed
+          twist and syn purines. Only high-confidence regions are shown, in their own colour (magenta halo, dashed
+          axis and a <i>Z-RNA</i> badge in 3D, a tag in 2D). It finds the Z duplexes of PDB 2GXB and 1T4X and
+          nothing in the 3,964 chains of the template library. <i>View &rsaquo; Z-RNA regions</i> switches it off;
+          <code>select zrna</code> in the console.</li>
+      <li><b>Prediction</b> <span class="muted">(experimental, off by default)</span>: start page &rsaquo;
+          <i>Advanced settings &rsaquo; Predict Z-RNA (left-handed helices) when likely</i>, with the Na<sup>+</sup>
+          concentration and an optional Z-binding protein. When the estimated A&rarr;Z free energy of a helix segment
+          is favourable, RCV adds a hypothesis with that segment built as a Z-form stem (1.1&ndash;1.4&nbsp;&Aring; from
+          the experimental structures). Runs take about 25&ndash;50&nbsp;% longer.</li>
+    </ul>
+
+    <h3 id="t-pull">Pull to switch</h3>
+    <p>Ask the structure directly: <i>what happens if this part moves over there?</i></p>
+    <ol>
+      <li>Choose the <b>Pull</b> tool (<kbd>G</kbd>), or hold <kbd>Alt</kbd>.</li>
+      <li>Drag a residue. The structure stretches elastically, and the computed conformation that best matches the
+          pull is shown as an <b>orange ghost</b> with its energy change.</li>
+      <li>Release: the structure morphs to that conformation. Among about equally good matches RCV takes the most
+          stable one (relatively stable, not necessarily the lowest).</li>
+      <li>If no existing conformation fits, click <b>Explore new conformations</b>. RCV runs the engine with your pull
+          as a temporary bias, relaxes the new models without it, and adds the stable ones to the ensemble. This
+          takes a few minutes; you can keep working.</li>
+    </ol>
+    <p class="muted">In tests on TAR, the chosen conformation put the dragged residue 2.3–3.2 Å from the cursor,
+    against about 6 Å for staying put. Pull switching chooses among computed conformations; helices are rigid.</p>
+    <p class="ref">Reference: user guide <a href="guide/#6-pull-to-switch">§6</a>.</p>
+
+    <h3 id="t-tools">Mouse tools, annotations and undo</h3>
+    <p>The left mouse button works like in a drawing program. Choose the tool in the toolbar or with one key:</p>
+    <table>
+      <tr><th style="width:18%">Tool</th><th style="width:12%">Key</th><th>Left button in the 3D view</th></tr>
+      <tr><td>Select</td><td><kbd>V</kbd></td><td>Click selects a residue (Shift adds), drag rotates.</td></tr>
+      <tr><td>Pull</td><td><kbd>G</kbd> / <kbd>Alt</kbd></td><td>Drag a residue to switch conformation (<a href="#t-pull">Pull to switch</a>).</td></tr>
+      <tr><td>Paint</td><td><kbd>B</kbd></td><td>Click or drag over residues (or single atoms) to give them the paint colour. The chip next to the tool picks palette colours or any colour.</td></tr>
+      <tr><td>Label</td><td><kbd>T</kbd></td><td>Click a residue to label it; drag labels to move them; double-click or right-click a label to edit text, colour, size, arrow and box; <kbd>Delete</kbd> removes it.</td></tr>
+      <tr><td>Measure</td><td><kbd>M</kbd></td><td>Click two atoms for a distance (<a href="#t-measure">next section</a>).</td></tr>
+    </table>
+    <p><b>Annotations</b> are residue labels, region labels (a bracket over a selection, for example
+    "anticodon stem") and free notes or titles (<i>Edit &rsaquo; Add a title / note</i>). They follow the structure
+    during morphs, appear in images, figure panels and videos, and are saved in <code>.rcv</code> files.</p>
+    <p><b>Undo / redo</b> (<kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Y</kbd>) step through every edit of the open ensemble:
+    annotations, paint and custom colours, labels, hidden residues, representations, measurements, selection,
+    colour scheme, style, background, surface and transparency, including changes made with console commands. Each
+    ensemble has its own history. <b>Clear</b> (eraser button, Edit menu) removes one kind of edit at a time, or
+    everything; clearing can be undone too.</p>
+    <p class="ref">Reference: user guide <a href="guide/#41-mouse-tools-annotations-undo">§4.1</a>.</p>
+
+    <h3 id="t-measure">Measurements, named selections and scenes</h3>
+    <ul>
+      <li><b>Measurements.</b> With the Measure tool (<kbd>M</kbd>), click two atoms for a distance; the console adds
+          angles and dihedrals. Measurements are dashed lines with live values that <b>follow every morph</b>. Each
+          measurement also becomes a metric, so you can plot its value across all conformations in the Energy tab
+          and export it in the CSV table.</li>
+      <li><b>Named selections</b> (console <code>select name, …</code> or <i>+ Selection</i> in the Details tab)
+          are chips you can click to reselect, zoom to or delete. Any command accepts them by name.</li>
+      <li><b>Scenes</b> (<code>view save name</code> or <i>+ Scene</i>) remember the camera, conformation, colours,
+          representation, overlay, putty and selection. Recalling a scene flies the camera there and morphs to its
+          conformation, which makes it easy to return to the same figure view.</li>
+    </ul>
+<pre><code>distance d1, 22/N1, 27/N3        # a distance between two atoms (residue/atom)
+angle a1, 22/P, 23/P, 24/P
+select bulge, resi 23-25
+view save closeup                # later: view closeup
+metric measure.d1                # plot d1 across the ensemble</code></pre>
+    <p>All of these, plus custom colours, labels and hidden residues, are saved in <code>.rcv</code> files.</p>
+    <p class="ref">Reference: user guide <a href="guide/#10-measurements-named-selections-and-scenes">§10</a>.</p>
+
+    <h3 id="t-style">Representations, colours, palettes and surface</h3>
+    <ul>
+      <li><b>Representations</b> (<kbd>1</kbd>–<kbd>5</kbd>): Cartoon, Cartoon + atoms, Sticks, Ball &amp; stick,
+          Spheres, for the whole RNA or, from the console, for part of it (<code>show sticks, switching</code>).</li>
+      <li><b>Colour schemes</b> (toolbar or <kbd>C</kbd>): Nucleotide, Helices, Structure elements (stem, hairpin loop,
+          internal loop, bulge, multibranch loop, pseudoknot, exterior), Base pairing, Pairing frequency, Switching
+          residues, Flexibility (RMSF), Displacement from previous, Position, Uniform, and, after the analyses,
+          Mutation sensitivity, Kinetic sensitivity, Mechanism, Reactivity and Confidence. Every scheme has a legend;
+          custom colours go on top.</li>
+      <li><b>Styles and backgrounds:</b> Studio, Illustrative, Glossy, Depth cue, Plain; white, paper, ice blue, navy,
+          dark, black or custom.</li>
+      <li><b>Palettes</b> (<i>Color &rsaquo; Palettes and custom colours&hellip;</i>): RCV, Okabe–Ito and Tol bright /
+          muted (colour-blind safe), Pastel, Grayscale for print, or your own. The palette drives helix, element and
+          nucleotide colours, the paint tool, annotations, measurements and plots, so a whole figure changes with one
+          click. <i>Duplicate to edit</i> makes an editable copy; palettes can be shared as JSON. The
+          <b>colour-vision check</b> simulates deuteranopia, protanopia and tritanopia and names the pair of colours
+          readers may confuse.</li>
+      <li><b>Molecular surface</b> (<kbd>U</kbd>, or <code>show surface, selection</code>): a smooth Gaussian surface,
+          coloured like the residues under it and recomputed during morphs and videos (a 76-nt tRNA in about
+          0.15 s).</li>
+      <li><b>Transparency per object</b> (<i>View &rsaquo; Surface and transparency&hellip;</i>, or
+          <code>set transparency, 0.5, surface</code>): separate opacity for cartoon, bases, atoms, surface and the
+          ensemble overlay, for example a 40 % surface over an opaque cartoon.</li>
+    </ul>
+    <p class="ref">Reference: user guide <a href="guide/#13-representations-colours-and-styles">§13</a>.</p>
+
+    <!-- ---------------- ANALYSE ---------------- -->
+    <p class="t-group">Analyse</p>
+
+    <h3 id="t-switch">Switch analysis</h3>
+    <div class="side-img">
+      <div>
+        <p>For an RNA switch the questions are usually: <i>which state dominates, and what would change that?</i>
+        The <b>Switch</b> tab answers them at the secondary-structure level with ViennaRNA (Turner 2004
+        energies).</p>
+        <ol>
+          <li><b>Read the 2D states.</b> The table lists the distinct secondary structures of the ensemble's
+              conformations, each with its free energy, its probability in the full ViennaRNA ensemble, its
+              <b>share of the population</b> among these states (Boltzmann) and the number of models (click to step
+              through them). The MFE and the ensemble free energy are shown for reference.</li>
+          <li><b>Change the temperature</b> (0–95 °C) to look at thermo-switches, or open <i>Conditions</i> for salt
+              and ligands (<a href="#t-conditions">section 13</a>).</li>
+          <li><b>Choose states A and B.</b> RCV evaluates every point mutation (3 × length mutants) and draws a heat
+              map of how each shifts the balance (&Delta;&Delta;G): <b>blue favours A, orange favours B</b>,
+              saturating at ±4 kcal/mol. Hover a cell for the shift of the A/B equilibrium. The tables list the
+              strongest mutations in each direction with the probabilities of A and B in the mutant.</li>
+          <li><b>Act on it.</b> Click a cell to select the residue in 3D, copy the mutant as FASTA, or
+              <b>Predict in 3D</b> (opens the start page with the mutant ready). <i>Colour 3D by mutation
+              sensitivity</i> paints each residue by its largest |&Delta;&Delta;G|; <i>Copy scan as table</i> gives
+              all mutations as tab-separated text.</li>
+        </ol>
+      </div>
+      <figure style="margin-top:0">
+        <img src="images/rcv_switch.png" width="358" height="878" alt="Switch tab" loading="lazy">
+      </figure>
+    </div>
+    <p>With a ligand set in Conditions, the <b>ligand response</b> chart shows the share of every state from 1 nM to
+    1 mM and the half-way concentration of the states that bind.</p>
+    <p class="muted">These are secondary-structure estimates; the 3D model scores are not used, and populations are
+    not experimental values. A mutation that turns a pair non-canonical removes that pair from the state.</p>
+    <p class="ref">Reference: user guide <a href="guide/#7-switch-analysis-switch-tab">§7</a>.</p>
+
+    <h3 id="t-pathway">Pathway A &rarr; B</h3>
+    <p>The <b>Pathway</b> tab shows <b>how one conformation turns into another</b>. To start, choose A and B in the
+    tab (or <i>previous &rarr; shown</i>, or Shift+click a point on the ensemble map to make it B). It is also in
+    <i>Tools &rsaquo; Pathway A &rarr; B</i> and the console (<code>pathway conf_001, conf_005</code>). RCV answers
+    three questions.</p>
+    <figure>
+      <img src="images/rcv_pathway.png" width="1600" height="1000" alt="RCV Pathway tab" loading="lazy">
+      <figcaption>The Pathway tab for the tRNA prediction: the verdict, the routes on the ensemble map, the energy
+      along the refolding path, and in 3D the pairs that must open together before the saddle (orange) and the
+      nucleus of the new fold (blue).</figcaption>
+    </figure>
+
+    <h4>1. Is the switch feasible, and along which route?</h4>
+    <ul>
+      <li>A and B first relax into their <b>basins</b>, the local energy minima they reach by steepest descent. A
+          structure that is not itself a minimum (a frayed NMR model, a strained pair) slides into its basin first,
+          so barriers are measured between basins. If A and B reach the <b>same basin</b>, no barrier separates them:
+          they are fluctuations of one fold, and the verdict says so.</li>
+      <li>Otherwise RCV computes the <b>direct refolding path</b> (only pairs of A open, only pairs of B form) and
+          <b>routes through intermediates</b>: the basins of the other 2D states of the ensemble and local minima
+          from Boltzmann samples (fixed seed, so the result is reproducible).</li>
+      <li>The basins and the saddles between them form a network with Arrhenius rates
+          k = k₀·exp(−(saddle − E)/RT) (k₀ adjustable, default 10⁶ s⁻¹). Transition path theory ranks the routes by
+          reactive flux, and the <b>time to switch</b> is the mean first-passage time from A to B.</li>
+    </ul>
+    <p><b>Reading the verdict card:</b> the effective barrier, the barriers of the direct path and of the best
+    single route, &Delta;G(A&rarr;B), the half-life of A, and a plain-language feasibility statement. For example,
+    a half-life over a year means the switch is not feasible by refolding alone; it needs unfolding, a helper such as
+    a helicase or chaperone, or happens during transcription. A <b>trap</b> note appears when a deeper well holds the
+    RNA for most of the switching time.</p>
+    <p><b>Reading the charts:</b> the map shows the routes through 3D conformations (2D-only intermediates are
+    listed, not drawn). The energy profile shows every base-pair move: relaxation into the basins (dotted), the route
+    (solid), the direct path (dashed) and the saddle. Hover a step to see which pairs open or form, highlighted in
+    3D.</p>
+
+    <h4>2. What limits it?</h4>
+    <ul>
+      <li>The <b>cooperative unit</b>: the base pairs that must open together on the climb to the highest saddle.
+          The <b>nucleus</b>: the B pairs that form right after it.</li>
+      <li><b>Rigid modules</b>: RCV splits the molecule into groups that move as one body between A and B (seeded by
+          the shared helices, fit within 2 Å). Each module is reported with its turn (degrees), shift (Å) and screw
+          axis relative to the largest module M1, and the time window of its base-pair events (0 = A, 1 = B).
+          <b>Hinges</b> are the flexible residues with the largest backbone change. The module that carries the
+          cooperative unit is the <b>rate-limiting coordinated motion</b>.</li>
+      <li><i>Colour by mechanism</i>, <i>by event order</i> or <i>by module</i> paints the 3D view.
+          <b>Play the mechanism</b> morphs A into B with the modules turning in the order of their events (chain
+          kept connected); <i>Rigid-module morph</i> moves all modules together; <i>Mechanism video&hellip;</i>
+          records it.</li>
+    </ul>
+
+    <h4>3. Which mutations change the rate?</h4>
+    <p>The <b>&phi;-value scan</b> (button in the tab, or console <code>phiscan</code>) evaluates every point mutation
+    along the route:</p>
+    <ul>
+      <li>&Delta;&Delta;G‡, the change of the barrier: <b>blue = faster switching, orange = slower</b>;</li>
+      <li>&Delta;&Delta;G, the change of the A/B balance;</li>
+      <li>&phi; = &Delta;&Delta;G‡/&Delta;&Delta;G (where |&Delta;&Delta;G| ≥ 0.6 kcal/mol): near 1 where the
+          nucleotide already looks as in B at the saddle, near 0 where it still looks as in A.</li>
+    </ul>
+    <p>The lists name the mutations that speed the switch up or slow it down most, with the factor on the rate.
+    <i>Colour 3D by kinetic sensitivity</i> and <i>Copy scan as table</i> work as in the Switch tab.</p>
+<pre><code>pathway conf_001, conf_005       # console
+phiscan
+mechanism staged                 # or: mechanism rigid
+rcv pathway tRNA.rcv --a conf_001 --b conf_005 --scan -o result.json   # command line</code></pre>
+    <div class="try"><b>Try it:</b> open the TAR prediction (its conformations come from two different secondary
+    structures), open the Pathway tab, choose one conformation of each as A and B, read the verdict and click
+    <i>Play the mechanism</i>.</div>
+    <p class="muted">The kinetics are computed for nested canonical pairs at the secondary-structure level
+    (ViennaRNA, under the current <a href="#t-conditions">conditions</a>). Barriers are upper bounds; rates are
+    order-of-magnitude estimates that scale with k₀. Rigid modules are only as reliable as the two 3D models, and the
+    morph illustrates the analysed mechanism; it is not a simulated trajectory.</p>
+    <p class="ref">Reference: user guide <a href="guide/#81-pathway-tab-how-a-turns-into-b">§8.1</a>.</p>
+
+    <h3 id="t-map">Topology-aware ensemble map</h3>
+    <p>The <b>Map</b> view (Energy tab, also in the Pathway tab, the plot studio and the HTML page) shows the whole
+    ensemble at a glance:</p>
+    <ul>
+      <li>Every secondary-structure <b>topology</b>, the abstract shape of the 2D structure (<code>[]</code> one
+          hairpin, <code>[][]</code> two hairpins, <code>[[][]]</code> a multibranch helix), has its own
+          <b>disk</b>, labelled T1, T2, … with a small drawing of its 2D structure. No other topology enters it.</li>
+      <li>Disks are arranged by 3D similarity and linked when their topologies differ by one helix. Inside a disk,
+          conformations are placed by C4′ RMSD, and conformations with the same 2D state stay together.</li>
+      <li><b>Click</b> a point to morph to it; <b>Shift+click</b> makes it B in the Pathway tab, whose routes are
+          drawn on the map.</li>
+      <li>The caption reports how faithful the map is (trustworthiness, topology purity, stress), compared with
+          classical MDS, which is still available as <i>MDS</i>.</li>
+    </ul>
+    <p>In the plot studio, the map can be coloured by any metric and exported with the A &rarr; B routes.</p>
+    <p class="ref">Reference: user guide <a href="guide/#82-ensemble-map">§8.2</a>; validation in
+    <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/V07_VALIDATION.md">V07_VALIDATION.md</a>.</p>
+
+    <h3 id="t-conditions">Conditions and ligands</h3>
+    <p>The balance between conformations depends on the environment. Open <i>Tools &rsaquo; Conditions&hellip;</i>, or
+    the conditions link in the Switch and Pathway tabs, and set:</p>
+    <ul>
+      <li><b>Temperature</b> in °C;</li>
+      <li><b>Na⁺ concentration</b> in mM (ViennaRNA salt correction; 1021 mM is the standard state of the Turner
+          parameters);</li>
+      <li>a <b>ligand</b> that binds an aptamer forming a hairpin or interior loop: the preset
+          <b>theophylline</b> aptamer (Kd 0.32 µM), or your own motif and Kd, and its concentration in µM. Every
+          structure that forms the motif is stabilised by −RT ln(1 + c/Kd) (two-state binding, ligand in excess). If
+          the motif does not occur in the sequence, RCV tells you.</li>
+      <li>optionally, <b>probing data as pseudo-energies</b> (<a href="#t-probing">next section</a>).</li>
+    </ul>
+    <p><i>Standard conditions</i> resets everything. Conditions are kept per ensemble, saved in <code>.rcv</code>
+    files and used by both the Switch and Pathway tabs, so you can compare, for example, the switching time with and
+    without ligand.</p>
+<pre><code>conditions 25, 150 mM, theophylline 10 µM
+conditions 37, no ligand
+conditions standard</code></pre>
+    <p class="ref">Reference: user guide <a href="guide/#83-conditions-temperature-salt-and-ligands">§8.3</a>.</p>
+
+    <h3 id="t-probing">Probing data (SHAPE, DMS)</h3>
+    <p>Chemical probing tells you which nucleotides are unpaired in solution. RCV uses it to check and reweight the
+    ensemble.</p>
+    <ol>
+      <li><i>Tools &rsaquo; Load probing data (SHAPE / DMS)&hellip;</i> and choose a file: position and value
+          (RNAstructure <code>.shape</code> and most lab formats), ShapeMapper <code>.map</code>, CSV with a
+          <i>reactivity</i> column, or one value per line. −999 and NaN mean no data.
+<pre><code>1	0.12
+2	0.85
+3	-999</code></pre></li>
+      <li>Keep <i>Normalise (2–8 % rule)</i> on unless your data are already normalised. For DMS, only A and C are
+          used.</li>
+      <li>Read the results:
+        <ul>
+          <li>the colour scheme <b>Reactivity</b> paints the structure, and the Details tab shows the profile under
+              the pairing of the shown conformation;</li>
+          <li>the metric <b>SHAPE agreement (AUC)</b> scores each conformation: how well reactivity predicts its
+              unpaired nucleotides (1 = perfect, 0.5 = random);</li>
+          <li>the metric <b>SHAPE data weight</b> is each conformation's weight after a maximum-entropy reweighting
+              of the ensemble to fit the data. θ sets how far the data may move the weights (smaller = more). χ²
+              before and after and the effective number of conformations are reported. Weights near the prior mean
+              the data do not distinguish the conformations.</li>
+        </ul></li>
+      <li>Optionally, use the reactivities as <b>pseudo-energies</b> for the 2D-state populations in the Conditions
+          dialog (Deigan et al. 2009). These are data-informed estimates, not free energies.</li>
+    </ol>
+    <p>The profile, the fit and the weights are saved in <code>.rcv</code> files. Console:
+    <code>probing file.shape, SHAPE</code> &middot; <code>probing clear</code>. Command line:
+    <code>rcv probing x.rcv --data file.shape [--dms]</code>.</p>
+    <p class="muted">The model treats unpaired nucleotides as reactive and paired ones as protected; it does not model
+    flexibility within loops or protection by tertiary contacts or proteins.</p>
+    <p class="ref">Reference: user guide <a href="guide/#84-probing-data-shape-dms">§8.4</a>.</p>
+
+    <h3 id="t-confidence">Per-nucleotide confidence</h3>
+    <p>When an ensemble opens, RCV estimates how accurate each nucleotide of every conformation is likely to be: its
+    predicted <b>lDDT</b> against the true structure (0–1, higher is better). This works for any model, predicted by
+    RCV or by another tool.</p>
+    <ul>
+      <li>The metric <b>Confidence (predicted lDDT)</b>, the mean over the nucleotides, appears in the Energy tab,
+          the conformation list, the plot studio and the HTML page.</li>
+      <li>The colour scheme <b>Confidence (per nucleotide)</b> shows four bands: high (≥ 0.8), medium, low and very
+          low (&lt; 0.5). Use it to see which parts of a model to trust, for example a well-defined stem next to an
+          uncertain loop.</li>
+    </ul>
+    <p>The model is a small neural network (two dense layers, about 3,200 parameters) that runs on your CPU in a
+    fraction of a second, with no GPU and nothing to download. It reads only the coordinates (pairing, stacking,
+    backbone and sugar geometry, packing, clashes, chain breaks) and never changes a structure. Turn it off in
+    <i>View &rsaquo; Preferences</i>. Command line: <code>rcv confidence x.rcv -o confidence.json</code>.</p>
+    <p class="muted">Cross-validated per-nucleotide correlation r = 0.82; on benchmark RNAs never seen in training,
+    r = 0.75–0.84. Picking the top model by confidence is not reliably better than the engine's own ranking, so the
+    ranking is kept and confidence is shown as an additional guide.</p>
+    <p class="ref">Reference: user guide <a href="guide/#85-confidence-model-optional">§8.5</a>.</p>
+
+    <h3 id="t-expdata">SAXS, FRET and cryo-EM data</h3>
+    <p>The same idea as probing data, for measurements of the overall shape: which conformations agree with the
+    data, and which mix of them fits best.</p>
+    <ol>
+      <li><i>Tools &rsaquo; Load SAXS, FRET or cryo-EM data&hellip;</i> and choose a file: a SAXS profile
+          (<i>q</i>, intensity, error), FRET distances or efficiencies between two nucleotides (with R₀), or a
+          density map (MRC/CCP4). Several datasets can be loaded together.</li>
+      <li>RCV computes what each conformation predicts: the SAXS curve from all heavy atoms with a fitted scale and
+          background (χ² and R<sub>g</sub>), the FRET distances, or the correlation of the conformation&rsquo;s
+          simulated density with the map after placing it in the map.</li>
+      <li>The results are in a closed section of the <i>Details</i> tab: the curve, the agreement of every
+          conformation, and the weights of a maximum-entropy reweighting of the ensemble that fits all datasets
+          jointly.</li>
+    </ol>
+    <p>Data and fits are saved in <code>.rcv</code> files and described in the methods text.</p>
+    <p class="ref">Reference: user guide <a href="guide/#84-probing-data-shape-dms">§8.4</a>.</p>
+
+    <h3 id="t-advanced">Advanced analyses</h3>
+    <p>Seven analyses sit at the bottom of the Switch, Pathway and Details tabs as closed sections marked
+    <i>advanced</i>. Nothing is computed until you open a section and press its button. A click on a row selects
+    the nucleotides in 3D and 2D, and every table copies into a spreadsheet.</p>
+    <ul>
+      <li><b>Switch &rsaquo; Experiments that tell A from B</b>: disrupt-and-rescue double mutants (one mutation
+          breaks a pair only one state has, the second restores it), the segments where SHAPE/DMS reactivity
+          should differ, and nucleotide pairs for FRET or DEER labels whose distance differs most.</li>
+      <li><b>Switch &rsaquo; Variants</b>: paste substitutions such as <code>G34U</code> or
+          <code>A12C+G30C</code>; RCV reports how much the pairing changes (the riboSNitch measure), pairs gained
+          and lost, and with two states the shift between them.</li>
+      <li><b>Pathway &rsaquo; Folding during transcription</b>: the most stable structure of the growing RNA at
+          every length, which pairs are kept and which are temporary, and where the structure rearranges.</li>
+      <li><b>Details &rsaquo; Structural motifs</b>: hairpin loop types (GNRA, UNCG&hellip;), bulges and internal
+          loops with their bend, junctions and coaxial stacks, pseudoknots, non-canonical pairs, base triples and
+          A-minor contacts.</li>
+      <li><b>Details &rsaquo; Pockets</b>: open space that could hold a small molecule, ranked; with <i>Compare
+          with</i>, the sites that open or close between two conformations.</li>
+      <li><b>Details &rsaquo; Target sites</b>: the cost of opening every 14&ndash;25-nt window and how often it is
+          unpaired, for antisense oligonucleotides, siRNAs and probes, with the antisense sequence.</li>
+      <li><b>Details &rsaquo; Compare with another ensemble</b> of the same RNA (wild type and mutant, RCV and
+          AlphaFold&nbsp;3): the regions that moved, RMSD, TM-score, local agreement and pairing differences.</li>
+    </ul>
+    <p class="ref">Reference: user guide <a href="guide/#86-advanced-analyses-inside-the-tabs-074-075">§8.6</a>.</p>
+
+    <h3 id="t-screening">Compound screening <span class="muted" style="font-size:14px;font-weight:400">(experimental)</span></h3>
+    <p>Which compounds fit conformation A much better than conformation B &mdash; the ones that could hold the switch
+    in A? This is the question an ensemble makes possible and a docking program on one structure cannot ask.</p>
+    <ol>
+      <li><i>Tools &rsaquo; Compound screening&hellip;</i> (or the button in the Switch tab) opens the screening
+          window; the main window stays as it is.</li>
+      <li><b>Target</b>: choose A (to stabilise) and B (to block; optional) and the site: a pocket, or the
+          nucleotides selected in the main window.</li>
+      <li><b>Library</b>: an SDF, MOL or MOL2 file with 3D coordinates and hydrogens. Try the four example
+          compounds first; a run takes about a minute.</li>
+      <li><b>Run</b> and watch the table fill. <i>Selectivity</i> = score(B) &minus; score(A), positive when the
+          compound prefers A. <i>Show in 3D</i> draws the pose; export as CSV or as an SDF of poses.</li>
+    </ol>
+    <p>Command line: <code>rnafold3d pockets x.pdb</code>,
+    <code>rnafold3d dock --receptor rna.pdb --ligand compound.sdf --pocket 1 --out poses.sdf</code> and
+    <code>rnafold3d screen</code>.</p>
+    <p class="muted">The result is a ranking to choose a few compounds to test, not an affinity and not a claim
+    that a compound binds. The RNA is rigid in both conformations. The window shows what the scoring function was
+    measured at (mean AUC 0.864 on six targets; poor where the ligand binds through Mg<sup>2+</sup>).</p>
+    <p class="ref">Reference: user guide <a href="guide/#87-compound-screening-window-075-experimental">§8.7</a> and
+    <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/SCREENING_STATUS.md">screening status</a>.</p>
+
+    <h3 id="t-metrics">Energies and metrics</h3>
+    <p>Choose any of these in the metric selector of the Energy tab, sort the conformation list by it, or plot it.</p>
+    <table>
+      <tr><th style="width:28%">Metric</th><th>What it means</th></tr>
+      <tr><td>Model score</td><td>The engine's score for its own predictions (dimensionless), split into terms
+          (clashes, chain closure, loops, stacking, electrostatics…). It ranks models; it is not a free energy, and
+          ranks are not populations.</td></tr>
+      <tr><td>Evaluator energy</td><td>For every source, kcal/mol-scaled: ΔG of the 2D structure (Turner) +
+          electrostatics + loop/tertiary stacking + clash penalty. A transparent heuristic for comparing conformations
+          of one sequence.</td></tr>
+      <tr><td>Descriptors</td><td>Base pairs, pseudoknotted pairs, stacks, radius of gyration, overlaps, C4′ RMSD to
+          the first conformation and to the mean.</td></tr>
+      <tr><td>Measurements</td><td>Every distance, angle or dihedral you measure (<a href="#t-measure">section 8</a>).</td></tr>
+      <tr><td>Confidence, SHAPE agreement, data weight</td><td>After the confidence model and probing data
+          (<a href="#t-confidence">15</a>, <a href="#t-probing">14</a>).</td></tr>
+    </table>
+    <p class="ref">Reference: user guide <a href="guide/#12-energies-and-metrics">§12</a>.</p>
+
+    <!-- ---------------- SHARE ---------------- -->
+    <p class="t-group">Share and automate</p>
+
+    <h3 id="t-export">Publication output</h3>
+    <table>
+      <tr><th style="width:24%">Output</th><th>How</th></tr>
+      <tr><td>Image</td><td><kbd>Ctrl+E</kbd>. PNG, TIFF or PDF at journal sizes and 300–1200 dpi, transparent
+          background, legend, labels, annotations, measurements and the energy panel (vector in PDF). <kbd>S</kbd> saves
+          a quick PNG.</td></tr>
+      <tr><td>Plot studio</td><td><i>Export &rsaquo; Plot studio</i>, or the export button of any chart.</td></tr>
+      <tr><td>Figure panels</td><td><i>Export &rsaquo; Figure panels</i>. Several conformations in the same
+          orientation, each with its 2D structure.</td></tr>
+      <tr><td>Video</td><td><i>Export &rsaquo; Video</i> or <i>Transition A &rarr; B</i>. MP4, WebM or PNG frames,
+          720p to 4K.</td></tr>
+      <tr><td>Interactive HTML</td><td><i>Export &rsaquo; Interactive HTML page</i>. One file that opens in any
+          browser.</td></tr>
+      <tr><td>Methods text</td><td><i>Export &rsaquo; Methods text</i>. A methods paragraph, references and
+          citation.</td></tr>
+      <tr><td>Data</td><td>PDB of one or all conformations, energy table as CSV, <code>.rcv</code>.</td></tr>
+    </table>
+    <p>All figure text uses <b>Liberation Sans</b> (bundled, free to embed, same letter widths as Helvetica/Arial),
+    and PDF files embed it, so figures look the same on every computer. Interface translations never change figure
+    text.</p>
+
+    <h4>Plot studio</h4>
+    <p>Publication plots of the ensemble at journal widths (single column 89 mm, 1.5 column 120 mm, double column
+    183 mm, or custom), with font size in points, optional title and axis labels, as PDF/SVG (vector) or PNG/TIFF at
+    300–1200 dpi:</p>
+    <ul>
+      <li><b>Pairwise RMSD matrix</b>, optionally clustered with a dendrogram and values in the cells;</li>
+      <li><b>RMSD to a reference</b> (first, best, shown, previous or mean structure);</li>
+      <li><b>Per-residue flexibility (RMSF)</b> with a pairing track;</li>
+      <li><b>Energy vs RMSD funnel</b>, coloured by 2D state; energy profile; 2D structure as a vector drawing;</li>
+      <li><b>Ensemble map</b>, coloured by any metric, optionally with the A &rarr; B routes;</li>
+      <li><b>Refolding path A &rarr; B</b> and the <b>&phi;-value scan</b> heat map from the Pathway tab.</li>
+    </ul>
+    <figure>
+      <img src="images/rcv_plots.png" width="1081" height="611" alt="Plot studio with a clustered RMSD matrix" loading="lazy">
+      <figcaption>Plot studio: a clustered pairwise RMSD matrix.</figcaption>
+    </figure>
+
+    <h4>Figure panels</h4>
+    <p>Several conformations in the <b>same orientation</b>, lettered A, B, C…, each with its name, energy, base-pair
+    count and its 2D structure beside it, and one shared legend. Choose single, 1.5 or double column width; square,
+    4:3 or portrait panels; 300 or 600 dpi; PNG, TIFF or PDF. Presets: one panel per 2D state, the first four, or
+    previous + current. Set the view, colours and labels first; the panels use them.</p>
+    <figure>
+      <img src="images/rcv_panels.png" width="1212" height="1000" alt="Figure panels export" loading="lazy">
+      <figcaption>Figure panels: conformations A–D with their 2D structures and a shared legend.</figcaption>
+    </figure>
+
+    <h4>Videos</h4>
+    <p>A conformation tour, rotation, rock, tour + rotation, or a <b>transition A &rarr; B</b>: hold on A, morph to B
+    directly, <b>through intermediates</b> (the ensemble conformations on the lowest-RMSD route) or as the
+    <b>mechanism</b> of the Pathway tab, hold on B, optionally return to A, with an optional slow turn. The overlay
+    names A and B with their energies, plots the metric along the route, and the <b>2D inset morphs with the
+    structure</b>. Right-click a conformation for <i>Transition video current &rarr; this</i>.</p>
+    <figure>
+      <img src="images/rcv_transition.png" width="3200" height="1800" alt="A frame of a transition video" loading="lazy">
+      <figcaption>A frame of a transition video with the 2D inset and the energy along the route.</figcaption>
+    </figure>
+
+    <h4>Interactive HTML page</h4>
+    <p>One self-contained file (about 1.3 MB) that opens in any current browser without installation or internet,
+    for supplementary material, reviewers and collaborators. It shows the 3D structure, the conformation list with
+    play and morph, representations and colours, the energy profile, the morphing 2D structure, the ensemble map,
+    the pathway (when computed, with <i>Play the mechanism</i>), the sequence and the methods text. Command line:
+    <code>rcv html x.rcv -o page.html</code>.</p>
+
+    <h4>Methods text and citation</h4>
+    <p>A methods paragraph built from what the ensemble records (engine and ViennaRNA versions, sampling, seeds,
+    validation, superposition, RMSD range), extended with paragraphs on the pathway, &phi;-value scan, ensemble map,
+    probing data and confidence model when you used them, a list of references, the software citation and the
+    command log as a reproducible recipe. Check it against your protocol before use.</p>
+    <p class="ref">Reference: user guide <a href="guide/#14-publication-output">§14</a>.</p>
+
+    <h3 id="t-rcv">The .rcv file</h3>
+    <p>Save with <kbd>Ctrl+S</kbd> (<i>File &rsaquo; Save as .rcv</i>). One <code>.rcv</code> file holds <b>everything
+    about one RNA</b>: all conformations, energies, 2D structures and layouts, validation reports, provenance
+    (engine version, parameters, seeds, source-file checksums), conditions, probing data, and your view: camera,
+    colours, selections, labels, measurements, annotations, scenes and the command log.</p>
+    <ul>
+      <li>It is typically <b>10–14× smaller than PDB</b> (the 20-model TAR NMR ensemble: 77 kB instead of 1.0 MB)
+          and opens instantly, without re-evaluation.</li>
+      <li>It is an open format: a ZIP archive (rename it to <code>.zip</code> to look inside) with a JSON manifest,
+          compressed coordinates at 0.001 Å precision, the session, a thumbnail, the methods text and a README.
+          Damaged files are detected by a checksum.</li>
+      <li>The installers can register <code>.rcv</code> files, so they open with a double-click.</li>
+      <li>To keep <b>several RNAs</b> together, save a workspace (<kbd>Ctrl+Shift+S</kbd>): every open ensemble in one
+          JSON file.</li>
+    </ul>
+<pre><code>rcv convert models/*.pdb -o my_rna.rcv   # structures to one .rcv
+rcv info my_rna.rcv --methods            # what is inside, and the methods text
+rcv extract my_rna.rcv -o pdb/           # back to PDB files (--multi: one multi-model PDB)</code></pre>
+    <p>The same tools are in the <b>Tools</b> menu: <i>Convert structures to .rcv&hellip;</i>, <i>Inspect an .rcv
+    file&hellip;</i>, <i>Extract conformations as PDB&hellip;</i></p>
+    <p class="ref">Reference: user guide <a href="guide/#the-rcv-format-rcv1">the .rcv format</a>.</p>
+
+    <h3 id="t-console">Command console</h3>
+    <p>Open the console with <kbd>`</kbd> (or the terminal button). Type one command per line, arguments separated
+    by commas. <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> recall history, <kbd>Tab</kbd> completes commands, keywords, names
+    and conformation ids, pasting several lines runs them as a script, and <code>help</code> or
+    <code>help &lt;command&gt;</code> explains everything. The verbs follow the vocabulary of common molecular
+    viewers.</p>
+    <h4>Selection language</h4>
+    <table>
+      <tr><th style="width:36%">Selection</th><th>Meaning</th></tr>
+      <tr><td><code>resi 5-12+20</code> &middot; <code>pos 1-10</code></td><td>author residue numbers &middot; sequence positions</td></tr>
+      <tr><td><code>resn A+G</code> &middot; <code>chain A</code></td><td>nucleotide type &middot; chain</td></tr>
+      <tr><td><code>paired</code>, <code>unpaired</code>, <code>pk</code></td><td>base-paired / unpaired / pseudoknotted in the shown conformation</td></tr>
+      <tr><td><code>helix H2</code></td><td>residues of a helix</td></tr>
+      <tr><td><code>switching</code> &middot; <code>changed</code></td><td>pairing partner differs across the ensemble &middot; since the previous conformation</td></tr>
+      <tr><td><code>rmsf &gt; 3</code> &middot; <code>moved &gt; 2</code></td><td>flexible across the ensemble &middot; moved since the previous conformation (Å)</td></tr>
+      <tr><td><code>within 6 of resi 20</code></td><td>residues with an atom within 6 Å</td></tr>
+    </table>
+    <p>Combine with <code>and</code>, <code>or</code>, <code>not</code> and parentheses. Atoms are written
+    <code>residue/atom</code>, for example <code>34/N1</code> or <code>12/C4'</code>.</p>
+    <h4>Examples</h4>
+<pre><code>select loop, resi 23-27 and unpaired
+color orange, loop
+show sticks, switching
+distance d1, 22/N1, 27/N3
+orient helix H2
+align 1, 4, helix H1              # superpose conformations 1 and 4 on helix H1
+morph conf_001, conf_005, 2
+conditions 25, 150 mM
+pathway conf_001, conf_005
+png 3000, 2000, 600</code></pre>
+    <p>Save commands in a script file (<code>.rcvs</code>, one command per line, <code>#</code> comments) and run it
+    with <code>run script.rcvs</code>. The example <code>examples/scripts/tar_switch_figure.rcvs</code> builds a
+    reproducible figure of the TAR switch. Every command run on an ensemble is stored in its <code>.rcv</code> file,
+    and the <i>Methods text</i> dialog shows it as a recipe.</p>
+    <figure>
+      <img src="images/rcv_console.png" width="972" height="890" alt="Console with selections, colours, labels and measurements" loading="lazy">
+    </figure>
+    <p class="ref">Reference: user guide <a href="guide/#9-command-console">§9</a> (all commands).</p>
+
+    <h3 id="t-cli">Command line and batch</h3>
+    <p>RCV also works without the window, for scripts and pipelines:</p>
+<pre><code>rcv                                     # start page
+rcv --demo                              # the demo ensembles
+rcv models/*.pdb                        # several structure files of one RNA: one ensemble
+rcv batch my_rnas.fasta -o out/         # predict every sequence, one .rcv each + batch_summary.csv
+rcv convert models/*.pdb -o my_rna.rcv  # structures to one .rcv file
+rcv info my_rna.rcv --methods           # contents and methods paragraph
+rcv extract my_rna.rcv -o pdb/          # back to PDB files
+rcv html my_rna.rcv -o my_rna.html      # interactive web page
+rcv pathway my_rna.rcv --a 1 --b 5 --scan -o r.json   # how conformation 1 turns into 5
+rcv probing my_rna.rcv --data r.shape [--dms]          # agreement with probing data, reweighting
+rcv confidence my_rna.rcv -o confidence.json           # per-nucleotide confidence
+rcv engine predict …                    # the prediction engine itself (rnafold3d)</code></pre>
+    <p>Useful options: <code>--projects-dir DIR</code> (where predictions are stored), <code>--chain B</code>,
+    <code>--separate</code>, <code>--shell browser</code> (open in your browser), <code>--port</code>,
+    <code>--verbose</code>. If <code>rcv</code> is not on your path, <code>python -m rcv …</code> does the same.</p>
+    <p class="ref">Reference: user guide <a href="guide/#1-install-and-start">§1</a>.</p>
+
+    <!-- ---------------- CUSTOMISE ---------------- -->
+    <p class="t-group">Customise</p>
+
+    <h3 id="t-layout">Language and window layout</h3>
+    <p><b>Language.</b> RCV speaks English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Italiano,
+    Português (Brasil) and Русский. Choose with the <b>globe button</b> (menu bar and start page) or in
+    <i>View &rsaquo; Preferences</i>; the switch is immediate and remembered. Until you choose, RCV follows your system
+    language. Figures, charts, exports, the console and the methods text stay in English on purpose, so results look
+    the same everywhere.</p>
+    <p><b>Layout</b> (<i>Window</i> menu). Every part of the window can be shown or hidden: the ensembles panel, the
+    analysis panel, the 2D window, the console, the sequence bar, the toolbar, the playback bar, the status bar, and
+    the title and legend on the 3D view.</p>
+    <ul>
+      <li>Panels have a × in their title bar; <i>Show all panels</i> brings them back.</li>
+      <li>Side panels, the 2D window and the console can be <b>maximised</b> (title-bar button or double-click);
+          <kbd>Esc</kbd> restores them.</li>
+      <li><kbd>H</kbd> hides everything around the 3D view, <kbd>F11</kbd> switches to full screen, and
+          <i>Reset window layout</i> returns to the original arrangement. The layout is remembered.</li>
+      <li><b>Panel widths</b>: drag the inner edge of a side panel; double-click it, or <i>Window &rsaquo; Default
+          panel widths</i>, for the default. A hidden side panel folds to a strip of icons; one click opens it.</li>
+      <li><b>Presentation mode</b> (<kbd>F5</kbd>, <i>Window</i> menu): only the 3D view, full screen, with large
+          labels, title and legend. <kbd>Esc</kbd> or <kbd>F5</kbd> leaves it.</li>
+    </ul>
+    <p class="ref">Reference: user guide <a href="guide/#43-language-and-window-layout">§4.3</a>.</p>
+
+    <h3 id="t-plugins">Plugins</h3>
+    <p>Add your own colour schemes, metrics, panels, console commands or analyses. Interface plugins are JavaScript
+    modules; analysis plugins are Python files with a <code>compute(sequence, residues)</code> function.
+    <i>Plugins &rsaquo; New plugin from template&hellip;</i> writes a working, commented template, and
+    <i>Plugins &rsaquo; Plugin developer guide</i> explains the API. Built-in examples: Distance tracker and
+    Similarity matrix. Plugins run with your user rights; install only plugins you trust.</p>
+    <p>See the <a href="#plugins">Plugins</a> page for details.</p>
+
+    <h3 id="t-keys">Keyboard shortcuts</h3>
+    <table>
+      <tr><th style="width:20%">Group</th><th>Keys</th></tr>
+      <tr><td>Tools</td><td><kbd>V</kbd> select &middot; <kbd>G</kbd> pull (or <kbd>Alt</kbd>+drag) &middot; <kbd>B</kbd> paint &middot; <kbd>T</kbd> label &middot; <kbd>M</kbd> measure &middot; <kbd>Delete</kbd> remove the selected label</td></tr>
+      <tr><td>View</td><td><kbd>1</kbd>–<kbd>5</kbd> representation &middot; <kbd>C</kbd> colour scheme &middot; <kbd>U</kbd> surface &middot; <kbd>D</kbd> 2D window &middot; <kbd>`</kbd> console &middot; <kbd>E</kbd> overlay &middot; <kbd>P</kbd> putty &middot; <kbd>L</kbd> labels &middot; <kbd>F</kbd> centre on selection &middot; <kbd>R</kbd> reset &middot; <kbd>A</kbd> auto-rotate &middot; <kbd>S</kbd> snapshot</td></tr>
+      <tr><td>Conformations</td><td><kbd>&larr;</kbd>/<kbd>&rarr;</kbd> previous/next &middot; <kbd>Home</kbd>/<kbd>End</kbd> first/last &middot; <kbd>Space</kbd> play</td></tr>
+      <tr><td>Edit</td><td><kbd>Ctrl+Z</kbd> undo &middot; <kbd>Ctrl+Y</kbd> redo &middot; <kbd>Ctrl+A</kbd> select all &middot; <kbd>Ctrl+F</kbd> select (console) &middot; <kbd>Esc</kbd> cancel / clear</td></tr>
+      <tr><td>Files</td><td><kbd>Ctrl+N</kbd> new prediction &middot; <kbd>Ctrl+H</kbd> start page &middot; <kbd>Ctrl+O</kbd> open &middot; <kbd>Ctrl+Shift+F</kbd> fetch from the PDB &middot; <kbd>Ctrl+S</kbd> save .rcv &middot; <kbd>Ctrl+Shift+S</kbd> workspace &middot; <kbd>Ctrl+E</kbd> export image</td></tr>
+      <tr><td>Window</td><td><kbd>H</kbd> only the 3D view &middot; <kbd>F11</kbd> full screen &middot; <kbd>Esc</kbd> restore a maximised panel &middot; <kbd>F1</kbd> user guide &middot; <kbd>?</kbd> keyboard and mouse</td></tr>
+      <tr><td>Mouse</td><td>drag rotate &middot; right-drag pan &middot; wheel zoom &middot; Ctrl-drag roll &middot; left button = current tool &middot; double-click centre &middot; right-click residue menu</td></tr>
+    </table>
+  </div>
+  </div>
+</section>
+
+<!-- ============================== PLUGINS ============================== -->
+<section id="benchmark" class="page">
+  <h2>Benchmark: RCV versus the leading RNA structure predictors</h2>
+  <p><a href="https://predictioncenter.org/casp16/">CASP16</a> (2024) is a community-wide blind test of
+  RNA 3D structure prediction, and the most recent one whose experimental structures are public
+  (<a href="https://predictioncenter.org/casp17/">CASP17</a> published its scores in November 2026, the
+  structures not yet; <a href="#casp17">see below</a>). RCV 0.7.7 predicted its 15 single-chain RNA targets up to 250&nbsp;nt from the
+  sequence &mdash; 5 models per target, <i>thorough</i> sampling, 1&ndash;8 minutes each on a laptop CPU (Intel
+  Core Ultra&nbsp;9, 16 cores), no GPU &mdash; using as templates only structures released before 1 May 2024, the
+  start of the CASP16 prediction season. RCV&rsquo;s models and the models submitted to CASP16 by
+  AlphaFold&nbsp;3, the trRosettaRNA server and two of the top expert groups (Vfold, GuangzhouRNA) were all scored
+  the same way, with US-align as in the official assessment.</p>
+
+  <figure>
+    <img src="images/casp16_tm.svg" width="760" height="538" alt="TM-score of model 1 per CASP16 RNA target for RCV, AlphaFold 3 and the best CASP16 group" loading="lazy" style="border:0">
+    <figcaption>TM-score of the first model on every target (1 = identical to the experimental structure; above
+    about 0.45 the overall fold is right). The grey line spans the values.</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>Method</th><th>Mean TM-score, model&nbsp;1</th><th>Mean TM-score, best of 5</th><th>Median RMSD, model&nbsp;1 (&Aring;)</th><th>Overall fold right (TM&nbsp;&ge;&nbsp;0.45)</th><th>Base pairs right (INF-WC)</th></tr></thead>
+    <tbody>
+      <tr><td><b>RCV 0.7.7</b> <span class="muted">(physics + templates, no deep learning, CPU)</span></td><td><b>0.50</b></td><td><b>0.53</b></td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
+      <tr><td>RCV 0.7.6</td><td>0.50</td><td>0.53</td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
+      <tr><td>RCV 0.7.5</td><td>0.50</td><td>0.53</td><td>7.8</td><td>8 of 15</td><td>0.81</td></tr>
+      <tr><td>RCV 0.7.3</td><td>0.49</td><td>0.51</td><td>10.7</td><td>8 of 15</td><td>0.83</td></tr>
+      <tr><td>RCV 0.7.2</td><td>0.25</td><td>0.28</td><td>15.3</td><td>0 of 15</td><td>0.75</td></tr>
+      <tr><td>AlphaFold 3</td><td>0.48</td><td>0.50</td><td>8.6</td><td>8 of 15</td><td>0.92</td></tr>
+      <tr><td>trRosettaRNA (server)</td><td>0.49</td><td>0.54</td><td>9.4</td><td>9 of 15</td><td>0.85</td></tr>
+      <tr><td>Vfold</td><td>0.53</td><td>0.56</td><td>3.5</td><td>10 of 15</td><td>0.91</td></tr>
+      <tr><td>GuangzhouRNA</td><td>0.53</td><td>0.55</td><td>5.8</td><td>9 of 15</td><td>0.93</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What the comparison shows</h3>
+  <ul>
+    <li><b>RCV is as accurate as AlphaFold&nbsp;3 on CASP16.</b> The mean TM-score of its first model is 0.501
+        (AlphaFold&nbsp;3 0.480), of the best of five 0.530 (0.501); the overall fold is right on 9 of the 15
+        targets (AlphaFold&nbsp;3: 8), and RCV&rsquo;s first model is the better one on 8 of 15. RCV 0.7.2, without
+        templates, had 0.25 and none.</li>
+    <li><b>Where a related structure is known (9 targets), RCV&rsquo;s models follow it closely:</b> mean 0.65
+        (AlphaFold&nbsp;3 0.60), for example the ZTP riboswitch R1263 0.93 (AlphaFold&nbsp;3 0.66), the CVB3
+        cloverleaf R1211 0.67 (0.43) and the pre-tRNA R1221s3 0.63 (0.58).</li>
+    <li><b>New in 0.7.7, templates in another order and remote relatives.</b> No CASP16 target has such a
+        template, so CASP16 is the check that nothing else changed: model&nbsp;1 0.501 as in 0.7.6, best of five
+        0.527 &rarr; 0.530. The gain is measured where the rules apply: 13 library RNAs permuted in silico,
+        model&nbsp;1 0.38 &rarr; 0.68 (95% interval of the gain +0.22 to +0.37); the 25 library RNAs whose
+        template the alignment of remote relatives changes, 0.43 &rarr; 0.48 (+0.00 to +0.10); and
+        <a href="#casp17">CASP17</a>.</li>
+    <li><b>Since 0.7.6, the fit onto the template is repeated instead of given up.</b> When the last step of
+        a template model failed the geometry checks, the model kept a looser shape. Now the residues at fault are
+        released and the fit is repeated: on CASP16 model&nbsp;1 rose from 0.495 to 0.501 (95% interval
+        &minus;0.000 to +0.017; the tRNA R1271 0.39 &rarr; 0.47, the other targets unchanged) and the median RMSD
+        fell from 7.8 to 6.0&nbsp;&Aring;; on 48 library chains with a template, each predicted from structures
+        released before it, from 0.582 to 0.605 (+0.007 to +0.043).</li>
+    <li><b>Since 0.7.5, better without a template.</b> Hairpin loops now take their shape from known loops with a
+        matching sequence. On the 6 targets without a template, model&nbsp;1 rose from 0.26 to 0.28
+        (AlphaFold&nbsp;3 0.30), most on R1209 (0.25 &rarr; 0.34); over all 15 the median RMSD of model&nbsp;1 fell
+        from 10.7 to 7.8&nbsp;&Aring;. With 15 targets these gains are within the noise (against the engine
+        without fragments, the 95% interval of the change in mean TM-score is &minus;0.016 to +0.026).</li>
+    <li><b>Small and fast.</b> The installer is 65&ndash;71&nbsp;MB with everything included; a prediction takes
+        1&ndash;8 minutes on a laptop CPU and at most 1.3&nbsp;GB of memory. AlphaFold&nbsp;3 needs an NVIDIA GPU,
+        1&nbsp;GB of model weights and 630&nbsp;GB of sequence databases.</li>
+    <li><b>Made for RNAs that move.</b> RCV returns an ensemble of distinct conformations from different
+        secondary-structure and template hypotheses. On the two coronavirus SL5 RNAs solved in 10 and 30 cryo-EM
+        conformations, RCV&rsquo;s five models cover the experimental conformations better than AlphaFold&nbsp;3&rsquo;s
+        (mean best TM-score 0.65 and 0.38; AlphaFold&nbsp;3 0.37 and 0.26).</li>
+  </ul>
+
+  <h3 id="casp17">CASP17 (2026)</h3>
+  <p><a href="https://predictioncenter.org/casp17/">CASP17</a> published the scores of all groups and their
+  models on 30 November 2026, but not yet the experimental structures. Of its 34 single-chain RNA targets up to
+  400&nbsp;nt, 13 can be scored today: five have an entry in the PDB and are scored against it exactly as CASP
+  scored the groups (the official scores of submitted models are reproduced), and for eight the best submitted
+  model has an official TM-score of at least 0.85 and stands in for the experiment, which is an estimate with a
+  measured error of 0.005&ndash;0.05. RCV used only templates released before 27 April 2026, the start of the
+  CASP17 season. The other 21 targets will be scored when CASP releases the structures.</p>
+  <table>
+    <thead><tr><th>Mean TM-score, model&nbsp;1</th><th>RCV 0.7.7</th><th>RCV 0.7.6</th><th>Median CASP17 group</th><th>Nucleo (Das lab, first in CASP17)</th></tr></thead>
+    <tbody>
+      <tr><td>5 targets with a PDB entry: four designed RNAs without a template, one ribozyme</td><td><b>0.23</b></td><td>0.23</td><td>0.33</td><td>0.39</td></tr>
+      <tr><td>8 targets with a stand-in reference, all with a template</td><td><b>0.78</b></td><td>0.69</td><td>0.77</td><td>0.91</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>With a template RCV is at the level of the median CASP17 group</b>, and 0.14 behind Nucleo, the
+        deep-learning method of the Das lab that came first.</li>
+    <li><b>Without a template RCV is behind:</b> 0.23 against 0.33 for the median group on the designed RNAs.
+        Nothing in 0.7.7 changed this.</li>
+    <li><b>Three targets improved in 0.7.7:</b> the permuted group&nbsp;I intron R2429 (0.44 &rarr; 0.80), the
+        <i>Tetrahymena</i> ribozyme mutant R2351 (0.74 &rarr; 0.94) and the glycine riboswitch R2318
+        (0.54 &rarr; 0.64). R2429 and R2318 are the targets on which the two new rules were found, so their gain
+        is not a blind result; CASP16 above is the untouched check.</li>
+  </ul>
+  <p class="muted">Per-target results and the scripts:
+  <a href="https://github.com/PrinceWang2018/RCV/tree/master/benchmark/casp17">benchmark/casp17</a>. What the
+  leading CASP17 methods did and what RCV took from it:
+  <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/CASP17.md">docs/CASP17.md</a>.</p>
+
+  <h3>Size, speed and RNAs that move</h3>
+  <figure>
+    <img src="images/rcv_comparison.svg" width="1240" height="1010" alt="RCV next to deep-learning RNA structure predictors: download size, time per RNA on a laptop CPU, coverage of RNAs solved in several conformations, and features for RNAs that move" loading="lazy" style="border:0">
+    <figcaption>(a) Download and disk space: RCV&rsquo;s complete installer next to the model weights and sequence
+    databases of AlphaFold&nbsp;3, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (log scale). (b) Time per CASP16 RNA
+    on a laptop CPU, with 16 cores (0.7.5) and 4 cores (measured with 0.7.4, which has the same run time). (c) CASP16 RNAs solved in several conformations: how well the five
+    models of each method cover them. (d) What each tool provides for an RNA that moves.</figcaption>
+  </figure>
+
+  <details>
+    <summary>TM-score of model 1 on every target</summary>
+  <table>
+    <thead><tr><th>Target</th><th>RNA</th><th>nt</th><th>RCV 0.7.5</th><th>Template (PDB)</th><th>AlphaFold&nbsp;3</th><th>trRosettaRNA</th><th>Vfold</th><th>GuangzhouRNA</th><th>CASP16 median</th></tr></thead>
+    <tbody>
+      <tr><td>R1203</td><td>HIV-1 RRE stem-loop II</td><td>134</td><td><b>0.48</b></td><td>7LYF_A + 1I9F_A</td><td>0.59</td><td>0.50</td><td>0.46</td><td>0.52</td><td>0.52</td></tr>
+      <tr><td>R1205</td><td>xrRNA</td><td>59</td><td><b>0.28</b></td><td>&ndash;</td><td>0.34</td><td>0.28</td><td>0.33</td><td>0.23</td><td>0.29</td></tr>
+      <tr><td>R1209</td><td>HIV-1 RRE stem-loop II (Fab complex)</td><td>72</td><td><b>0.34</b></td><td>&ndash;</td><td>0.26</td><td>0.31</td><td>0.33</td><td>0.30</td><td>0.27</td></tr>
+      <tr><td>R1211</td><td>CVB3 cloverleaf</td><td>90</td><td><b>0.67</b></td><td>8DP3_R</td><td>0.43</td><td>0.63</td><td>0.61</td><td>0.52</td><td>0.42</td></tr>
+      <tr><td>R1212</td><td>Fanzor2 &omega;RNA</td><td>247</td><td><b>0.24</b></td><td>&ndash;</td><td>0.23</td><td>0.23</td><td>0.25</td><td>0.30</td><td>0.23</td></tr>
+      <tr><td>R1221s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.58</td><td>0.61</td><td>0.65</td><td>0.64</td><td>0.57</td></tr>
+      <tr><td>R1224s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.59</td><td>0.60</td><td>0.60</td><td>0.64</td><td>0.59</td></tr>
+      <tr><td>R1261</td><td>ZTP riboswitch</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.64</td><td>0.61</td><td>0.68</td><td>0.72</td><td>0.61</td></tr>
+      <tr><td>R1262</td><td>ZTP riboswitch + AICA</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.65</td><td>0.60</td><td>0.67</td><td>0.69</td><td>0.62</td></tr>
+      <tr><td>R1263</td><td>ZTP riboswitch (64 nt)</td><td>64</td><td><b>0.93</b></td><td>4XWF_A</td><td>0.66</td><td>0.80</td><td>0.93</td><td>0.93</td><td>0.60</td></tr>
+      <tr><td>R1264</td><td>ZTP riboswitch (64 nt) + ligand</td><td>64</td><td><b>0.79</b></td><td>4XWF_A</td><td>0.63</td><td>0.72</td><td>0.79</td><td>0.79</td><td>0.59</td></tr>
+      <tr><td>R1271</td><td>tRNA (RECC complex)</td><td>77</td><td><b>0.39</b></td><td>7LJ3_B</td><td>0.61</td><td>0.63</td><td>0.64</td><td>0.62</td><td>0.62</td></tr>
+      <tr><td>R1288</td><td>SAMURI ribozyme</td><td>58</td><td><b>0.28</b></td><td>&ndash;</td><td>0.25</td><td>0.25</td><td>0.26</td><td>0.23</td><td>0.26</td></tr>
+      <tr><td>R1293</td><td>translation enhancer motif</td><td>82</td><td><b>0.23</b></td><td>&ndash;</td><td>0.37</td><td>0.31</td><td>0.47</td><td>0.43</td><td>0.28</td></tr>
+      <tr><td>R1296</td><td>HIV-1 RRE stem-loop II (G34U mutant)</td><td>72</td><td><b>0.31</b></td><td>&ndash;</td><td>0.35</td><td>0.31</td><td>0.33</td><td>0.32</td><td>0.32</td></tr>
+    </tbody>
+  </table>
+  </details>
+
+  <h3>Method</h3>
+  <ul>
+    <li>RCV settings: 5 models from 40 trajectories (<i>thorough</i>), seed 42, templates and junction shapes only
+        from structures released before 2024-05-01 (all 15 experimental structures were released later). No
+        multiple sequence alignments, no deep learning.</li>
+    <li>Scores: US-align with residue-index superposition on C3&prime; atoms; TM-score normalised by the
+        experimental structure (the CASP16 &ldquo;TM_score&rdquo;). Re-scoring the CASP16 models this way reproduces
+        the official CASP16 table. INF-WC: fraction of Watson&ndash;Crick and wobble base pairs that agree with the
+        experimental structure.</li>
+    <li>Everything is reproducible: scripts, per-target results and notes are in
+        <a href="https://github.com/PrinceWang2018/RCV/tree/master/benchmark/casp16">benchmark/casp16</a>
+        on GitHub.</li>
+  </ul>
+</section>
+
+<section id="plugins" class="page">
+  <h2>Plugins</h2>
+  <p>RCV can be extended with two kinds of plugins. Place the plugin file in the <code>plugins</code> folder of
+  the RCV user data folder and restart RCV. Plugins appear in the <i>Plugins</i> menu, as tabs in the right
+  panel, or as new metrics in the energy panel.</p>
+
+  <table>
+    <tr><th style="width:24%">System</th><th>Plugin folder</th></tr>
+    <tr><td>Windows</td><td><code>%APPDATA%\RCV\plugins</code></td></tr>
+    <tr><td>macOS</td><td><code>~/Library/Application Support/RCV/plugins</code></td></tr>
+    <tr><td>Linux</td><td><code>~/.local/share/rcv/plugins</code></td></tr>
+  </table>
+
+  <div class="note">Plugins run with your user rights. Install only plugins from sources you trust.</div>
+
+  <h3>Available plugins</h3>
+  <table>
+    <tr><th style="width:24%">Plugin</th><th style="width:12%">Type</th><th>Description</th></tr>
+    <tr><td>Distance tracker</td><td>Built-in</td><td>Measure distances between residues and follow them across conformations; each distance becomes a metric.</td></tr>
+    <tr><td>Similarity matrix</td><td>Built-in</td><td>Pairwise RMSD matrix of all conformations in the ensemble.</td></tr>
+    <tr><td><a href="https://github.com/PrinceWang2018/RCV/blob/master/examples/viewer_plugins/tertiary_contacts.py">Tertiary contacts</a></td><td>Python</td><td>Counts tertiary contacts and the 5′–3′ end distance for each conformation. Example plugin.</td></tr>
+  </table>
+  <p>Have you written a plugin that others could use? Tell us on the <a href="#feedback">Feedback</a> page
+  and we will list it here.</p>
+
+  <h3>Writing an interface plugin (JavaScript)</h3>
+  <p>An interface plugin is an ES module whose default export has an <code>activate(api)</code> function.
+  The API gives read-only access to the current ensemble and selection, events (<code>ensemble</code>,
+  <code>conformation</code>, <code>morph</code>, <code>selection</code>, &hellip;), panels, menu items,
+  overlays, colour schemes and metrics.</p>
+<pre><code>// my-plugin.js
+export default {
+  id: 'my-plugin',
+  name: 'My plugin',
+  version: '1.0',
+  description: 'Short description shown in the Plugins menu.',
+  activate(api) {
+    api.metrics.register({
+      key: 'n_residues', label: 'Residues', unit: '', lower_is_better: null,
+      description: 'Number of residues (example).',
+      compute: (ens, k) =&gt; ens.residues.length,
+    });
+  },
+};</code></pre>
+
+  <h3>Writing an analysis plugin (Python)</h3>
+  <p>An analysis plugin defines a <code>PLUGIN</code> dictionary and a <code>compute(sequence, residues)</code>
+  function that returns one value per metric. <code>residues</code> is a list (5′ to 3′) of
+  <code>{atom_name: xyz}</code> dictionaries after superposition.</p>
+<pre><code># end_distance.py
+import numpy as np
+
+PLUGIN = {
+    'id': 'end_distance',
+    'name': 'End distance',
+    'metrics': [{'key': 'end_to_end', 'label': "5'-3' distance", 'unit': 'Å',
+                 'lower_is_better': None, 'description': "C4'-C4' distance of the chain ends."}],
+}
+
+def compute(sequence, residues):
+    a, b = residues[0].get("C4'"), residues[-1].get("C4'")
+    if a is None or b is None:
+        return {'end_to_end': None}
+    return {'end_to_end': round(float(np.linalg.norm(a - b)), 2)}</code></pre>
+  <p>The plugin API is version 3 (RCV 0.6 added console commands, annotations, the active palette, surface and
+  transparency control and chart export; 0.6.1 added per-ensemble metrics and plugin state saved in
+  <code>.rcv</code> files); plugins written for versions 1 and 2 keep working. The complete
+  <a href="guide/plugins">plugin developer guide</a> explains everything; the built-in plugins in
+  <a href="https://github.com/PrinceWang2018/RCV/tree/master/src/rcv/static/plugins"><code>src/rcv/static/plugins</code></a>
+  are complete examples.</p>
+</section>
+
+<!-- ============================== RELEASE NOTES ============================== -->
+<section id="releases" class="page">
+  <h2>Release Notes</h2>
+
+  <h3>RCV 0.7.7 &mdash; 5 December 2026</h3>
+  <p>What the CASP17 results showed about templates, taken into the prediction; structure files that open with a
+  double-click; base pairing as the default colouring; a new interface theme.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>A template in another order.</b> When the parts of a known structure follow in another order in your
+        sequence (a circularly permuted construct, a domain moved along the chain), RCV now uses the whole
+        template and places the parts against each other as in it. On 13 library RNAs permuted in silico the
+        TM-score of the first model rose from 0.38 to 0.68 (12 better, none worse); on the permuted group&nbsp;I
+        intron of CASP17 from 0.44 to 0.80 (<a href="#benchmark">benchmark</a>).</li>
+    <li><b>Remote relatives aligned by their helices.</b> A relative that sequence alone does not prove is
+        aligned in several segments, and each of its helices is moved to the place where your sequence can form
+        it. On the 25 library RNAs whose template this changes, the first model rose from 0.43 to 0.48; the
+        other RNAs are unchanged.</li>
+    <li><b>CASP17.</b> RCV is scored on the CASP17 RNA targets that can be scored today
+        (<a href="#casp17">results</a>), and
+        <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/CASP17.md">a summary</a> describes what
+        the leading CASP17 methods did, the physical rules behind their gains, and what was tested for RCV and
+        not adopted.</li>
+  </ul>
+  <h4>Changed</h4>
+  <ul>
+    <li><b>Structure files open in RCV with a double-click.</b> The Windows Setup makes RCV the program for
+        <code>.pdb</code>, <code>.cif</code>, <code>.mmcif</code> and <code>.ent</code> files unless you untick the
+        box; with the Microsoft Store version Windows asks once which program to use; on Linux the file manager
+        offers RCV. On macOS a file double-clicked in Finder still only starts RCV: open it from inside RCV or
+        drag it onto the window.</li>
+    <li><b>Colour by base pairing is the default</b> (paired, pseudoknot, unpaired), so the fold is visible
+        before anything is clicked. A colour scheme you chose yourself is kept.</li>
+    <li><b>Interface theme.</b> White panels with pale blue headers under a navy title band, and a dark blue
+        instead of a neutral black for the dark interface. Menus, panels and shortcuts are where they were. The
+        viewport backgrounds <i>Ice blue</i> and <i>Navy</i> replace <i>Light gray</i> and <i>Slate</i>.</li>
+  </ul>
+
+  <h3>RCV 0.7.6 &mdash; 21 November 2026</h3>
+  <p>Modified nucleotides in the prediction, Z-RNA, and RCV in the Microsoft Store.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>Modified nucleotides</b> <i>(experimental)</i>: 97 modifications in the sequence
+        (<code>GGC[m6A]CU[Y]A*G</code>) or chosen in the <i>&Psi; Modified nucleotides&hellip;</i> editor of the start
+        page, used by the 2D prediction (ViennaRNA&rsquo;s measured parameters where they exist) and inside the 3D
+        search (pucker, syn/anti, the modification&rsquo;s own hydrogen bonds, water bridge and stacking). Colour by
+        modification, <code>select modified</code>, HETATM/MODRES in PDB output (<a href="#t-mods">tutorial</a>).</li>
+    <li><b>Z-RNA identification</b>, on by default: left-handed helices marked in every displayed frame, in 3D, 2D
+        and exports; high-confidence regions only (<a href="#t-zrna">tutorial</a>).</li>
+    <li><b>Z-RNA prediction</b> <i>(experimental, off by default)</i>: in <i>Advanced settings</i>, from salt,
+        sequence, 8-substituted purines and a Z-binding protein.</li>
+    <li><b>Microsoft Store</b>: RCV for Windows is also available from the Store, signed by Microsoft and updated
+        by the Store.</li>
+    <li>Duplexes: the RNA chain option takes several chains (<code>A+B</code>); pairs across a chain break are
+        annotated and the 2D energy is the co-folding energy of the strands.</li>
+  </ul>
+  <h4>Removed</h4>
+  <ul>
+    <li>The update check of 0.7.5. RCV no longer contacts any server on its own and never points to or runs an
+        installer; get new versions from the Store or from this website (<a href="#updates">Updates</a>).</li>
+  </ul>
+
+  <h3>RCV 0.7.5 &mdash; 15 November 2026</h3>
+  <p>Compound screening for RNAs that switch, seven advanced analyses inside the existing tabs, experimental data
+  beyond probing, and a more accurate engine. The main interface is unchanged: the new functions sit in closed
+  sections of the tabs or in a window of their own. This release also contains 0.7.4, which was not released on
+  its own.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>Compound screening</b> <i>(experimental)</i>: <i>Tools &rsaquo; Compound screening&hellip;</i> (also a
+        button in the Switch tab) screens an SDF, MOL or MOL2 file against two conformations at a pocket or at the
+        nucleotides you select, and ranks the compounds by <b>selectivity</b>: how much better they fit
+        conformation A than B. Live progress, a sortable table, CSV and SDF export, and <i>Show in 3D</i> for the
+        pose. RCV&rsquo;s own pocket finding, an RNA scoring function (stacking on the bases, electrostatics with
+        the phosphate charges, desolvation) and a docking search, all on your computer. Four example compounds
+        are included; no library ships with RCV. Command line: <code>rnafold3d pockets</code>,
+        <code>dock</code> and <code>screen</code> (<a href="#t-screening">tutorial</a>).</li>
+    <li>What it was measured at, shown in the screening window: known binders against property-matched decoys,
+        mean AUC <b>0.864</b> over six RNA targets (random 0.5), but chance on the TPP riboswitch, whose ligand
+        binds through Mg<sup>2+</sup>; redocking of 30 experimental complexes, right pose (&lt;&nbsp;2.5&nbsp;&Aring;)
+        in 10 of 30. The selectivity benchmark is still to come. Scores are a ranking, never an affinity.</li>
+    <li><b>Advanced analyses</b>, as closed sections at the bottom of the tabs, computed only when you open
+        them (<a href="#t-advanced">tutorial</a>):
+      <ul>
+        <li><i>Switch</i>: <b>experiments that tell A from B</b> (disrupt-and-rescue double mutants, SHAPE/DMS
+            segments, FRET/DEER label pairs) and <b>variants</b> (paste <code>G34U</code>,
+            <code>A12C+G30C</code>: change of the pairing profile, pairs gained and lost, &Delta;&Delta;G);</li>
+        <li><i>Pathway</i>: <b>folding during transcription</b>, the structure of the growing RNA at every length;</li>
+        <li><i>Details</i>: <b>structural motifs</b> (loop types, junctions, coaxial stacks, non-canonical pairs,
+            base triples, A-minor contacts), <b>pockets</b> where a compound could bind and how they differ
+            between two conformations, <b>target sites</b> for antisense oligonucleotides, siRNAs and probes,
+            and <b>comparison with another ensemble</b> of the same RNA.</li>
+      </ul></li>
+    <li><b>SAXS, FRET and cryo-EM maps</b>: <i>Tools &rsaquo; Load SAXS, FRET or cryo-EM data&hellip;</i> shows
+        what each conformation predicts, how well it agrees, and reweights the ensemble to fit several datasets
+        together (<a href="#t-expdata">tutorial</a>).</li>
+    <li><b>Your own data in the prediction</b>: SHAPE reactivities and an alignment of homologs on the start page
+        (<i>Advanced settings</i>).</li>
+    <li><b>Window</b>: drag the side panels to the width you want (double-click for the default); a hidden panel
+        folds to a strip of icons; <b>presentation mode</b> (<kbd>F5</kbd>) shows only the 3D view, full screen,
+        with large labels. A more compact window leaves more room for the structure.</li>
+    <li><b>Check for updates</b> (<i>Help</i> menu, and once a day at start-up): RCV offers the installer for your
+        computer; nothing is installed automatically (<a href="#updates">details</a>).</li>
+    <li>The software citation in <i>Export &rsaquo; Methods text</i> now gives the Zenodo DOI (<a href="#cite">How to cite</a>).</li>
+  </ul>
+  <h4>Engine (rnafold3d 2.3.0)</h4>
+  <ul>
+    <li><b>Structure-aware template search</b>: related structures whose sequence has diverged are found by
+        aligning sequence and secondary structure together, and the five models now cover the different templates
+        found (template benchmark of 916 chains: mean TM-score of the first template 0.416 &rarr; 0.428).</li>
+    <li><b>Motif fragments</b>: hairpin loops take their shape from library loops with a matching sequence (26
+        development chains: mean TM-score of model 1 0.284 &rarr; 0.291, without a template 0.216 &rarr; 0.227).</li>
+    <li>CASP16 (15 targets): model 1 0.490 &rarr; 0.495, best of 5 0.511 &rarr; 0.527 (AlphaFold&nbsp;3: 0.480
+        and 0.501); with 15 targets the gain is not statistically established.</li>
+    <li>Optional and off by default, with the measurements that say why: pseudoknots in the search
+        (<code>--pseudoknots auto</code>) and domain assembly for RNAs of 240&nbsp;nt and more
+        (<code>--domains auto</code>, experimental). Predictions differ from 0.7.3 for the same seed.</li>
+  </ul>
+  <h4>Fixed</h4>
+  <ul>
+    <li>An advanced section could close itself again when its tab redrew a moment after the click.</li>
+  </ul>
+
+  <h3>RCV 0.7.3 &mdash; 7 November 2026</h3>
+  <p>The prediction engine builds on related experimental structures and is as accurate as AlphaFold&nbsp;3 on the
+  CASP16 blind test, still on a laptop CPU without GPU. AlphaFold&nbsp;3 predictions open in RCV.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>3D models from related experimental structures (templates).</b> RCV carries a library of 3,964 RNA
+        chains from the PDB (21.5 MB, no internet needed) and searches it in 1&ndash;3 seconds. A related structure
+        gives the base pairs, distances and loop shapes; every atom is then refined onto it with exact bond
+        lengths and angles. Parts without a template are modelled by the physics search, and some trajectories
+        explore other folds, so the ensemble still shows alternative conformations. On by default
+        (<i>Advanced settings</i>); on the command line <code>--templates off</code>,
+        <code>--template-cutoff</code> and <code>--template-exclude</code>.</li>
+    <li><b>Junction shapes from known structures.</b> Without a template, the 3D arrangement of the helices at
+        internal loops and multi-way junctions is sampled from junctions seen in experimental structures.</li>
+    <li><b>AlphaFold&nbsp;3 in RCV</b> (optional): <i>Engine: AlphaFold&nbsp;3 (local)</i> on the start page runs
+        your own AlphaFold&nbsp;3 installation, and <i>AlphaFold Server results</i> opens the <code>.zip</code> of
+        a server job. All models open as one ensemble, coloured by pLDDT, with the ranking score, pTM and fraction
+        disordered as metrics (<a href="#t-af3">tutorial</a>).</li>
+    <li>The <i>Details</i> tab shows the template of every conformation, with a link to its PDB entry; the
+        progress notes name the templates found.</li>
+    <li><b>Benchmark</b>: CASP16 results of 0.7.3 and a comparison of size, hardware, speed and RNAs that move
+        with AlphaFold&nbsp;3, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (<a href="#benchmark">Benchmark</a>).</li>
+  </ul>
+  <h4>Changed and fixed</h4>
+  <ul>
+    <li>Models with small local strain are repaired instead of discarded, so more trajectories are valid.</li>
+    <li>Engine rnafold3d 2.1.0: predictions differ from 0.7.2 for the same seed. The installers are about
+        20&nbsp;MB larger (the structure library).</li>
+    <li>CASP16 target R1296 is labelled correctly: HIV-1 RRE stem-loop II with the G34U mutation.</li>
+  </ul>
+
+  <h3>RCV 0.7.2 &mdash; 6 November 2026</h3>
+  <p>Bug fixes and a <a href="#benchmark">blind-test comparison</a> of the prediction engine with AlphaFold&nbsp;3
+  and the best groups of CASP16.</p>
+  <h4>Fixed</h4>
+  <ul>
+    <li><b>Folds lost next to G&middot;U wobble pairs.</b> In about 5% of helices containing a G&middot;U pair, the
+        engine built two atoms on top of each other. Every model of that fold then failed validation and the fold
+        silently dropped out of the results, even when it was the most stable one. Helices are now built clash-free
+        (0 of 1600 test helices clash, before 81), with better base-pair geometry. On CASP16 target R1205, 18 of 20
+        trajectories are valid instead of 4.</li>
+    <li><b>Command-line tools</b> (<code>rcv info</code>, <code>extract</code>, <code>convert</code> and the others)
+        report a missing file, a file that is not an <code>.rcv</code> file, or a folder given by mistake in one line
+        with a hint, instead of a Python error dump.</li>
+  </ul>
+  <h4>New</h4>
+  <ul>
+    <li><b>CASP16 benchmark</b>: RCV&rsquo;s engine on 15 blind RNA targets next to AlphaFold&nbsp;3, trRosettaRNA,
+        Vfold and GuangzhouRNA, all scored the same way as the official assessment. Results, scripts and notes are on
+        the <a href="#benchmark">Benchmark</a> tab and on GitHub.</li>
+  </ul>
+
+  <h3>RCV 0.7.1 &mdash; 27 October 2026</h3>
+  <p>The first public release of the 0.7 series. It includes 0.6.1 and 0.7.0, which were not released
+  separately, and adds the analysis of how an RNA switches between its conformations.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>Pathway tab: how A turns into B.</b> A and B relax into their basins of the 2D energy landscape; RCV
+        finds the direct refolding path and routes through intermediates, ranks them by transition-path-theory
+        flux, and reports the time to switch (mean first-passage time), the half-life of A, traps and a
+        plain-language verdict.</li>
+    <li><b>Bottleneck and coordinated motions</b>: the cooperative unit of base pairs that open before the saddle,
+        the nucleus of B, rigid 3D modules with their turn, shift and hinges, and the rate-limiting coordinated
+        motion. A <b>mechanism morph</b> (and video) plays A turning into B in that order.</li>
+    <li><b>&phi;-value scan</b> of all point mutations along the route: the mutations that speed the switch up or
+        slow it down, with colour by kinetic sensitivity.</li>
+    <li><b>Topology-aware ensemble map</b>: one region per secondary-structure topology, conformations placed by
+        RMSD inside it, routes drawn on top (Energy and Pathway tabs, plot studio, HTML page).</li>
+    <li><b>Conditions</b>: temperature, Na<sup>+</sup> and a ligand binding to an aptamer (theophylline preset, or
+        your own motif and K<sub>d</sub>), saved per ensemble.</li>
+    <li><b>Probing data</b>: SHAPE and DMS reactivities, agreement of every conformation (AUC) and
+        maximum-entropy reweighting of the ensemble.</li>
+    <li><b>Optional confidence model</b>: the predicted accuracy (lDDT) of every nucleotide as a metric and a
+        colour scheme, from a small neural network that needs no GPU.</li>
+    <li>Command line <code>rcv pathway</code>, <code>rcv probing</code>, <code>rcv confidence</code>; methods text
+        and references for the new analyses; plugin API version 3.</li>
+  </ul>
+  <h4>Changed and fixed</h4>
+  <ul>
+    <li><b>Start page with the two ways to use RCV</b>: predict conformations from sequence(s), or view
+        experimental or predicted structures of one RNA.</li>
+    <li><b>Several structure files open as one ensemble</b>, also from the command line
+        (<code>rcv models/*.pdb</code>; wildcards also work in the Windows Command Prompt and PowerShell). Files
+        of different RNAs given together open as one ensemble per RNA.</li>
+    <li>Structure files are read in file-name order (<code>model_2</code> before <code>model_10</code>).</li>
+    <li>Tracked distances are saved in <code>.rcv</code> files and can be undone; removing one removes its
+        metric.</li>
+  </ul>
+
+  <h3>RCV 0.6.0 &mdash; 24 October 2026</h3>
+  <h4>New</h4>
+  <ul>
+    <li><b>Eleven interface languages</b>: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch,
+        Italiano, Português (Brasil) and Русский. Figures, charts and exports stay in English.</li>
+    <li><b>Window layout</b>: show, hide or maximise every panel and window; <kbd>H</kbd> shows only the 3D view,
+        <kbd>F11</kbd> switches to full screen.</li>
+    <li><b>Plot studio</b>: clustered pairwise RMSD matrix, RMSD to a reference, per-residue RMSF, energy funnel and
+        energy profile at journal sizes, as vector PDF/SVG or PNG/TIFF up to 1200 dpi.</li>
+    <li><b>Annotations</b>, <b>colour palettes</b> with a colour-vision check, <b>molecular surfaces</b> and
+        per-object <b>transparency</b>.</li>
+    <li><b>Mouse tools</b> (select, pull, paint, label, measure) and <b>undo / redo / clear</b>; RCV's own
+        right-click menus; the command-line tools and <i>Fetch from the PDB</i> in a <b>Tools</b> menu.</li>
+    <li>The <b>user guide inside RCV</b> (<kbd>F1</kbd>); installers with Start-menu entries for the demo and the
+        guide; <b>Linux packages</b> (<code>.deb</code>, <code>.rpm</code>) with a menu entry.</li>
+  </ul>
+  <h4>Changed and fixed</h4>
+  <ul>
+    <li>Simpler start page; figure text uses the open-licence font Liberation Sans, embedded in PDFs.</li>
+    <li>Fixed: <i>Try the demo ensembles</i> error, the old logo in the title bar and taskbar, and 2D dot sizes in
+        exported figure panels.</li>
+  </ul>
+
+  <h3>RCV 0.5.0 &mdash; 23 October 2026</h3>
+  <h4>Changed</h4>
+  <ul>
+    <li>Renamed to <b>RCV (RNA Conformation Viewer)</b> with a new logo. Command <code>rcv</code>, user folders <code>RCV</code>.
+        Settings, plugins and projects of RNAconfSwitch 0.4 are still read.</li>
+    <li><kbd>Ctrl+S</kbd> now saves an <code>.rcv</code> file; the JSON session is now called a workspace (<kbd>Ctrl+Shift+S</kbd>).</li>
+  </ul>
+  <h4>New</h4>
+  <ul>
+    <li><b><code>.rcv</code> file format</b>: all conformations of one RNA with energies, 2D structures, validation,
+        provenance and the viewer state, 10–14× smaller than PDB. Command-line tools <code>rcv convert</code>,
+        <code>rcv info</code>, <code>rcv extract</code>.</li>
+    <li><b>2D structure window</b> linked to the 3D view, morphing in step with it.</li>
+    <li><b>Transition video A &rarr; B</b>, directly or through intermediate conformations.</li>
+    <li><b>Batch prediction</b> from a multi-sequence FASTA file (<code>rcv batch</code>).</li>
+    <li><b>Command console</b> with an RNA selection language and about 45 commands; script files.</li>
+    <li><b>Switch analysis</b>: 2D-state populations and point-mutation scan.</li>
+    <li><b>Figure panels</b>, <b>interactive HTML export</b> and <b>methods text</b>.</li>
+  </ul>
+
+  <h3>rnafold3d engine 2.0.1 &mdash; 22 October 2026</h3>
+  <ul>
+    <li>Valid all-atom ensembles from sequence alone for 26/26 benchmark targets (14–192 nt).</li>
+    <li>About 2–4 Å accuracy for hairpins and small motifs. Large multi-branched RNAs are not yet predicted
+        accurately (no tertiary-contact term).</li>
+  </ul>
+
+  <h3>Earlier versions</h3>
+  <ul>
+    <li>0.4 &mdash; released as RNAconfSwitch.</li>
+    <li>0.3 &mdash; released as RNAconformer Viewer.</li>
+  </ul>
+  <p>Full history: <a href="guide/changelog">changelog</a>.</p>
+</section>
+
+<!-- ============================== STATISTICS ============================== -->
+<section id="statistics" class="page">
+  <h2>Statistics</h2>
+  <p>Usage of this website and downloads of RCV. The numbers are updated once a day.</p>
+
+  <!-- The number of downloads is not shown at present. To show it again: remove "hidden" from the Downloads tile
+       (and "three" from the row), from the span in the footer and from #st-release-block below, and let
+       scripts/update_stats.py publish the counts (STATS_PUBLIC_DOWNLOADS=1 in the workflow). -->
+  <div class="stat-row three">
+    <div><b data-stat="visits">&ndash;</b><span>Website visitors</span></div>
+    <div><b data-stat="countries">&ndash;</b><span>Countries and regions</span></div>
+    <div hidden><b data-stat="downloads">&ndash;</b><span>Downloads</span></div>
+    <div><b data-stat="releases">&ndash;</b><span>Releases</span></div>
+  </div>
+
+  <h3>Visitors around the world</h3>
+  <div class="geo" id="st-map" aria-label="World map of visitors by country; the table below lists the countries">
+    <p class="muted">The map is loading&hellip;</p>
+  </div>
+
+  <div class="stats-cols">
+    <div>
+      <h3 style="margin-top:0">Visitors by country (top 10)</h3>
+      <table id="st-countries">
+        <thead><tr><th>Country / region</th><th class="num">Visitors</th><th class="num">Share</th><th></th></tr></thead>
+        <tbody><tr><td colspan="4" class="muted">No data yet.</td></tr></tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Visitors per month</h3>
+      <table id="st-monthly">
+        <thead><tr><th>Month</th><th class="num">Visitors</th><th></th></tr></thead>
+        <tbody><tr><td colspan="3" class="muted">No data yet.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>Downloads by platform</h3>
+  <table id="st-platforms">
+    <thead><tr><th>Platform</th><th class="num">Share of downloads</th><th></th></tr></thead>
+    <tbody><tr><td colspan="3" class="muted">No downloads recorded yet.</td></tr></tbody>
+  </table>
+
+  <div id="st-release-block" hidden>
+  <h3>Downloads by release</h3>
+  <table id="st-releases">
+    <thead><tr><th>Release</th><th>Date</th><th class="num">Downloads</th></tr></thead>
+    <tbody><tr><td colspan="3" class="muted">No releases published yet.</td></tr></tbody>
+  </table>
+  </div>
+
+  <p class="muted" style="font-size:13px">
+    Last updated: <span data-stat="updated">&ndash;</span>.
+    Visitors are counted by <a href="https://www.cloudflare.com/">Cloudflare</a>, which serves this website: the
+    unique visitors of each day (distinct network addresses), added up over the days<span data-stat="since"></span>.
+    They include automated visitors such as search-engine crawlers. Cloudflare reports the requests per country,
+    so the visitors of a country are estimated from its share of each day&rsquo;s requests. No cookies are used
+    and no addresses are stored. The shares by platform are those of the installer downloads from the GitHub
+    releases and of the downloads of the source code from <a href="https://zenodo.org/records/24862270">Zenodo</a>
+    (all versions; Zenodo leaves out robots and repeated clicks). Copies of the source code from GitHub are not
+    counted.
+  </p>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<!-- Each question is an <h3 id="q-..."> followed by <div class="answer">: scripts/build_site.py reads these pairs
+     for the structured data (FAQPage) and for llms-full.txt, so the three always say the same. Links that only
+     point to more ("Download", "Install") go into <span class="see"> at the end: they are left out of the
+     structured data. -->
+<section id="faq" class="page">
+  <h2>Frequently asked questions</h2>
+
+  <h3 id="q-what">What is RCV?</h3>
+  <div class="answer"><p>RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts
+  the 3D conformations an RNA can adopt, shows how it switches between them, and turns the result into
+  publication-ready figures. Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer
+  are in one program for Linux, Windows and macOS.</p></div>
+
+  <h3 id="q-free">Is RCV free?</h3>
+  <div class="answer"><p>Yes. RCV is open-source software under the GPL-3.0 license, and its source code is on
+  <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>. There is no paid version, no account and no
+  registration. <span class="see"><a href="#download">Download</a></span></p></div>
+
+  <h3 id="q-systems">Which operating systems does RCV run on?</h3>
+  <div class="answer"><p>64-bit Linux (a <code>.deb</code> for Debian, Ubuntu and Linux Mint, an <code>.rpm</code>
+  for Fedora, RHEL and openSUSE), Windows 10 and 11 (from the Microsoft Store or with a Setup.exe) and macOS 14 or
+  later (Apple Silicon and Intel). It needs 2 processor cores and 4 GB of memory; 8 cores and 16 GB are
+  recommended. <span class="see"><a href="#download">Download</a> &middot; <a href="#install">Install</a></span></p></div>
+
+  <h3 id="q-gpu">Do I need a GPU, a server or an internet connection?</h3>
+  <div class="answer"><p>No. Predictions run on the CPU cores of your own computer; the RNAs of the CASP16
+  benchmark took 1 to 8 minutes each on a laptop, with at most 1.3 GB of memory. The installers contain
+  everything, including the 3,964 experimental RNA chains used as templates. RCV connects to the internet only
+  when you ask it to fetch an entry from the PDB.</p></div>
+
+  <h3 id="q-accuracy">How accurate are the predictions?</h3>
+  <div class="answer"><p>On the 15 single-chain RNA targets of the CASP16 blind test, the first model of RCV 0.7.7
+  has a mean TM-score of 0.50; AlphaFold 3 has 0.48, the trRosettaRNA server 0.49, and the expert groups Vfold and
+  GuangzhouRNA 0.53. All were scored the same way, with US-align. Without a related experimental structure,
+  accuracy is good for hairpins and small motifs and limited for large multi-branched RNAs.
+  <span class="see"><a href="#benchmark">Benchmark</a></span></p></div>
+
+  <h3 id="q-alphafold">How is RCV different from AlphaFold 3?</h3>
+  <div class="answer"><p>RCV does not use deep learning: it builds models on related experimental structures
+  where they exist and by a physics-based search where they do not. It returns an ensemble of distinct
+  conformations and analyses how the RNA switches between them, and it runs on a laptop without a GPU.
+  AlphaFold 3 is not included in RCV, but RCV opens AlphaFold Server results as ensembles and can start your own
+  AlphaFold 3 installation. <span class="see"><a href="#t-af3">AlphaFold 3 in RCV</a></span></p></div>
+
+  <h3 id="q-files">Which files can RCV open and export?</h3>
+  <div class="answer"><p>RCV opens PDB and mmCIF files, multi-model (NMR) files, AlphaFold Server results and its
+  own <code>.rcv</code> files, and predicts from a sequence given as plain text or FASTA. It exports images (PNG,
+  TIFF, PDF), figure panels, plots, videos (MP4, WebM), an interactive HTML page and a methods paragraph.
+  <span class="see"><a href="#t-open">Open your own structures</a> &middot; <a href="#t-export">Publication output</a></span></p></div>
+
+  <h3 id="q-modified">Can RCV predict RNAs with modified nucleotides?</h3>
+  <div class="answer"><p>Yes. 97 modifications, among them m6A, pseudouridine, inosine, 2&prime;-O-methyl, LNA
+  and phosphorothioate, can be used in the 2D and 3D prediction. This is marked as an experimental feature.
+  <span class="see"><a href="#t-mods">Modified nucleotides</a></span></p></div>
+
+  <h3 id="q-complexes">Can RCV predict complexes of several chains?</h3>
+  <div class="answer"><p>Not yet. RCV predicts one RNA chain at a time; multi-chain complexes are not yet
+  supported. <span class="see"><a href="#limitations">Limitations</a></span></p></div>
+
+  <h3 id="q-privacy">Do my sequences and structures leave my computer?</h3>
+  <div class="answer"><p>No. RCV collects no personal data and has no telemetry or account. Sequences,
+  structures, predictions and settings stay on your computer. <span class="see"><a href="#privacy">Privacy</a></span></p></div>
+
+  <h3 id="q-cite">How do I cite RCV?</h3>
+  <div class="answer"><p>The citation with its DOI, and BibTeX and RIS files, are under
+  <a href="#cite">How to cite</a>. Please also cite ViennaRNA when you use predictions from sequence.</p></div>
+
+  <h3 id="q-warning">Windows or macOS shows a security warning when I install RCV. What should I do?</h3>
+  <div class="answer"><p>The Windows Setup.exe is not code-signed yet: if SmartScreen shows a warning, choose
+  <i>More info</i> and then <i>Run anyway</i>, or install RCV from the Microsoft Store, where no warning appears.
+  On macOS, right-click RCV the first time and choose <i>Open</i>, because the app is not yet notarised by Apple.
+  <span class="see"><a href="#install">Install</a></span></p></div>
+
+  <h3 id="q-update">How do I update RCV?</h3>
+  <div class="answer"><p>The Microsoft Store keeps the Store version up to date. For the other installers,
+  download the new version and install it over the old one; projects, settings and plugins are kept. RCV itself
+  does not check for updates. <span class="see"><a href="#releases">Release notes</a></span></p></div>
+
+  <h3 id="q-help">Where do I get help or report a problem?</h3>
+  <div class="answer"><p>The <a href="guide/">user guide</a> and the <a href="#tutorial">tutorial</a> describe
+  every function. Bugs and questions go to
+  <a href="https://github.com/PrinceWang2018/RCV/issues">GitHub Issues</a>; comments and suggestions to the
+  <a href="#feedback">Feedback</a> page.</p></div>
+</section>
+
+<!-- ============================== FEEDBACK ============================== -->
+<section id="feedback" class="page">
+  <h2>Feedback</h2>
+  <p>Tell us what works, what does not, and what you would like RCV to do. Every comment is read by the
+  developer. Leave your email address if you would like an answer; it is optional and is used only to reply
+  to you.</p>
+
+  <form id="fb-form" class="fb-form" novalidate>
+    <label for="fb-message">Comment or suggestion <span class="muted">(required)</span></label>
+    <textarea id="fb-message" name="message" rows="8" maxlength="5000" required
+      placeholder="What did you try, what happened, what would help? Include the RCV version (Help &rsaquo; About) and your system for a problem."></textarea>
+    <div class="muted fb-count"><span id="fb-count">0</span> / 5000</div>
+
+    <label for="fb-email">Email <span class="muted">(optional, for a reply)</span></label>
+    <input id="fb-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.org">
+
+    <label for="fb-version">RCV version <span class="muted">(optional)</span></label>
+    <input id="fb-version" name="version" type="text" maxlength="40" placeholder="e.g. 0.7.5">
+
+    <div class="fb-hp" aria-hidden="true"><label for="fb-website">Leave this empty</label>
+      <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+    <p><button class="btn" type="submit" id="fb-submit">Submit</button>
+      <span id="fb-status" role="status" aria-live="polite"></span></p>
+  </form>
+  <p class="muted" style="font-size:13px">Your comment, the optional email address, the version, your country
+  and browser are stored for the developer only; nothing is published or shared. Bug reports with files are
+  also welcome on <a href="https://github.com/PrinceWang2018/RCV/issues">GitHub Issues</a>, and
+  plugins you would like listed on the <a href="#plugins">Plugins</a> page can be sent here too.</p>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section id="about" class="page">
+  <h2>About</h2>
+  <p>RCV (RNA Conformation Viewer) predicts, explores and presents the conformations of an RNA. Many RNAs do not
+  have a single structure but switch between several; RCV is built to look at these ensembles as a whole rather
+  than at one model at a time.</p>
+
+  <h3>How it works</h3>
+  <p>The <em>rnafold3d</em> engine combines physics with known structures and does not use deep learning:</p>
+<pre><code>sequence ─► template search in 3,964 PDB RNA chains (built in, 21.5 MB)
+         ─► secondary-structure hypotheses: template base pairs + ViennaRNA MFE and suboptimals
+         ─► rigid all-atom A-form stems (calibrated geometry)
+         ─► fold-tree search in torsion space (template and junction-shape restraints)
+         ─► loop closure in the template's shape, clash relief
+         ─► all-atom refinement onto the template
+         ─► independent all-atom validation
+         ─► ranked, structurally distinct ensemble</code></pre>
+  <p>Predictions run on your CPU cores and the 3D view is rendered on your GPU. No data leave your computer.
+  Runs are deterministic for a given seed and version.</p>
+
+  <h3 id="limitations">Limitations</h3>
+  <ul>
+    <li>Without a related experimental structure, accuracy is good for hairpins and small motifs (about 2–4 Å)
+        but limited for large multi-branched RNAs.</li>
+    <li>Switch and pathway analyses are at the secondary-structure level (ViennaRNA); 3D energies are model
+        scores, not free energies, and the mechanism morph illustrates the analysed mechanism rather than
+        simulating a trajectory.</li>
+    <li>Non-canonical base-pair annotation and multi-chain complexes are not yet supported.</li>
+  </ul>
+  <p>Benchmark details: <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/V2_STATUS.md">engine status and benchmark</a>.</p>
+
+  <h3 id="privacy">Privacy</h3>
+  <p>RCV collects no personal data and has no telemetry, account or advertising. Sequences, structures, predictions
+  and settings stay on your computer. RCV connects to the internet only when you ask it to: <i>Fetch from the
+  PDB</i> downloads an entry from the RCSB PDB, and links you click (this website, the user guide online) open in
+  your browser. If you run your own AlphaFold&nbsp;3 installation from RCV, it runs on your computer too.</p>
+  <p class="muted">This website counts visitors from the daily totals of Cloudflare, which serves it (no cookies,
+  no tracking script, no personal data). Feedback sent from the <a href="#feedback">Feedback</a> page is stored with the country, the
+  browser name and a salted hash of the IP address (to stop abuse), and is used only to read and answer it; an
+  email address is optional and used only to reply.</p>
+
+  <h3 id="cite">How to cite</h3>
+  <p><a href="https://zenodo.org/records/24862270"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.24862270" style="vertical-align:middle"></a></p>
+  <p>If you use RCV in your work, please cite:</p>
+  <pre><code>Wang Z. RCV: RNA Conformation Viewer, version 0.7.7 (2026). Zenodo.
+https://zenodo.org/records/24862270</code></pre>
+  <p>
+    <a class="btn" href="cite/RCV.bib" download="RCV.bib">Download citation (BibTeX)</a>&nbsp;
+    <a class="btn secondary" href="cite/RCV.ris" download="RCV.ris">RIS (EndNote, Zotero, Mendeley)</a>
+  </p>
+  <p class="muted">This is the Zenodo record of version 0.7.7 (DOI 10.5281/zenodo.24862270). Every version has its own record; all of them are listed there under <i>Versions</i>.</p>
+  <p>Please also cite ViennaRNA when you use predictions from sequence:<br>
+  Lorenz R. et al. ViennaRNA Package 2.0. <i>Algorithms for Molecular Biology</i> 6, 26 (2011).</p>
+  <p class="muted">The methods text generated by RCV (<i>Export &rsaquo; Methods text</i>) includes the exact versions and parameters of each run.</p>
+
+  <h3>Developer</h3>
+  <p>RCV is developed by Zixiang Wang.</p>
+
+  <h3>Acknowledgements</h3>
+  <p>RCV uses <a href="https://www.tbi.univie.ac.at/RNA/">ViennaRNA</a>, <a href="https://numpy.org/">NumPy</a>,
+  <a href="https://scipy.org/">SciPy</a>, <a href="https://threejs.org/">three.js</a> and
+  <a href="https://pywebview.flowrl.com/">pywebview</a>. Benchmark structures are from the
+  <a href="https://www.rcsb.org/">RCSB Protein Data Bank</a>.</p>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section id="contact" class="page">
+  <h2>Contact</h2>
+  <table>
+    <tr><th style="width:30%">For</th><th>Where</th></tr>
+    <tr><td>Bug reports and feature requests</td><td><a href="https://github.com/PrinceWang2018/RCV/issues">GitHub Issues</a></td></tr>
+    <tr><td>Questions about using RCV</td><td><a href="https://github.com/PrinceWang2018/RCV/issues">GitHub Issues</a> or email</td></tr>
+    <tr><td>Comments and suggestions</td><td><a href="#feedback">Feedback</a></td></tr>
+    <tr><td>Collaboration</td><td><a href="mailto:princewang2018@gmail.com">princewang2018@gmail.com</a></td></tr>
+    <tr><td>Source code</td><td><a href="https://github.com/PrinceWang2018/RCV">github.com/PrinceWang2018/RCV</a></td></tr>
+  </table>
+
+  <h3>Reporting a problem</h3>
+  <p>Please include:</p>
+  <ul>
+    <li>the RCV version (<i>Help &rsaquo; About</i>) and your operating system;</li>
+    <li>what you did, what you expected, and what happened;</li>
+    <li>the log file from the RCV user data folder (see <a href="#install">Install</a>);</li>
+    <li>if possible, the sequence or structure file that shows the problem.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Zixiang Wang. RCV is free software under the GPL-3.0 license.</span>
+    <span style="flex:1"></span>
+    <span id="footer-stats" hidden><a href="#statistics"><span data-stat="visits"></span> visitors<span hidden> &middot;
+      <span data-stat="downloads"></span> downloads</span></a> &middot; </span>
+    <span><a href="https://github.com/PrinceWang2018/RCV">GitHub</a> &middot; <a href="#contact">Contact</a></span>
+  </div>
+</footer>
+
+<!-- build:source-only (tabs; a built page holds one section and needs none of this) -->
+<script>
+  (function () {
+    document.body.classList.remove('no-js');
+    var pages = Array.prototype.slice.call(document.querySelectorAll('section.page'));
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
+    var homeTitle = document.title;     // the <title> of the file: what search engines show
+
+    function show() {
+      var hash = location.hash.slice(1) || 'home';
+      var target = document.getElementById(hash);
+      // anchors inside a page (e.g. #t-pull) open their page and scroll to them
+      var page = target ? (target.classList.contains('page') ? target : target.closest('section.page')) : null;
+      if (!page) page = document.getElementById('home');
+      pages.forEach(function (p) { p.classList.toggle('active', p === page); });
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + page.id); });
+      if (target && target !== page) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+      var title = links.filter(function (a) { return a.classList.contains('active'); })[0];
+      document.title = page.id === 'home' || !title ? homeTitle : title.textContent + ' – RCV: RNA Conformation Viewer';
+    }
+    window.addEventListener('hashchange', show);
+    show();
+  })();
+</script>
+<!-- /build:source-only -->
+<script>
+  // ---- tutorial contents: highlight the section being read, keep it in view ----
+  (function () {
+    var page = document.getElementById('tutorial');
+    var toc = page && page.querySelector('.toc');
+    if (!toc) return;
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#t-"]'));
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var pinned = null, pinnedY = null, ticking = false;
+
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', on);
+        if (on && toc.scrollHeight > toc.clientHeight) {
+          if (a.offsetTop < toc.scrollTop) toc.scrollTop = a.offsetTop - 30;
+          else if (a.offsetTop + a.offsetHeight > toc.scrollTop + toc.clientHeight) toc.scrollTop = a.offsetTop + a.offsetHeight - toc.clientHeight + 30;
+        }
+      });
+    }
+    function spy() {
+      ticking = false;
+      if (!page.classList.contains('active')) return;
+      // right after a jump, keep the chosen section (short last sections cannot reach the top)
+      if (pinned) {
+        if (pinnedY === null) pinnedY = window.scrollY;
+        if (Math.abs(window.scrollY - pinnedY) < 4) { setActive(pinned); return; }
+        pinned = null;
+      }
+      var current = heads[0];
+      heads.forEach(function (h) { if (h && h.getBoundingClientRect().top < 140) current = h; });
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) current = heads[heads.length - 1];
+      setActive(current.id);
+    }
+    function schedule() { if (!ticking) { ticking = true; window.requestAnimationFrame(spy); } }
+    function pinToHash() {
+      var id = location.hash.slice(1);
+      pinned = heads.some(function (h) { return h && h.id === id; }) ? id : null;
+      pinnedY = null;
+      setTimeout(spy, 0);
+    }
+    // clicking the link of the section already in the address bar does not fire hashchange: scroll anyway
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (location.hash === a.getAttribute('href')) {
+          var h = document.getElementById(a.getAttribute('href').slice(1));
+          if (h) h.scrollIntoView();
+          pinToHash();
+        }
+      });
+    });
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', pinToHash);
+    pinToHash();
+  })();
+
+  // ---- statistics (stats.json is refreshed daily by .github/workflows/update-stats.yml) ----
+  (function () {
+    var fmt = function (n) { return Number(n || 0).toLocaleString('en-US'); };
+    var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var pct = function (n, total) { return total ? (100 * n / total).toFixed(n / total < 0.1 ? 1 : 0) + '%' : ''; };
+    function setStat(key, value) {
+      document.querySelectorAll('[data-stat="' + key + '"]').forEach(function (el) { el.textContent = value; });
+    }
+    function fill(id, rows) { var tb = document.querySelector('#' + id + ' tbody'); if (tb && rows.length) tb.innerHTML = rows.join(''); }
+    function barRows(items, total, label, withShare) {
+      var max = Math.max.apply(null, items.map(function (x) { return x.count; }).concat([1]));
+      return items.map(function (x) {
+        return '<tr><td>' + esc(x[label]) + '</td><td class="num">' + fmt(x.count) + '</td>' +
+          (withShare ? '<td class="num">' + pct(x.count, total) + '</td>' : '') +
+          '<td class="bar"><i style="width:' + (100 * x.count / max).toFixed(1) + '%"></i></td></tr>';
+      });
+    }
+
+    // Country names from the two-letter codes Cloudflare reports (older stats.json files have names).
+    var regionNames = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
+    function countryName(c) {
+      if (c.name) return c.name;
+      if (c.code === 'XX') return 'Unknown';
+      if (c.code === 'T1') return 'Tor network';
+      try { return (regionNames && regionNames.of(c.code)) || c.code; } catch (e) { return c.code; }
+    }
+
+    // World map: countries coloured by visitors (5 classes of a sequential blue on a log scale), countries too
+    // small for the map as dots. images/world-map.json is made by scripts/make_world_map.py and loaded only when
+    // the Statistics tab is opened.
+    var BLUES = ['#b7d3f6', '#86b6ef', '#5598e7', '#2a78d6', '#184f95'];
+    function niceBreaks(max) {
+      // class limits 1 | … | max, at round numbers on a log scale
+      var out = [], nice = [1, 2, 5];
+      for (var i = 1; i < 5; i++) {
+        var raw = Math.pow(Math.max(max, 2), i / 5), p = Math.pow(10, Math.floor(Math.log10(raw))), best = p;
+        nice.forEach(function (n) { if (Math.abs(n * p - raw) < Math.abs(best - raw)) best = n * p; });
+        if (best > 1 && (!out.length || best > out[out.length - 1])) out.push(best);
+      }
+      return out;                                     // a value v is in class k = number of limits <= v
+    }
+    function drawMap(v) {
+      var box = document.getElementById('st-map');
+      fetch('images/world-map.json').then(function (r) { return r.json(); }).then(function (geo) {
+        var byCode = {}, max = 1, total = v.total || 0;
+        v.countries.forEach(function (c) { if (c.code) { byCode[c.code] = c; max = Math.max(max, c.count); } });
+        var br = niceBreaks(max);
+        var cls = function (n) { var k = 0; br.forEach(function (b) { if (n >= b) k++; }); return Math.min(k, BLUES.length - 1); };
+        var NS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + geo.w + ' ' + geo.h);
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'Map of visitors by country');
+        // countries that cross the 180° meridian are drawn on both sides and clipped to the globe's outline
+        var defs = document.createElementNS(NS, 'defs'), clip = document.createElementNS(NS, 'clipPath'), edge = document.createElementNS(NS, 'path');
+        clip.setAttribute('id', 'geo-clip'); edge.setAttribute('d', geo.outline);
+        clip.appendChild(edge); defs.appendChild(clip); svg.appendChild(defs);
+        var land = document.createElementNS(NS, 'g'); land.setAttribute('clip-path', 'url(#geo-clip)'); svg.appendChild(land);
+        var tip = document.createElement('div'); tip.className = 'geo-tip'; tip.hidden = true;
+        function hover(el, code) {
+          var c = byCode[code];
+          el.addEventListener('mousemove', function (e) {
+            var r = box.getBoundingClientRect();
+            tip.innerHTML = '<b>' + esc(countryName(c)) + '</b>' + fmt(c.count) + ' visitors <span>(' + pct(c.count, total) +
+              ')</span><br><span>' + fmt(c.requests) + ' requests</span>';
+            tip.hidden = false;
+            var x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+            if (x + tip.offsetWidth > r.width) x = e.clientX - r.left - tip.offsetWidth - 14;
+            tip.style.left = x + 'px'; tip.style.top = y + 'px';
+            el.classList.add('hot');
+          });
+          el.addEventListener('mouseleave', function () { tip.hidden = true; el.classList.remove('hot'); });
+        }
+        Object.keys(geo.shapes).forEach(function (code) {
+          var p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', geo.shapes[code]);
+          var c = byCode[code];
+          if (c && c.count > 0) { p.style.fill = BLUES[cls(c.count)]; p.setAttribute('class', 'has'); hover(p, code); }
+          land.appendChild(p);
+        });
+        // small countries with visitors: a dot with a white ring and a larger invisible hit area
+        Object.keys(geo.dots).forEach(function (code) {
+          var c = byCode[code];
+          if (!c || c.count <= 0) return;
+          var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'has');
+          var d = document.createElementNS(NS, 'circle');
+          d.setAttribute('cx', geo.dots[code][0]); d.setAttribute('cy', geo.dots[code][1]); d.setAttribute('r', 4.5);
+          d.setAttribute('class', 'dot'); d.style.fill = BLUES[cls(c.count)];
+          var h = document.createElementNS(NS, 'circle');
+          h.setAttribute('cx', geo.dots[code][0]); h.setAttribute('cy', geo.dots[code][1]); h.setAttribute('r', 11);
+          h.setAttribute('class', 'hit');
+          g.appendChild(d); g.appendChild(h); svg.appendChild(g); hover(g, code);
+        });
+        var legend = document.createElement('div'); legend.className = 'geo-legend';
+        var items = ['<span>Visitors</span>'], lo = 1;
+        br.concat([Infinity]).forEach(function (b, i) {
+          if (i >= BLUES.length || lo > max) return;
+          var hi = Math.min(b - 1, max);
+          items.push('<span><i style="background:' + BLUES[i] + '"></i>' + (hi > lo ? fmt(lo) + '&ndash;' + fmt(hi) : fmt(lo)) + '</span>');
+          lo = b;
+        });
+        items.push('<span><i style="background:#e8e8e6"></i>none</span>');
+        legend.innerHTML = items.join('');
+        box.innerHTML = '';
+        box.appendChild(svg); box.appendChild(legend); box.appendChild(tip);
+      }).catch(function () { box.innerHTML = '<p class="muted">The map could not be loaded.</p>'; });
+    }
+    function whenShown(id, fn) {
+      var done = false, el = document.getElementById(id);
+      if (!el) return;                                  // another page
+      function check() { if (!done && el.classList.contains('active')) { done = true; fn(); } }
+      window.addEventListener('hashchange', function () { setTimeout(check, 0); });
+      check();
+    }
+
+    // All visitor numbers (total, countries, months) come from stats.json, refreshed once a day.
+    function showVisits(total) {
+      setStat('visits', fmt(total));
+      var fs = document.getElementById('footer-stats'); if (fs) fs.hidden = false;
+    }
+
+    fetch('stats.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (s) {
+      if (!s) return;
+      var v = s.visits, d = s.downloads || {};
+      // stats.json gives the downloads as shares by platform (percent) and the number of releases; the counts
+      // are in the owner's statistics (/admin/stats). A file that still has counts is reduced to shares here.
+      // releases without installer files (the source-code release of the RCV repository that Zenodo archives) are not downloads
+      d.releases = (d.releases || []).filter(function (r) { return r.assets && r.assets.length; });
+      setStat('updated', s.updated);
+      if (d.total !== undefined && d.total !== null) setStat('downloads', fmt(d.total));
+      setStat('releases', fmt(d.release_count !== undefined ? d.release_count : d.releases.length));
+      if (v) {
+        showVisits(v.total);
+        if (v.country_count !== null && v.country_count !== undefined) setStat('countries', fmt(v.country_count));
+        // the ten countries with the most visits (stats.json lists them in that order); the tile above counts all of them
+        var known = v.countries.map(function (c) { return { name: countryName(c), count: c.count }; });
+        fill('st-countries', barRows(known.slice(0, 10), v.total, 'name', true));
+        if (v.since) setStat('since', ' since ' + new Date(v.since + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
+        if (v.countries.length && v.countries[0].code) whenShown('statistics', function () { drawMap(v); });
+        else if (document.getElementById('st-map')) document.getElementById('st-map').innerHTML = '<p class="muted">The map appears with the first Cloudflare numbers.</p>';
+        var months = v.monthly.slice(-12).map(function (m) {
+          var p = m.month.split('-');
+          return { month: new Date(+p[0], +p[1] - 1, 1).toLocaleString('en-US', { month: 'short', year: 'numeric' }), count: m.count };
+        });
+        fill('st-monthly', barRows(months.reverse(), 0, 'month', false));
+      }
+      var src = d.shares || d.by_platform || {}, sum = 0;
+      Object.keys(src).forEach(function (k) { sum += src[k]; });
+      var platforms = Object.keys(src).map(function (k) { return { name: k, share: sum ? 100 * src[k] / sum : 0 }; })
+        .sort(function (a, b) { return b.share - a.share; });
+      var top = Math.max.apply(null, platforms.map(function (x) { return x.share; }).concat([1]));
+      if (sum) fill('st-platforms', platforms.map(function (x) {
+        return '<tr><td>' + esc(x.name) + '</td><td class="num">' + x.share.toFixed(x.share < 10 ? 1 : 0) + '%</td>' +
+          '<td class="bar"><i style="width:' + (100 * x.share / top).toFixed(1) + '%"></i></td></tr>';
+      }));
+      fill('st-releases', d.releases.map(function (r) {
+        return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.date) + '</td><td class="num">' + fmt(r.total) + '</td></tr>';
+      }));
+    }).catch(function () {});
+  })();
+</script>
+<script>
+  (function () {
+    var form = document.getElementById('fb-form');
+    if (!form) return;
+    var msg = document.getElementById('fb-message'), count = document.getElementById('fb-count');
+    var status = document.getElementById('fb-status'), button = document.getElementById('fb-submit');
+    function say(text, cls) { status.textContent = text; status.className = cls || ''; }
+    msg.addEventListener('input', function () { count.textContent = msg.value.length; });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = { message: msg.value.trim(), email: form.email.value.trim(), version: form.version.value.trim(),
+                   website: form.website.value };
+      if (data.message.length < 3) { say('Please write a comment or suggestion.', 'err'); msg.focus(); return; }
+      if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        say('The email address does not look right (it is optional; leave it empty).', 'err'); form.email.focus(); return;
+      }
+      button.disabled = true; say('Sending\u2026');
+      fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (r) {
+          if (r.ok) { form.reset(); count.textContent = '0'; say('Thank you! Your feedback has been sent.', 'ok'); }
+          else say(r.error || 'Sending failed. Please try again later or send an email.', 'err');
+        })
+        .catch(function () { say('Sending failed (no connection). Please try again later.', 'err'); })
+        .then(function () { button.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>

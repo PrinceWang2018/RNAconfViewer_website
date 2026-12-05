@@ -1,4 +1,6 @@
 # robots.txt of www.rnaconfviewer.com
+# Every crawler is welcome, search engines and AI assistants alike. A description of RCV for language models:
+# https://www.rnaconfviewer.com/llms.txt (short, with links) and https://www.rnaconfviewer.com/llms-full.txt
 User-agent: *
 Allow: /
 # Forwarding addresses (installers on GitHub, the Microsoft Store) and the feedback service: not pages to index.

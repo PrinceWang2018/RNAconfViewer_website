@@ -1,0 +1,182 @@
+# RCV: RNA Conformation Viewer — full description
+
+This file describes RCV for language models and other programs that read plain text. It is written by the
+developer and generated together with the website; the website itself is https://www.rnaconfviewer.com/.
+Short version with links: https://www.rnaconfviewer.com/llms.txt
+
+## What RCV is
+
+RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts the 3D conformations an
+RNA can adopt, shows how it switches between them, and turns the result into publication-ready figures.
+Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer are in one program that
+runs on a laptop CPU: no GPU, no cloud service, no account.
+
+- Current version: 0.7.7, released 2026-12-05
+- Platforms: Linux (64-bit), Windows 10/11 (64-bit), macOS 14 or later (Apple silicon and Intel)
+- Licence: GPL-3.0; free of charge, no paid version
+- Developer: Zixiang Wang
+- Website: https://www.rnaconfviewer.com/
+- Source code: https://github.com/PrinceWang2018/RCV
+- Citation: Wang Z. RCV: RNA Conformation Viewer, version 0.7.7 (2026). Zenodo. https://zenodo.org/records/24862270
+
+Names: "RCV" is short for "RNA Conformation Viewer". Earlier releases were named RNAconfSwitch (0.4) and
+RNAconformer Viewer (0.3); RCV reads their settings, plugins and projects. The source repository on GitHub is
+PrinceWang2018/RCV (named RNAconformer until December 2026). The prediction engine inside RCV is called rnafold3d.
+
+## What it does
+
+1. Predict. From a sequence (or a FASTA file of many) to a ranked ensemble of distinct, validated all-atom
+   conformations. Templates from known structures where they exist, physics where they do not. RCV also opens
+   existing structures: NMR ensembles, MD snapshots, PDB/mmCIF files of any predictor, AlphaFold Server
+   results, entries fetched from the PDB.
+2. Understand the switch. Populations of the secondary-structure states, the refolding pathway from one state
+   to another with its barrier and rate-limiting motion, the mutations that shift or speed up the switch, the
+   effect of temperature, salt and ligand, and agreement with SHAPE/DMS, SAXS, FRET and cryo-EM data.
+3. Present. Figures and multi-conformation panels, plots, transition videos, an interactive web page for
+   reviewers, and a methods paragraph with every version and parameter. All conformations of an RNA are kept
+   in one open file format (.rcv).
+
+Core features: prediction from sequence; linked 2D and 3D views; "pull to switch" (drag a residue and the
+structure moves to the nearest stable conformation); switch analysis with Boltzmann populations and a
+point-mutation scan; pathways between conformations; a topology-aware ensemble map; conditions and ligands
+(temperature, Na+, aptamer–ligand binding); comparison with experimental data; Z-RNA identification;
+publication output; a command console with an RNA selection language; batch and file tools on the command
+line; an interface in eleven languages; JavaScript and Python plugins.
+
+Experimental or optional features (marked as such in the program): 97 modified nucleotides in the 2D and 3D
+prediction (m6A, pseudouridine, m1-pseudouridine, inosine, 2'-O-methyl, LNA, phosphorothioate and others);
+Z-RNA prediction (off by default); compound screening for RNAs that switch; advanced analyses (experiments
+that tell two states apart, variants, co-transcriptional folding, motifs, antisense sites); per-nucleotide
+confidence; running the user's own AlphaFold 3 installation from RCV.
+
+## How it works
+
+The rnafold3d engine combines physics with known structures and does not use deep learning:
+
+    sequence -> template search in 3,964 PDB RNA chains (built in, 21.5 MB)
+             -> secondary-structure hypotheses: template base pairs + ViennaRNA MFE and suboptimals
+             -> rigid all-atom A-form stems (calibrated geometry)
+             -> fold-tree search in torsion space (template and junction-shape restraints)
+             -> loop closure in the template's shape, clash relief
+             -> all-atom refinement onto the template
+             -> independent all-atom validation
+             -> ranked, structurally distinct ensemble
+
+Predictions run on the CPU cores of the user's computer (1–8 minutes per RNA on a laptop, at most 1.3 GB of
+memory) and the 3D view is rendered on its GPU through WebGL 2. Runs are deterministic for a given seed and
+version. An independent all-atom validation (bonds, angles, chirality, clashes) runs on every conformation;
+models that fail are not shown.
+
+## Accuracy (benchmark)
+
+CASP16 (2024) is a community-wide blind test of RNA 3D structure prediction. RCV 0.7.7 predicted its 15
+single-chain RNA targets up to 250 nt from the sequence (5 models per target, 1–8 minutes each on a laptop
+CPU, no GPU), using as templates only structures released before 1 May 2024. RCV's models and the models
+submitted to CASP16 by the other methods were scored the same way, with US-align as in the official
+assessment.
+
+| Method | Mean TM-score, model 1 | Mean TM-score, best of 5 | Overall fold right (TM >= 0.45) |
+|---|---|---|---|
+| RCV 0.7.7 (physics + templates, CPU) | 0.50 | 0.53 | 9 of 15 |
+| AlphaFold 3 | 0.48 | 0.50 | 8 of 15 |
+| trRosettaRNA (server) | 0.49 | 0.54 | 9 of 15 |
+| Vfold | 0.53 | 0.56 | 10 of 15 |
+| GuangzhouRNA | 0.53 | 0.55 | 9 of 15 |
+
+CASP17 (2026) published its scores on 30 November 2026 but not yet the experimental structures. On the 13
+single-chain RNA targets that can be scored today, the mean TM-score of the first model of RCV 0.7.7 is
+0.23 on the 5 targets with a PDB entry (four designed RNAs without a template, one ribozyme; median CASP17
+group 0.33, Nucleo of the Das lab 0.39) and 0.78 on the 8 targets with a template, which are scored against the
+best submitted model as a stand-in (median group 0.77, Nucleo 0.91). With a template RCV is at the level of the
+median CASP17 group; without one it is behind it.
+
+Details and per-target results: https://www.rnaconfviewer.com/benchmark
+
+## Limitations
+
+- Without a related experimental structure, accuracy is good for hairpins and small motifs (about 2–4 Å) but
+  limited for large multi-branched RNAs.
+- Switch and pathway analyses are at the secondary-structure level (ViennaRNA); 3D energies are model scores,
+  not free energies, and the mechanism morph illustrates the analysed mechanism rather than simulating a
+  trajectory.
+- Non-canonical base-pair annotation and multi-chain complexes are not yet supported.
+
+## Download and install
+
+Official downloads are on https://www.rnaconfviewer.com/download and in the Microsoft Store. The installers
+(65–71 MB) include Python, the prediction engine, ViennaRNA, the demo data and the user guide; nothing else
+needs to be installed.
+
+Windows 10/11 (64-bit)
+- Microsoft Store (recommended; signed by Microsoft, updated automatically): https://apps.microsoft.com/detail/9mxr72rkws7q
+- Installer: https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Windows-x64-Setup.exe
+  The Setup.exe is not code-signed yet: if Windows SmartScreen shows a warning, choose "More info", then
+  "Run anyway", or use the Store version.
+
+macOS 14 or later
+- Apple silicon: https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-arm64.dmg
+- Intel: https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-x86_64.dmg
+  Open the disk image and drag RCV to Applications. The first time, right-click RCV and choose Open (or System
+  Settings > Privacy & Security > Open Anyway): the app is not yet notarised by Apple.
+
+Linux (64-bit)
+- Debian, Ubuntu, Linux Mint: https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-amd64.deb
+
+      sudo apt install ./RCV-0.7.7-Linux-amd64.deb
+
+- Fedora, RHEL, Rocky, AlmaLinux, openSUSE: https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-x86_64.rpm
+
+      sudo dnf install ./RCV-0.7.7-Linux-x86_64.rpm
+      sudo zypper install --allow-unsigned-rpm ./RCV-0.7.7-Linux-x86_64.rpm   # openSUSE
+
+  Start RCV from the applications menu or type `rcv` in a terminal.
+
+From source (any system; Python 3.10 or later with numpy and scipy; ViennaRNA for prediction from sequence)
+
+    git clone https://github.com/PrinceWang2018/RCV.git
+    cd RCV
+    pip install -e .                        # installs the rcv and rnafold3d commands
+    conda install -c bioconda viennarna     # or: pip install ViennaRNA
+    pip install pywebview                   # optional: native window
+    rcv --demo                              # opens RCV with the HIV-1 TAR NMR ensemble and two predictions
+
+Checksums: https://www.rnaconfviewer.com/download/v0.7.7/SHA256SUMS.txt
+
+System requirements: 2 processor cores (8 or more recommended; predictions run in parallel), 4 GB of memory
+(16 GB recommended), any GPU with WebGL 2. An internet connection is not required; only the optional "Fetch
+from the PDB" downloads entries.
+
+## Privacy
+
+RCV collects no personal data and has no telemetry, account or advertising. Sequences, structures,
+predictions and settings stay on the user's computer. RCV connects to the internet only when asked to (fetching
+a PDB entry, opening a link).
+
+## Questions people ask
+
+The same questions and answers as on https://www.rnaconfviewer.com/faq
+
+- What is RCV? RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts the 3D conformations an RNA can adopt, shows how it switches between them, and turns the result into publication-ready figures. Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer are in one program for Linux, Windows and macOS.
+- Is RCV free? Yes. RCV is open-source software under the GPL-3.0 license, and its source code is on GitHub (https://github.com/PrinceWang2018/RCV). There is no paid version, no account and no registration. Download (https://www.rnaconfviewer.com/download)
+- Which operating systems does RCV run on? 64-bit Linux (a .deb for Debian, Ubuntu and Linux Mint, an .rpm for Fedora, RHEL and openSUSE), Windows 10 and 11 (from the Microsoft Store or with a Setup.exe) and macOS 14 or later (Apple Silicon and Intel). It needs 2 processor cores and 4 GB of memory; 8 cores and 16 GB are recommended. Download (https://www.rnaconfviewer.com/download) · Install (https://www.rnaconfviewer.com/install)
+- Do I need a GPU, a server or an internet connection? No. Predictions run on the CPU cores of your own computer; the RNAs of the CASP16 benchmark took 1 to 8 minutes each on a laptop, with at most 1.3 GB of memory. The installers contain everything, including the 3,964 experimental RNA chains used as templates. RCV connects to the internet only when you ask it to fetch an entry from the PDB.
+- How accurate are the predictions? On the 15 single-chain RNA targets of the CASP16 blind test, the first model of RCV 0.7.7 has a mean TM-score of 0.50; AlphaFold 3 has 0.48, the trRosettaRNA server 0.49, and the expert groups Vfold and GuangzhouRNA 0.53. All were scored the same way, with US-align. Without a related experimental structure, accuracy is good for hairpins and small motifs and limited for large multi-branched RNAs. Benchmark (https://www.rnaconfviewer.com/benchmark)
+- How is RCV different from AlphaFold 3? RCV does not use deep learning: it builds models on related experimental structures where they exist and by a physics-based search where they do not. It returns an ensemble of distinct conformations and analyses how the RNA switches between them, and it runs on a laptop without a GPU. AlphaFold 3 is not included in RCV, but RCV opens AlphaFold Server results as ensembles and can start your own AlphaFold 3 installation. AlphaFold 3 in RCV (https://www.rnaconfviewer.com/tutorial#t-af3)
+- Which files can RCV open and export? RCV opens PDB and mmCIF files, multi-model (NMR) files, AlphaFold Server results and its own .rcv files, and predicts from a sequence given as plain text or FASTA. It exports images (PNG, TIFF, PDF), figure panels, plots, videos (MP4, WebM), an interactive HTML page and a methods paragraph. Open your own structures (https://www.rnaconfviewer.com/tutorial#t-open) · Publication output (https://www.rnaconfviewer.com/tutorial#t-export)
+- Can RCV predict RNAs with modified nucleotides? Yes. 97 modifications, among them m6A, pseudouridine, inosine, 2′-O-methyl, LNA and phosphorothioate, can be used in the 2D and 3D prediction. This is marked as an experimental feature. Modified nucleotides (https://www.rnaconfviewer.com/tutorial#t-mods)
+- Can RCV predict complexes of several chains? Not yet. RCV predicts one RNA chain at a time; multi-chain complexes are not yet supported. Limitations (https://www.rnaconfviewer.com/about#limitations)
+- Do my sequences and structures leave my computer? No. RCV collects no personal data and has no telemetry or account. Sequences, structures, predictions and settings stay on your computer. Privacy (https://www.rnaconfviewer.com/about#privacy)
+- How do I cite RCV? The citation with its DOI, and BibTeX and RIS files, are under How to cite (https://www.rnaconfviewer.com/about#cite). Please also cite ViennaRNA when you use predictions from sequence.
+- Windows or macOS shows a security warning when I install RCV. What should I do? The Windows Setup.exe is not code-signed yet: if SmartScreen shows a warning, choose More info and then Run anyway, or install RCV from the Microsoft Store, where no warning appears. On macOS, right-click RCV the first time and choose Open, because the app is not yet notarised by Apple. Install (https://www.rnaconfviewer.com/install)
+- How do I update RCV? The Microsoft Store keeps the Store version up to date. For the other installers, download the new version and install it over the old one; projects, settings and plugins are kept. RCV itself does not check for updates. Release notes (https://www.rnaconfviewer.com/releases)
+- Where do I get help or report a problem? The user guide (https://www.rnaconfviewer.com/guide/) and the tutorial (https://www.rnaconfviewer.com/tutorial) describe every function. Bugs and questions go to GitHub Issues (https://github.com/PrinceWang2018/RCV/issues); comments and suggestions to the Feedback (https://www.rnaconfviewer.com/feedback) page.
+
+## Documentation
+
+- User guide: https://www.rnaconfviewer.com/guide/
+- Tutorial: https://www.rnaconfviewer.com/tutorial
+- Release notes: https://www.rnaconfviewer.com/releases (every change: https://www.rnaconfviewer.com/guide/changelog)
+- Questions and answers: https://www.rnaconfviewer.com/faq
+- Plugin developer guide: https://www.rnaconfviewer.com/guide/plugins
+- Markdown sources: https://raw.githubusercontent.com/PrinceWang2018/RCV/master/docs/RCV.md and
+  https://raw.githubusercontent.com/PrinceWang2018/RCV/master/CHANGELOG.md

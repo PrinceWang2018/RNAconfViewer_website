@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- Written by scripts/build_site.py from site.src.html: edit that file and run the script. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCV benchmark on CASP16: RNA 3D structure prediction vs AlphaFold 3</title>
+<meta name="description" content="RCV compared with AlphaFold 3, trRosettaRNA, Vfold and GuangzhouRNA on the 15 single-chain RNA targets of the CASP16 blind test: TM-score, RMSD and base pairs, all scored with US-align.">
+<meta name="author" content="Zixiang Wang">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.rnaconfviewer.com/benchmark">
+<link rel="icon" href="/favicon.ico">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="RCV described for language models (llms.txt)">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCV: RNA Conformation Viewer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="RCV benchmark on CASP16: RNA 3D structure prediction vs AlphaFold 3">
+<meta property="og:description" content="RCV compared with AlphaFold 3, trRosettaRNA, Vfold and GuangzhouRNA on the 15 single-chain RNA targets of the CASP16 blind test: TM-score, RMSD and base pairs, all scored with US-align.">
+<meta property="og:url" content="https://www.rnaconfviewer.com/benchmark">
+<meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RCV benchmark on CASP16: RNA 3D structure prediction vs AlphaFold 3">
+<meta name="twitter:description" content="RCV compared with AlphaFold 3, trRosettaRNA, Vfold and GuangzhouRNA on the 15 single-chain RNA targets of the CASP16 blind test: TM-score, RMSD and base pairs, all scored with US-align.">
+<meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.rnaconfviewer.com/benchmark#webpage",
+   "url": "https://www.rnaconfviewer.com/benchmark",
+   "name": "RCV benchmark on CASP16: RNA 3D structure prediction vs AlphaFold 3",
+   "description": "RCV compared with AlphaFold 3, trRosettaRNA, Vfold and GuangzhouRNA on the 15 single-chain RNA targets of the CASP16 blind test: TM-score, RMSD and base pairs, all scored with US-align.",
+   "isPartOf": {
+    "@id": "https://www.rnaconfviewer.com/#website"
+   },
+   "about": {
+    "@id": "https://www.rnaconfviewer.com/#software"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.rnaconfviewer.com/images/rcv_social.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "RCV",
+     "item": "https://www.rnaconfviewer.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Benchmark",
+     "item": "https://www.rnaconfviewer.com/benchmark"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.rnaconfviewer.com/#software",
+   "name": "RCV",
+   "alternateName": [
+    "RNA Conformation Viewer",
+    "RCV: RNA Conformation Viewer",
+    "RNAconformer",
+    "RNAconfSwitch",
+    "RNAconformer Viewer"
+   ],
+   "url": "https://www.rnaconfviewer.com/",
+   "applicationCategory": "Science",
+   "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
+   "softwareVersion": "0.7.7",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.rnaconfviewer.com/#website",
+   "url": "https://www.rnaconfviewer.com/",
+   "name": "RCV: RNA Conformation Viewer",
+   "alternateName": [
+    "RCV",
+    "RNA Conformation Viewer"
+   ],
+   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.rnaconfviewer.com/#developer"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.rnaconfviewer.com/#developer",
+   "name": "Zixiang Wang",
+   "url": "https://github.com/PrinceWang2018"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="images/icon.svg" alt="">
+      <span><span class="name">RCV</span><span class="sub">RNA Conformation Viewer</span></span>
+    </a>
+    <div class="ext">
+      <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://github.com/PrinceWang2018/RCV/issues">Report an Issue</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/download">Download</a></li>
+    <li><a href="/install">Install</a></li>
+    <li><a href="/tutorial">Tutorial</a></li>
+    <li><a href="/benchmark" class="active" aria-current="page">Benchmark</a></li>
+    <li><a href="/releases">Release Notes</a></li>
+    <li><a href="/plugins">Plugins</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/statistics">Statistics</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="benchmark" class="page active">
+  <h1 class="page-title">Benchmark: RCV versus the leading RNA structure predictors</h1>
+  <p><a href="https://predictioncenter.org/casp16/">CASP16</a> (2024) is a community-wide blind test of
+  RNA 3D structure prediction, and the most recent one whose experimental structures are public
+  (<a href="https://predictioncenter.org/casp17/">CASP17</a> published its scores in November 2026, the
+  structures not yet; <a href="#casp17">see below</a>). RCV 0.7.7 predicted its 15 single-chain RNA targets up to 250&nbsp;nt from the
+  sequence &mdash; 5 models per target, <i>thorough</i> sampling, 1&ndash;8 minutes each on a laptop CPU (Intel
+  Core Ultra&nbsp;9, 16 cores), no GPU &mdash; using as templates only structures released before 1 May 2024, the
+  start of the CASP16 prediction season. RCV&rsquo;s models and the models submitted to CASP16 by
+  AlphaFold&nbsp;3, the trRosettaRNA server and two of the top expert groups (Vfold, GuangzhouRNA) were all scored
+  the same way, with US-align as in the official assessment.</p>
+
+  <figure>
+    <img src="images/casp16_tm.svg" width="760" height="538" alt="TM-score of model 1 per CASP16 RNA target for RCV, AlphaFold 3 and the best CASP16 group" loading="lazy" style="border:0">
+    <figcaption>TM-score of the first model on every target (1 = identical to the experimental structure; above
+    about 0.45 the overall fold is right). The grey line spans the values.</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>Method</th><th>Mean TM-score, model&nbsp;1</th><th>Mean TM-score, best of 5</th><th>Median RMSD, model&nbsp;1 (&Aring;)</th><th>Overall fold right (TM&nbsp;&ge;&nbsp;0.45)</th><th>Base pairs right (INF-WC)</th></tr></thead>
+    <tbody>
+      <tr><td><b>RCV 0.7.7</b> <span class="muted">(physics + templates, no deep learning, CPU)</span></td><td><b>0.50</b></td><td><b>0.53</b></td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
+      <tr><td>RCV 0.7.6</td><td>0.50</td><td>0.53</td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
+      <tr><td>RCV 0.7.5</td><td>0.50</td><td>0.53</td><td>7.8</td><td>8 of 15</td><td>0.81</td></tr>
+      <tr><td>RCV 0.7.3</td><td>0.49</td><td>0.51</td><td>10.7</td><td>8 of 15</td><td>0.83</td></tr>
+      <tr><td>RCV 0.7.2</td><td>0.25</td><td>0.28</td><td>15.3</td><td>0 of 15</td><td>0.75</td></tr>
+      <tr><td>AlphaFold 3</td><td>0.48</td><td>0.50</td><td>8.6</td><td>8 of 15</td><td>0.92</td></tr>
+      <tr><td>trRosettaRNA (server)</td><td>0.49</td><td>0.54</td><td>9.4</td><td>9 of 15</td><td>0.85</td></tr>
+      <tr><td>Vfold</td><td>0.53</td><td>0.56</td><td>3.5</td><td>10 of 15</td><td>0.91</td></tr>
+      <tr><td>GuangzhouRNA</td><td>0.53</td><td>0.55</td><td>5.8</td><td>9 of 15</td><td>0.93</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What the comparison shows</h3>
+  <ul>
+    <li><b>RCV is as accurate as AlphaFold&nbsp;3 on CASP16.</b> The mean TM-score of its first model is 0.501
+        (AlphaFold&nbsp;3 0.480), of the best of five 0.530 (0.501); the overall fold is right on 9 of the 15
+        targets (AlphaFold&nbsp;3: 8), and RCV&rsquo;s first model is the better one on 8 of 15. RCV 0.7.2, without
+        templates, had 0.25 and none.</li>
+    <li><b>Where a related structure is known (9 targets), RCV&rsquo;s models follow it closely:</b> mean 0.65
+        (AlphaFold&nbsp;3 0.60), for example the ZTP riboswitch R1263 0.93 (AlphaFold&nbsp;3 0.66), the CVB3
+        cloverleaf R1211 0.67 (0.43) and the pre-tRNA R1221s3 0.63 (0.58).</li>
+    <li><b>New in 0.7.7, templates in another order and remote relatives.</b> No CASP16 target has such a
+        template, so CASP16 is the check that nothing else changed: model&nbsp;1 0.501 as in 0.7.6, best of five
+        0.527 &rarr; 0.530. The gain is measured where the rules apply: 13 library RNAs permuted in silico,
+        model&nbsp;1 0.38 &rarr; 0.68 (95% interval of the gain +0.22 to +0.37); the 25 library RNAs whose
+        template the alignment of remote relatives changes, 0.43 &rarr; 0.48 (+0.00 to +0.10); and
+        <a href="#casp17">CASP17</a>.</li>
+    <li><b>Since 0.7.6, the fit onto the template is repeated instead of given up.</b> When the last step of
+        a template model failed the geometry checks, the model kept a looser shape. Now the residues at fault are
+        released and the fit is repeated: on CASP16 model&nbsp;1 rose from 0.495 to 0.501 (95% interval
+        &minus;0.000 to +0.017; the tRNA R1271 0.39 &rarr; 0.47, the other targets unchanged) and the median RMSD
+        fell from 7.8 to 6.0&nbsp;&Aring;; on 48 library chains with a template, each predicted from structures
+        released before it, from 0.582 to 0.605 (+0.007 to +0.043).</li>
+    <li><b>Since 0.7.5, better without a template.</b> Hairpin loops now take their shape from known loops with a
+        matching sequence. On the 6 targets without a template, model&nbsp;1 rose from 0.26 to 0.28
+        (AlphaFold&nbsp;3 0.30), most on R1209 (0.25 &rarr; 0.34); over all 15 the median RMSD of model&nbsp;1 fell
+        from 10.7 to 7.8&nbsp;&Aring;. With 15 targets these gains are within the noise (against the engine
+        without fragments, the 95% interval of the change in mean TM-score is &minus;0.016 to +0.026).</li>
+    <li><b>Small and fast.</b> The installer is 65&ndash;71&nbsp;MB with everything included; a prediction takes
+        1&ndash;8 minutes on a laptop CPU and at most 1.3&nbsp;GB of memory. AlphaFold&nbsp;3 needs an NVIDIA GPU,
+        1&nbsp;GB of model weights and 630&nbsp;GB of sequence databases.</li>
+    <li><b>Made for RNAs that move.</b> RCV returns an ensemble of distinct conformations from different
+        secondary-structure and template hypotheses. On the two coronavirus SL5 RNAs solved in 10 and 30 cryo-EM
+        conformations, RCV&rsquo;s five models cover the experimental conformations better than AlphaFold&nbsp;3&rsquo;s
+        (mean best TM-score 0.65 and 0.38; AlphaFold&nbsp;3 0.37 and 0.26).</li>
+  </ul>
+
+  <h3 id="casp17">CASP17 (2026)</h3>
+  <p><a href="https://predictioncenter.org/casp17/">CASP17</a> published the scores of all groups and their
+  models on 30 November 2026, but not yet the experimental structures. Of its 34 single-chain RNA targets up to
+  400&nbsp;nt, 13 can be scored today: five have an entry in the PDB and are scored against it exactly as CASP
+  scored the groups (the official scores of submitted models are reproduced), and for eight the best submitted
+  model has an official TM-score of at least 0.85 and stands in for the experiment, which is an estimate with a
+  measured error of 0.005&ndash;0.05. RCV used only templates released before 27 April 2026, the start of the
+  CASP17 season. The other 21 targets will be scored when CASP releases the structures.</p>
+  <table>
+    <thead><tr><th>Mean TM-score, model&nbsp;1</th><th>RCV 0.7.7</th><th>RCV 0.7.6</th><th>Median CASP17 group</th><th>Nucleo (Das lab, first in CASP17)</th></tr></thead>
+    <tbody>
+      <tr><td>5 targets with a PDB entry: four designed RNAs without a template, one ribozyme</td><td><b>0.23</b></td><td>0.23</td><td>0.33</td><td>0.39</td></tr>
+      <tr><td>8 targets with a stand-in reference, all with a template</td><td><b>0.78</b></td><td>0.69</td><td>0.77</td><td>0.91</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>With a template RCV is at the level of the median CASP17 group</b>, and 0.14 behind Nucleo, the
+        deep-learning method of the Das lab that came first.</li>
+    <li><b>Without a template RCV is behind:</b> 0.23 against 0.33 for the median group on the designed RNAs.
+        Nothing in 0.7.7 changed this.</li>
+    <li><b>Three targets improved in 0.7.7:</b> the permuted group&nbsp;I intron R2429 (0.44 &rarr; 0.80), the
+        <i>Tetrahymena</i> ribozyme mutant R2351 (0.74 &rarr; 0.94) and the glycine riboswitch R2318
+        (0.54 &rarr; 0.64). R2429 and R2318 are the targets on which the two new rules were found, so their gain
+        is not a blind result; CASP16 above is the untouched check.</li>
+  </ul>
+  <p class="muted">Per-target results and the scripts:
+  <a href="https://github.com/PrinceWang2018/RCV/tree/master/benchmark/casp17">benchmark/casp17</a>. What the
+  leading CASP17 methods did and what RCV took from it:
+  <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/CASP17.md">docs/CASP17.md</a>.</p>
+
+  <h3>Size, speed and RNAs that move</h3>
+  <figure>
+    <img src="images/rcv_comparison.svg" width="1240" height="1010" alt="RCV next to deep-learning RNA structure predictors: download size, time per RNA on a laptop CPU, coverage of RNAs solved in several conformations, and features for RNAs that move" loading="lazy" style="border:0">
+    <figcaption>(a) Download and disk space: RCV&rsquo;s complete installer next to the model weights and sequence
+    databases of AlphaFold&nbsp;3, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (log scale). (b) Time per CASP16 RNA
+    on a laptop CPU, with 16 cores (0.7.5) and 4 cores (measured with 0.7.4, which has the same run time). (c) CASP16 RNAs solved in several conformations: how well the five
+    models of each method cover them. (d) What each tool provides for an RNA that moves.</figcaption>
+  </figure>
+
+  <details>
+    <summary>TM-score of model 1 on every target</summary>
+  <table>
+    <thead><tr><th>Target</th><th>RNA</th><th>nt</th><th>RCV 0.7.5</th><th>Template (PDB)</th><th>AlphaFold&nbsp;3</th><th>trRosettaRNA</th><th>Vfold</th><th>GuangzhouRNA</th><th>CASP16 median</th></tr></thead>
+    <tbody>
+      <tr><td>R1203</td><td>HIV-1 RRE stem-loop II</td><td>134</td><td><b>0.48</b></td><td>7LYF_A + 1I9F_A</td><td>0.59</td><td>0.50</td><td>0.46</td><td>0.52</td><td>0.52</td></tr>
+      <tr><td>R1205</td><td>xrRNA</td><td>59</td><td><b>0.28</b></td><td>&ndash;</td><td>0.34</td><td>0.28</td><td>0.33</td><td>0.23</td><td>0.29</td></tr>
+      <tr><td>R1209</td><td>HIV-1 RRE stem-loop II (Fab complex)</td><td>72</td><td><b>0.34</b></td><td>&ndash;</td><td>0.26</td><td>0.31</td><td>0.33</td><td>0.30</td><td>0.27</td></tr>
+      <tr><td>R1211</td><td>CVB3 cloverleaf</td><td>90</td><td><b>0.67</b></td><td>8DP3_R</td><td>0.43</td><td>0.63</td><td>0.61</td><td>0.52</td><td>0.42</td></tr>
+      <tr><td>R1212</td><td>Fanzor2 &omega;RNA</td><td>247</td><td><b>0.24</b></td><td>&ndash;</td><td>0.23</td><td>0.23</td><td>0.25</td><td>0.30</td><td>0.23</td></tr>
+      <tr><td>R1221s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.58</td><td>0.61</td><td>0.65</td><td>0.64</td><td>0.57</td></tr>
+      <tr><td>R1224s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.59</td><td>0.60</td><td>0.60</td><td>0.64</td><td>0.59</td></tr>
+      <tr><td>R1261</td><td>ZTP riboswitch</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.64</td><td>0.61</td><td>0.68</td><td>0.72</td><td>0.61</td></tr>
+      <tr><td>R1262</td><td>ZTP riboswitch + AICA</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.65</td><td>0.60</td><td>0.67</td><td>0.69</td><td>0.62</td></tr>
+      <tr><td>R1263</td><td>ZTP riboswitch (64 nt)</td><td>64</td><td><b>0.93</b></td><td>4XWF_A</td><td>0.66</td><td>0.80</td><td>0.93</td><td>0.93</td><td>0.60</td></tr>
+      <tr><td>R1264</td><td>ZTP riboswitch (64 nt) + ligand</td><td>64</td><td><b>0.79</b></td><td>4XWF_A</td><td>0.63</td><td>0.72</td><td>0.79</td><td>0.79</td><td>0.59</td></tr>
+      <tr><td>R1271</td><td>tRNA (RECC complex)</td><td>77</td><td><b>0.39</b></td><td>7LJ3_B</td><td>0.61</td><td>0.63</td><td>0.64</td><td>0.62</td><td>0.62</td></tr>
+      <tr><td>R1288</td><td>SAMURI ribozyme</td><td>58</td><td><b>0.28</b></td><td>&ndash;</td><td>0.25</td><td>0.25</td><td>0.26</td><td>0.23</td><td>0.26</td></tr>
+      <tr><td>R1293</td><td>translation enhancer motif</td><td>82</td><td><b>0.23</b></td><td>&ndash;</td><td>0.37</td><td>0.31</td><td>0.47</td><td>0.43</td><td>0.28</td></tr>
+      <tr><td>R1296</td><td>HIV-1 RRE stem-loop II (G34U mutant)</td><td>72</td><td><b>0.31</b></td><td>&ndash;</td><td>0.35</td><td>0.31</td><td>0.33</td><td>0.32</td><td>0.32</td></tr>
+    </tbody>
+  </table>
+  </details>
+
+  <h3>Method</h3>
+  <ul>
+    <li>RCV settings: 5 models from 40 trajectories (<i>thorough</i>), seed 42, templates and junction shapes only
+        from structures released before 2024-05-01 (all 15 experimental structures were released later). No
+        multiple sequence alignments, no deep learning.</li>
+    <li>Scores: US-align with residue-index superposition on C3&prime; atoms; TM-score normalised by the
+        experimental structure (the CASP16 &ldquo;TM_score&rdquo;). Re-scoring the CASP16 models this way reproduces
+        the official CASP16 table. INF-WC: fraction of Watson&ndash;Crick and wobble base pairs that agree with the
+        experimental structure.</li>
+    <li>Everything is reproducible: scripts, per-target results and notes are in
+        <a href="https://github.com/PrinceWang2018/RCV/tree/master/benchmark/casp16">benchmark/casp16</a>
+        on GitHub.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Zixiang Wang. RCV is free software under the GPL-3.0 license.</span>
+    <span style="flex:1"></span>
+    <span id="footer-stats" hidden><a href="/statistics"><span data-stat="visits"></span> visitors<span hidden> &middot;
+      <span data-stat="downloads"></span> downloads</span></a> &middot; </span>
+    <span><a href="https://github.com/PrinceWang2018/RCV">GitHub</a> &middot; <a href="/contact">Contact</a></span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

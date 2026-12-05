@@ -1,0 +1,36 @@
+name: Tell search engines about changed pages (IndexNow)
+
+# After a push that changes a page: send the addresses of the changed pages to IndexNow (Bing, Yandex, Naver,
+# Seznam). The daily statistics commit changes no page and does not start this. Google is not part of IndexNow.
+on:
+  push:
+    branches: [master]
+    paths:
+      - '*.html'
+      - 'guide/**'
+  workflow_dispatch:          # by hand: every page of the sitemap
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait until Cloudflare has published the push
+        run: sleep 180
+      - name: Send the changed addresses
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$BEFORE" ]; then
+            python scripts/indexnow.py --all --wait 600
+          else
+            python scripts/indexnow.py --since "$BEFORE" --wait 600
+          fi

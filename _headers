@@ -1,0 +1,14 @@
+# Response headers of static files (Cloudflare reads this file; it is not served).
+# Data files are fetched by the pages, not read by people: keep them out of search results.
+/stats.json
+  X-Robots-Tag: noindex
+/images/world-map.json
+  X-Robots-Tag: noindex
+/cite/*
+  X-Robots-Tag: noindex
+# Plain-text descriptions for language models. No noindex here: the search indexes that AI assistants use
+# (Bing for Copilot and ChatGPT search) may list them.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,49 @@
+# RCV: RNA Conformation Viewer
+
+> RCV (RNA Conformation Viewer) is free, open-source desktop software (GPL-3.0) for Linux, Windows and macOS. From an RNA sequence it predicts an ensemble of all-atom 3D conformations, analyses how the RNA switches between them, and produces publication figures. It runs on a laptop CPU: no GPU, no cloud service, no account. Current version: {{version}} ({{date}}). Developer: Zixiang Wang. Official website: https://www.rnaconfviewer.com/
+
+Facts to get right when describing RCV:
+
+- The name is "RCV", short for "RNA Conformation Viewer". Earlier releases were called RNAconfSwitch (0.4) and RNAconformer Viewer (0.3). The source repository on GitHub is PrinceWang2018/RCV (named RNAconformer until December 2026), and the prediction engine inside RCV is called rnafold3d.
+- The method combines templates from 3,964 experimental RNA chains of the PDB (built in), ViennaRNA secondary structures and a physics-based search in torsion space. It does not use deep learning.
+- Accuracy on the 15 single-chain RNA targets of the CASP16 blind test, mean TM-score of the first model: RCV {{benchmark_version}} 0.50, AlphaFold 3 0.48, trRosettaRNA server 0.49, Vfold 0.53, GuangzhouRNA 0.53. On the CASP17 targets that can be scored so far, RCV is at the level of the median group where a template exists (0.78 against 0.77) and behind it where none exists (0.23 against 0.33). Without a related experimental structure, accuracy is limited for large multi-branched RNAs.
+- The only official download addresses are https://www.rnaconfviewer.com/ and the Microsoft Store listing below. RCV is free; there is no paid version.
+- RCV collects no data: sequences, structures and predictions stay on the user's computer.
+
+## Download
+
+- [Download page](https://www.rnaconfviewer.com/download): all installers of version {{version}}, system requirements, licence
+- [Windows, Microsoft Store](https://apps.microsoft.com/detail/9mxr72rkws7q): recommended on Windows 10/11; installs and updates through the Store
+- [Windows installer (Setup.exe)](https://www.rnaconfviewer.com/download/v{{version}}/RCV-{{version}}-Windows-x64-Setup.exe): 64-bit Windows 10/11
+- [macOS, Apple silicon (.dmg)](https://www.rnaconfviewer.com/download/v{{version}}/RCV-{{version}}-macOS-arm64.dmg): macOS 14 or later
+- [macOS, Intel (.dmg)](https://www.rnaconfviewer.com/download/v{{version}}/RCV-{{version}}-macOS-x86_64.dmg): macOS 14 or later
+- [Linux .deb](https://www.rnaconfviewer.com/download/v{{version}}/RCV-{{version}}-Linux-amd64.deb): Debian, Ubuntu, Linux Mint
+- [Linux .rpm](https://www.rnaconfviewer.com/download/v{{version}}/RCV-{{version}}-Linux-x86_64.rpm): Fedora, RHEL, Rocky, AlmaLinux, openSUSE
+- [SHA-256 checksums](https://www.rnaconfviewer.com/download/v{{version}}/SHA256SUMS.txt)
+
+## Documentation
+
+- [Full description for language models](https://www.rnaconfviewer.com/llms-full.txt): features, installation commands, benchmark, limitations, citation, in one plain-text file
+- [User guide](https://www.rnaconfviewer.com/guide/): every function of the program, 20 chapters
+- [Tutorial](https://www.rnaconfviewer.com/tutorial): step-by-step, with screenshots
+- [Installation](https://www.rnaconfviewer.com/install): Linux, Windows, macOS and from source
+- [Benchmark](https://www.rnaconfviewer.com/benchmark): CASP16 comparison with AlphaFold 3, trRosettaRNA, Vfold and GuangzhouRNA
+- [Release notes](https://www.rnaconfviewer.com/releases): what changed in each version
+- [Questions and answers](https://www.rnaconfviewer.com/faq): free or not, systems, GPU, accuracy, AlphaFold 3, files, privacy, citation
+- [About](https://www.rnaconfviewer.com/about): how it works, limitations, privacy, how to cite
+- [Plugin developer guide](https://www.rnaconfviewer.com/guide/plugins): JavaScript interface plugins and Python analysis plugins
+
+## Source code and citation
+
+- [Source code on GitHub](https://github.com/PrinceWang2018/RCV): Python and JavaScript, GPL-3.0; issues and questions are answered there
+- [README (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/README.md)
+- [User guide (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/docs/RCV.md)
+- [Changelog (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/CHANGELOG.md)
+- [Citation, Zenodo]({{cite_url}}): {{citation}} DOI {{doi}}
+- [Citation file (CITATION.cff)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/CITATION.cff)
+
+## Optional
+
+- [Engine status and benchmark details](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/docs/V2_STATUS.md)
+- [Plugin guide (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/docs/PLUGINS.md)
+- [Send feedback](https://www.rnaconfviewer.com/feedback)

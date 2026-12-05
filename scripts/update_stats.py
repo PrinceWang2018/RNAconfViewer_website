@@ -1,4 +1,12 @@
-"""Collect website and download statistics into stats.json (run daily by .github/workflows/update-stats.yml).
+"""Collect website and download statistics (run daily by .github/workflows/update-stats.yml).
+
+Two files are written:
+  stats.json        what the Statistics tab shows to everyone: the visitors, and of the downloads only the shares
+                    by platform (percent) and the number of releases
+  admin/stats.json  everything, with the download counts by platform, release and file and their history; the
+                    website serves it only to the owner (https://www.rnaconfviewer.com/admin/stats, password)
+STATS_PUBLIC_DOWNLOADS=1 puts the download counts back into stats.json (the page has them hidden, see index.html).
+The counts are not secret: this repository and GitHub's release API are public. They are only not shown.
 
 Sources
   downloads  GitHub release assets (download_count) of the repositories in STATS_REPOS; releases without
@@ -30,8 +38,10 @@ from collections import defaultdict
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / 'stats.json'
+FULL = Path(__file__).resolve().parent.parent / 'admin' / 'stats.json'
+PUBLIC_DOWNLOADS = os.environ.get('STATS_PUBLIC_DOWNLOADS', '').strip() in ('1', 'true', 'yes')
 REPOS = [r.strip() for r in os.environ.get(
-    'STATS_REPOS', 'PrinceWang2018/RNAconformer,PrinceWang2018/RNAconfViewer_website').split(',') if r.strip()]
+    'STATS_REPOS', 'PrinceWang2018/RCV,PrinceWang2018/RNAconfViewer_website').split(',') if r.strip()]
 DAILY = Path(__file__).resolve().parent.parent / 'data' / 'visits_daily.json'
 ZENODO_CONCEPT = os.environ.get('ZENODO_CONCEPT') or '24163503'
 ZENODO_ROW = 'Source code (Zenodo)'
@@ -201,10 +211,29 @@ def http_error(e):
     return f'{e} {body}'.strip()
 
 
+def public_view(stats):
+    """What everyone may read: the downloads as shares by platform (percent, one decimal), without counts."""
+    if PUBLIC_DOWNLOADS:
+        return stats
+    dl = stats.get('downloads') or {}
+    by = dl.get('by_platform') or {}
+    total = sum(by.values())
+    return {'updated': stats.get('updated'), 'visits': stats.get('visits'),
+            'downloads': {'shares': {k: round(100 * v / total, 1) for k, v in by.items()} if total else {},
+                          'release_count': len(dl.get('releases') or [])}}
+
+
+def write(stats):
+    FULL.parent.mkdir(exist_ok=True)
+    FULL.write_text(json.dumps(stats, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    OUT.write_text(json.dumps(public_view(stats), indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
-    old = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
+    # the last full statistics; before admin/stats.json existed they were in stats.json
+    old = json.loads((FULL if FULL.exists() else OUT).read_text(encoding='utf-8')) if (FULL.exists() or OUT.exists()) else {}
     dl, errors = downloads()
     sources = {'github': dl['total']}
     try:
@@ -228,10 +257,10 @@ def main():
     history.append({'date': today.isoformat(), 'total': dl['total']})
     stats = {'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
              'visits': vis, 'downloads': dl, 'download_history': history[-730:]}
-    OUT.write_text(json.dumps(stats, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    write(stats)
     for e in errors:
         warn(e)
-    print(f"downloads {dl['total']} · visits {vis['total'] if vis else '-'} -> {OUT.name}")
+    print(f"downloads {dl['total']} · visits {vis['total'] if vis else '-'} -> {OUT.name}, admin/{FULL.name}")
 
 
 if __name__ == '__main__':

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!-- Written by scripts/build_site.py from site.src.html: edit that file and run the script. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install RCV on Linux, Windows and macOS – RNA Conformation Viewer</title>
+<meta name="description" content="How to install RCV (RNA Conformation Viewer) on Linux, Windows and macOS or from source with pip, where it keeps its files, and how to update and uninstall it.">
+<meta name="author" content="Zixiang Wang">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.rnaconfviewer.com/install">
+<link rel="icon" href="/favicon.ico">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="RCV described for language models (llms.txt)">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCV: RNA Conformation Viewer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Install RCV on Linux, Windows and macOS – RNA Conformation Viewer">
+<meta property="og:description" content="How to install RCV (RNA Conformation Viewer) on Linux, Windows and macOS or from source with pip, where it keeps its files, and how to update and uninstall it.">
+<meta property="og:url" content="https://www.rnaconfviewer.com/install">
+<meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install RCV on Linux, Windows and macOS – RNA Conformation Viewer">
+<meta name="twitter:description" content="How to install RCV (RNA Conformation Viewer) on Linux, Windows and macOS or from source with pip, where it keeps its files, and how to update and uninstall it.">
+<meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.rnaconfviewer.com/install#webpage",
+   "url": "https://www.rnaconfviewer.com/install",
+   "name": "Install RCV on Linux, Windows and macOS – RNA Conformation Viewer",
+   "description": "How to install RCV (RNA Conformation Viewer) on Linux, Windows and macOS or from source with pip, where it keeps its files, and how to update and uninstall it.",
+   "isPartOf": {
+    "@id": "https://www.rnaconfviewer.com/#website"
+   },
+   "about": {
+    "@id": "https://www.rnaconfviewer.com/#software"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.rnaconfviewer.com/images/rcv_social.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "RCV",
+     "item": "https://www.rnaconfviewer.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Install",
+     "item": "https://www.rnaconfviewer.com/install"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.rnaconfviewer.com/#software",
+   "name": "RCV",
+   "alternateName": [
+    "RNA Conformation Viewer",
+    "RCV: RNA Conformation Viewer",
+    "RNAconformer",
+    "RNAconfSwitch",
+    "RNAconformer Viewer"
+   ],
+   "url": "https://www.rnaconfviewer.com/",
+   "applicationCategory": "Science",
+   "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
+   "softwareVersion": "0.7.7",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.rnaconfviewer.com/#website",
+   "url": "https://www.rnaconfviewer.com/",
+   "name": "RCV: RNA Conformation Viewer",
+   "alternateName": [
+    "RCV",
+    "RNA Conformation Viewer"
+   ],
+   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.rnaconfviewer.com/#developer"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.rnaconfviewer.com/#developer",
+   "name": "Zixiang Wang",
+   "url": "https://github.com/PrinceWang2018"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="images/icon.svg" alt="">
+      <span><span class="name">RCV</span><span class="sub">RNA Conformation Viewer</span></span>
+    </a>
+    <div class="ext">
+      <a href="https://github.com/PrinceWang2018/RCV">GitHub</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://github.com/PrinceWang2018/RCV/issues">Report an Issue</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/download">Download</a></li>
+    <li><a href="/install" class="active" aria-current="page">Install</a></li>
+    <li><a href="/tutorial">Tutorial</a></li>
+    <li><a href="/benchmark">Benchmark</a></li>
+    <li><a href="/releases">Release Notes</a></li>
+    <li><a href="/plugins">Plugins</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/statistics">Statistics</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="install" class="page active">
+  <h1 class="page-title">Install</h1>
+
+  <h3>Linux</h3>
+  <ol>
+    <li>Download the <code>.deb</code> (Debian, Ubuntu, Linux Mint) or the <code>.rpm</code> (Fedora, RHEL, Rocky,
+        AlmaLinux, openSUSE).</li>
+    <li>Install it from the download folder:
+<pre><code>sudo apt install ./RCV-0.7.7-Linux-amd64.deb                 # Debian, Ubuntu, Linux Mint
+sudo dnf install ./RCV-0.7.7-Linux-x86_64.rpm                # Fedora, RHEL, Rocky, AlmaLinux
+sudo zypper install --allow-unsigned-rpm ./RCV-0.7.7-Linux-x86_64.rpm   # openSUSE</code></pre></li>
+    <li>Start RCV from the applications menu or type <code>rcv</code> in a terminal. Right-click the menu entry
+        for <i>RCV with demo ensembles</i> and the <i>RCV User Guide</i>; <code>.rcv</code> files open with RCV, and
+        the file manager offers RCV for structure files (<code>.pdb</code>, <code>.cif</code>).</li>
+  </ol>
+  <p class="muted">RCV opens in a Chrome, Chromium or Edge app window when one of them is installed, otherwise in
+  your default browser, and quits when you close that window. The user guide is also in
+  <code>/opt/rcv/docs</code>.</p>
+
+  <div class="two-col">
+    <div>
+      <h3>Windows</h3>
+      <p><b>Microsoft Store (recommended).</b> Click <i>Get it from Microsoft</i> on the
+      <a href="/download">Download</a> page and then <i>Get</i> in the Store. Windows installs RCV for your
+      account, keeps it up to date and removes it cleanly; no security prompt appears.</p>
+      <p><b>Setup.exe.</b></p>
+      <ol>
+        <li>Download <code>RCV-0.7.7-Windows-x64-Setup.exe</code> and run it. Optionally create a desktop
+            shortcut. <code>.rcv</code> files and structure files (<code>.pdb</code>, <code>.cif</code>,
+            <code>.mmcif</code>, <code>.ent</code>) then open with RCV; untick the two boxes under
+            <i>File types</i> to leave them with their present program.</li>
+        <li>Start RCV from the Start menu, which also has <i>RCV with demo ensembles</i>, the
+            <i>RCV User Guide</i> and <i>What is new in RCV</i>.</li>
+      </ol>
+      <p class="muted">The Setup.exe is not code-signed yet: if Windows SmartScreen shows a warning, choose
+      <i>More info</i> &rsaquo; <i>Run anyway</i>, or use the Store version. RCV uses the Microsoft Edge WebView2
+      runtime, which is part of Windows 11 and current Windows 10.</p>
+    </div>
+    <div>
+      <h3>macOS</h3>
+      <ol>
+        <li>Download the <code>.dmg</code> for your Mac (Apple Silicon or Intel).</li>
+        <li>Open the disk image and drag <b>RCV</b> to the Applications folder.</li>
+        <li>The first time, right-click RCV and choose <i>Open</i> (or <i>System Settings &rsaquo; Privacy &amp;
+            Security &rsaquo; Open Anyway</i>), because the app is not yet notarised by Apple.</li>
+      </ol>
+      <p class="muted">To open an <code>.rcv</code> or structure file on macOS, use <i>File &rsaquo; Open</i> inside RCV or drag the file onto its window.
+      RCV needs macOS 14 (Sonoma) or later.</p>
+    </div>
+  </div>
+
+  <h3>Installation from source (any system)</h3>
+  <p>Requirements: Python 3.10 or later with <code>numpy</code> and <code>scipy</code>. ViennaRNA is needed for
+  prediction from sequence and for the switch analysis.</p>
+<pre><code>git clone https://github.com/PrinceWang2018/RCV.git
+cd RCV
+pip install -e .                        # installs the rcv and rnafold3d commands
+conda install -c bioconda viennarna     # or: pip install ViennaRNA
+pip install pywebview                   # optional: native window</code></pre>
+
+  <h3>Check the installation</h3>
+<pre><code>rcv --demo        # opens RCV with the HIV-1 TAR NMR ensemble and two predictions
+rcv               # opens the start page</code></pre>
+  <p>Without pywebview, RCV opens in an Edge or Chrome application window. Useful options:
+  <code>--port 8765</code>, <code>--projects-dir DIR</code>, <code>--shell auto|webview|window|browser</code>.</p>
+
+  <h3>Where RCV keeps its files</h3>
+  <table>
+    <tr><th style="width:24%">System</th><th>Settings, logs and plugins</th></tr>
+    <tr><td>Linux</td><td><code>~/.local/share/rcv</code></td></tr>
+    <tr><td>Windows</td><td><code>%APPDATA%\RCV</code> (the Microsoft Store version: files it creates there are kept in its own package folder)</td></tr>
+    <tr><td>macOS</td><td><code>~/Library/Application Support/RCV</code></td></tr>
+  </table>
+  <p>Predictions are saved in <code>Documents/RCV/projects</code> by default (<i>View &rsaquo; Preferences</i>).</p>
+
+  <h3 id="updates">Updates</h3>
+  <p>The Microsoft Store keeps the Store version up to date. For the other installers, download the new version
+  from this website and install it over the old one; projects, settings and plugins are kept. RCV itself does not
+  check for updates and never downloads or runs an installer (the update check of 0.7.5 was removed in 0.7.6).</p>
+
+  <h3>Uninstall</h3>
+  <p>Linux: <code>sudo apt remove rcv</code>, <code>sudo dnf remove rcv</code> or <code>sudo zypper remove rcv</code>.
+  Windows: <i>Settings &rsaquo; Apps &rsaquo; RCV &rsaquo; Uninstall</i> (both versions). macOS: move RCV from
+  Applications to the Trash. Source install: <code>pip uninstall rna-conformation-viewer</code>. Your projects and
+  settings are kept unless you delete the folders listed above.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Zixiang Wang. RCV is free software under the GPL-3.0 license.</span>
+    <span style="flex:1"></span>
+    <span id="footer-stats" hidden><a href="/statistics"><span data-stat="visits"></span> visitors<span hidden> &middot;
+      <span data-stat="downloads"></span> downloads</span></a> &middot; </span>
+    <span><a href="https://github.com/PrinceWang2018/RCV">GitHub</a> &middot; <a href="/contact">Contact</a></span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
