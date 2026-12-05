@@ -152,10 +152,11 @@
   <p>Usage of this website and downloads of RCV. The numbers are updated once a day.</p>
 
   <!-- The number of downloads is not shown at present. To show it again: remove "hidden" from the Downloads tile
-       (and "three" from the row), from the span in the footer and from #st-release-block below, and let
+       (and give the row the class "five"), from the span in the footer and from #st-release-block below, and let
        scripts/update_stats.py publish the counts (STATS_PUBLIC_DOWNLOADS=1 in the workflow). -->
-  <div class="stat-row three">
+  <div class="stat-row">
     <div><b data-stat="visits">&ndash;</b><span>Website visitors</span></div>
+    <div><b data-stat="requests">&ndash;</b><span>Requests</span></div>
     <div><b data-stat="countries">&ndash;</b><span>Countries and regions</span></div>
     <div hidden><b data-stat="downloads">&ndash;</b><span>Downloads</span></div>
     <div><b data-stat="releases">&ndash;</b><span>Releases</span></div>
@@ -201,7 +202,9 @@
     Last updated: <span data-stat="updated">&ndash;</span>.
     Visitors are counted by <a href="https://www.cloudflare.com/">Cloudflare</a>, which serves this website: the
     unique visitors of each day (distinct network addresses), added up over the days<span data-stat="since"></span>.
-    They include automated visitors such as search-engine crawlers. Cloudflare reports the requests per country,
+    They include automated visitors such as search-engine crawlers. Requests are all files fetched from the
+    website over the same days (pages, pictures, style sheets, data), by people and by programs; one visit
+    makes many requests. Cloudflare reports the requests per country,
     so the visitors of a country are estimated from its share of each day&rsquo;s requests. No cookies are used
     and no addresses are stored. The shares by platform are those of the installer downloads from the GitHub
     releases and of the downloads of the source code from <a href="https://zenodo.org/records/24862270">Zenodo</a>

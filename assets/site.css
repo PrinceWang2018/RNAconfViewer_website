@@ -170,6 +170,7 @@
   /* statistics */
   .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin: 6px 0 22px; }
   .stat-row.three { grid-template-columns: repeat(3, 1fr); }
+  .stat-row.five { grid-template-columns: repeat(5, 1fr); }
   .stat-row div[hidden] { display: none; }
   .stat-row div { padding: 12px 16px; border-left: 1px solid var(--line); }
   .stat-row div:first-child { border-left: 0; }
@@ -212,7 +213,7 @@
     .home-grid, .two-col, .side-img, .stats-cols, .pillars, .dl-grid { grid-template-columns: 1fr; }
     .tut { grid-template-columns: minmax(0, 1fr); }
     .toc { position: static; max-height: none; }
-    .stat-row, .stat-row.three { grid-template-columns: 1fr 1fr; }
+    .stat-row, .stat-row.three, .stat-row.five { grid-template-columns: 1fr 1fr; }
     .stat-row div:nth-child(3) { border-left: 0; }
     .features { columns: 1; }
     .masthead .ext { display: none; }

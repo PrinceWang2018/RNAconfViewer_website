@@ -188,6 +188,7 @@
       setStat('releases', fmt(d.release_count !== undefined ? d.release_count : d.releases.length));
       if (v) {
         showVisits(v.total);
+        if (v.requests !== null && v.requests !== undefined) setStat('requests', fmt(v.requests));
         if (v.country_count !== null && v.country_count !== undefined) setStat('countries', fmt(v.country_count));
         // the ten countries with the most visits (stats.json lists them in that order); the tile above counts all of them
         var known = v.countries.map(function (c) { return { name: countryName(c), count: c.count }; });
