@@ -152,7 +152,7 @@ def cloudflare_days(today):
         st = cf_graphql(CF_SETTINGS, {'zone': zone}, token)['viewer']['zones'][0]['settings']['httpRequests1dGroups']
         oldest = int(st['notOlderThan']) // 86400 - 1
         step = max(1, int(st['maxDuration']) // 86400 - 1)
-    except (urllib.error.URLError, KeyError, IndexError, TypeError, ValueError) as e:
+    except (OSError, KeyError, IndexError, TypeError, ValueError) as e:
         warn(f'Cloudflare query limits not available ({http_error(e)}); asking for the last {oldest + 1} days')
     days, start = {}, max(today - dt.timedelta(days=oldest), dt.date.fromisoformat(CF_FIRST))
     while start <= today:
@@ -238,7 +238,7 @@ def main():
     sources = {'github': dl['total']}
     try:
         zen = zenodo_downloads()
-    except (urllib.error.URLError, KeyError, TypeError, ValueError) as e:
+    except (OSError, KeyError, TypeError, ValueError) as e:
         zen = (old.get('downloads') or {}).get('sources', {}).get('zenodo')        # keep the last number
         errors.append(f'Zenodo: {http_error(e)}')
     if zen is not None:
@@ -249,7 +249,7 @@ def main():
     verr = []
     try:
         vis = visits(today)
-    except (urllib.error.URLError, KeyError, IndexError, TypeError, ValueError) as e:
+    except (OSError, KeyError, IndexError, TypeError, ValueError) as e:
         vis = old.get('visits')                                     # keep the last numbers
         verr.append(f'Cloudflare analytics: {http_error(e)}')
     errors += verr
