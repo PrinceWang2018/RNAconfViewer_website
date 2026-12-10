@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09 16:44 UTC",
+ "updated": "2026-12-10 18:11 UTC",
  "visits": {
-  "total": 8218,
+  "total": 8369,
   "since": "2026-10-23",
-  "requests": 99245,
-  "page_views": 9387,
+  "requests": 99597,
+  "page_views": 9472,
   "monthly": [
    {
     "month": "2026-10",
@@ -16,39 +16,39 @@
    },
    {
     "month": "2026-12",
-    "count": 1685
+    "count": 1836
    }
   ],
   "countries": [
    {
     "code": "US",
-    "count": 1613,
-    "requests": 13325
+    "count": 1686,
+    "requests": 13502
    },
    {
     "code": "BE",
-    "count": 1329,
-    "requests": 13024
+    "count": 1330,
+    "requests": 13026
    },
    {
     "code": "NL",
-    "count": 972,
-    "requests": 10237
+    "count": 973,
+    "requests": 10238
    },
    {
     "code": "SG",
-    "count": 762,
-    "requests": 5969
+    "count": 784,
+    "requests": 6021
    },
    {
     "code": "CA",
-    "count": 546,
-    "requests": 22660
+    "count": 547,
+    "requests": 22662
    },
    {
     "code": "HK",
-    "count": 502,
-    "requests": 11251
+    "count": 508,
+    "requests": 11265
    },
    {
     "code": "PL",
@@ -57,23 +57,23 @@
    },
    {
     "code": "DE",
-    "count": 319,
-    "requests": 2685
+    "count": 327,
+    "requests": 2698
    },
    {
     "code": "GB",
-    "count": 237,
-    "requests": 1870
+    "count": 249,
+    "requests": 1897
    },
    {
     "code": "FR",
-    "count": 219,
-    "requests": 2488
+    "count": 220,
+    "requests": 2491
    },
    {
     "code": "CN",
-    "count": 200,
-    "requests": 1270
+    "count": 212,
+    "requests": 1297
    },
    {
     "code": "TW",
@@ -82,8 +82,8 @@
    },
    {
     "code": "KR",
-    "count": 149,
-    "requests": 1310
+    "count": 151,
+    "requests": 1316
    },
    {
     "code": "CH",
@@ -97,18 +97,18 @@
    },
    {
     "code": "IN",
-    "count": 92,
-    "requests": 558
+    "count": 94,
+    "requests": 564
    },
    {
     "code": "JP",
-    "count": 88,
-    "requests": 1122
+    "count": 90,
+    "requests": 1127
    },
    {
     "code": "FI",
-    "count": 86,
-    "requests": 1032
+    "count": 87,
+    "requests": 1033
    },
    {
     "code": "RO",
@@ -117,13 +117,13 @@
    },
    {
     "code": "ID",
-    "count": 63,
-    "requests": 570
+    "count": 65,
+    "requests": 574
    },
    {
     "code": "BR",
-    "count": 63,
-    "requests": 446
+    "count": 64,
+    "requests": 447
    },
    {
     "code": "AU",
@@ -131,14 +131,14 @@
     "requests": 639
    },
    {
+    "code": "TH",
+    "count": 21,
+    "requests": 128
+   },
+   {
     "code": "RU",
     "count": 20,
     "requests": 209
-   },
-   {
-    "code": "TH",
-    "count": 20,
-    "requests": 126
    },
    {
     "code": "LT",
@@ -157,17 +157,17 @@
    },
    {
     "code": "IE",
-    "count": 7,
-    "requests": 41
+    "count": 8,
+    "requests": 44
+   },
+   {
+    "code": "MX",
+    "count": 6,
+    "requests": 29
    },
    {
     "code": "CZ",
     "count": 6,
-    "requests": 27
-   },
-   {
-    "code": "MX",
-    "count": 5,
     "requests": 27
    },
    {
@@ -191,6 +191,11 @@
     "requests": 26
    },
    {
+    "code": "MA",
+    "count": 3,
+    "requests": 15
+   },
+   {
     "code": "BO",
     "count": 2,
     "requests": 20
@@ -199,11 +204,6 @@
     "code": "IT",
     "count": 2,
     "requests": 15
-   },
-   {
-    "code": "MA",
-    "count": 2,
-    "requests": 11
    },
    {
     "code": "MY",
@@ -416,10 +416,10 @@
  },
  "downloads": {
   "shares": {
-   "Linux": 40.3,
-   "Windows": 24.1,
-   "macOS (Apple Silicon)": 17.3,
-   "macOS (Intel)": 15.9,
+   "Linux": 40.4,
+   "Windows": 24.0,
+   "macOS (Apple Silicon)": 17.4,
+   "macOS (Intel)": 15.8,
    "Source code (Zenodo)": 2.4
   },
   "release_count": 7
