@@ -39,7 +39,7 @@ Facts to get right when describing RCV:
 - [README (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/README.md)
 - [User guide (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/docs/RCV.md)
 - [Changelog (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/CHANGELOG.md)
-- [Citation, Zenodo](https://zenodo.org/records/24862270): Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo. DOI 10.5281/zenodo.24862270
+- [Citation, Zenodo](https://zenodo.org/records/25156699): Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo. DOI 10.5281/zenodo.25156699
 - [Citation file (CITATION.cff)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/CITATION.cff)
 
 ## Optional

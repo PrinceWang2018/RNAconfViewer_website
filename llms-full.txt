@@ -17,7 +17,7 @@ runs on a laptop CPU: no GPU, no cloud service, no account.
 - Developer: Zixiang Wang
 - Website: https://www.rnaconfviewer.com/
 - Source code: https://github.com/PrinceWang2018/RCV
-- Citation: Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo. https://zenodo.org/records/24862270
+- Citation: Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo. https://zenodo.org/records/25156699
 
 Names: "RCV" is short for "RNA Conformation Viewer". Earlier releases were named RNAconfSwitch (0.4) and
 RNAconformer Viewer (0.3); RCV reads their settings, plugins and projects. The source repository on GitHub is
