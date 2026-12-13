@@ -80,7 +80,7 @@
    "url": "https://www.rnaconfviewer.com/",
    "applicationCategory": "Science",
    "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
-   "softwareVersion": "0.7.7",
+   "softwareVersion": "0.7.8",
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -149,13 +149,16 @@
 
 <section id="statistics" class="page active">
   <h1 class="page-title">Statistics</h1>
-  <p>Usage of this website and downloads of RCV. The numbers are updated once a day.</p>
+  <p>Usage of this website and downloads of RCV. The numbers are updated once a day; the likes are counted as
+  they come.</p>
 
   <!-- The number of downloads is not shown at present. To show it again: remove "hidden" from the Downloads tile
-       (and give the row the class "five"), from the span in the footer and from #st-release-block below, and let
-       scripts/update_stats.py publish the counts (STATS_PUBLIC_DOWNLOADS=1 in the workflow). -->
-  <div class="stat-row">
+       (and give the row the class "six" instead of "five"), from the span in the footer and from #st-release-block
+       below, and let scripts/update_stats.py publish the counts (STATS_PUBLIC_DOWNLOADS=1 in the workflow).
+       Likes: the clicks on the thumbs-up button of the home page, read from /api/likes when the page opens. -->
+  <div class="stat-row five">
     <div><b data-stat="visits">&ndash;</b><span>Website visitors</span></div>
+    <div><b data-stat="likes">&ndash;</b><span>Likes</span></div>
     <div><b data-stat="requests">&ndash;</b><span>Requests</span></div>
     <div><b data-stat="countries">&ndash;</b><span>Countries and regions</span></div>
     <div hidden><b data-stat="downloads">&ndash;</b><span>Downloads</span></div>
@@ -209,7 +212,8 @@
     and no addresses are stored. The shares by platform are those of the installer downloads from the GitHub
     releases and of the downloads of the source code from <a href="https://zenodo.org/records/24862270">Zenodo</a>
     (all versions; Zenodo leaves out robots and repeated clicks). Copies of the source code from GitHub are not
-    counted.
+    counted. Likes are the clicks on the thumbs-up button of the <a href="/">home page</a>, counted as they
+    come: a visitor may click as often as they like, and only the number is kept.
   </p>
 </section>
 

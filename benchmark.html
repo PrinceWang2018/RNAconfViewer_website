@@ -80,7 +80,7 @@
    "url": "https://www.rnaconfviewer.com/",
    "applicationCategory": "Science",
    "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
-   "softwareVersion": "0.7.7",
+   "softwareVersion": "0.7.8",
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -152,7 +152,7 @@
   <p><a href="https://predictioncenter.org/casp16/">CASP16</a> (2024) is a community-wide blind test of
   RNA 3D structure prediction, and the most recent one whose experimental structures are public
   (<a href="https://predictioncenter.org/casp17/">CASP17</a> published its scores in November 2026, the
-  structures not yet; <a href="#casp17">see below</a>). RCV 0.7.7 predicted its 15 single-chain RNA targets up to 250&nbsp;nt from the
+  structures not yet; <a href="#casp17">see below</a>). RCV 0.7.8 predicted its 15 single-chain RNA targets up to 250&nbsp;nt from the
   sequence &mdash; 5 models per target, <i>thorough</i> sampling, 1&ndash;8 minutes each on a laptop CPU (Intel
   Core Ultra&nbsp;9, 16 cores), no GPU &mdash; using as templates only structures released before 1 May 2024, the
   start of the CASP16 prediction season. RCV&rsquo;s models and the models submitted to CASP16 by
@@ -168,7 +168,8 @@
   <table>
     <thead><tr><th>Method</th><th>Mean TM-score, model&nbsp;1</th><th>Mean TM-score, best of 5</th><th>Median RMSD, model&nbsp;1 (&Aring;)</th><th>Overall fold right (TM&nbsp;&ge;&nbsp;0.45)</th><th>Base pairs right (INF-WC)</th></tr></thead>
     <tbody>
-      <tr><td><b>RCV 0.7.7</b> <span class="muted">(physics + templates, no deep learning, CPU)</span></td><td><b>0.50</b></td><td><b>0.53</b></td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
+      <tr><td><b>RCV 0.7.8</b> <span class="muted">(physics + templates, no deep learning, CPU)</span></td><td><b>0.50</b></td><td><b>0.53</b></td><td>6.8</td><td>9 of 15</td><td>0.83</td></tr>
+      <tr><td>RCV 0.7.7</td><td>0.50</td><td>0.53</td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
       <tr><td>RCV 0.7.6</td><td>0.50</td><td>0.53</td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
       <tr><td>RCV 0.7.5</td><td>0.50</td><td>0.53</td><td>7.8</td><td>8 of 15</td><td>0.81</td></tr>
       <tr><td>RCV 0.7.3</td><td>0.49</td><td>0.51</td><td>10.7</td><td>8 of 15</td><td>0.83</td></tr>
@@ -182,14 +183,20 @@
 
   <h3>What the comparison shows</h3>
   <ul>
-    <li><b>RCV is as accurate as AlphaFold&nbsp;3 on CASP16.</b> The mean TM-score of its first model is 0.501
+    <li><b>RCV is as accurate as AlphaFold&nbsp;3 on CASP16.</b> The mean TM-score of its first model is 0.504
         (AlphaFold&nbsp;3 0.480), of the best of five 0.530 (0.501); the overall fold is right on 9 of the 15
         targets (AlphaFold&nbsp;3: 8), and RCV&rsquo;s first model is the better one on 8 of 15. RCV 0.7.2, without
         templates, had 0.25 and none.</li>
     <li><b>Where a related structure is known (9 targets), RCV&rsquo;s models follow it closely:</b> mean 0.65
         (AlphaFold&nbsp;3 0.60), for example the ZTP riboswitch R1263 0.93 (AlphaFold&nbsp;3 0.66), the CVB3
-        cloverleaf R1211 0.67 (0.43) and the pre-tRNA R1221s3 0.63 (0.58).</li>
-    <li><b>New in 0.7.7, templates in another order and remote relatives.</b> No CASP16 target has such a
+        cloverleaf R1211 0.67 (0.43) and the pre-tRNA R1221s3 0.64 (0.58).</li>
+    <li><b>New in 0.7.8, large RNAs follow their template.</b> Three faults in models built on a template were
+        fixed (<a href="/releases">Release Notes</a>). They act in RNAs above about 150&nbsp;nt, and the CASP16
+        RNAs are small, so CASP16 is the check that nothing else changed: model&nbsp;1 0.501 &rarr; 0.504, the
+        six targets without a template give the same models, and none of the nine with a template is worse.
+        The gain is measured on larger RNAs: 16 library RNAs of 150&ndash;210&nbsp;nt, 0.65 &rarr; 0.72 (95%
+        interval of the gain +0.03 to +0.14), and the <a href="#nucleo">Nucleo evaluation set</a>.</li>
+    <li><b>Since 0.7.7, templates in another order and remote relatives.</b> No CASP16 target has such a
         template, so CASP16 is the check that nothing else changed: model&nbsp;1 0.501 as in 0.7.6, best of five
         0.527 &rarr; 0.530. The gain is measured where the rules apply: 13 library RNAs permuted in silico,
         model&nbsp;1 0.38 &rarr; 0.68 (95% interval of the gain +0.22 to +0.37); the 25 library RNAs whose
@@ -224,17 +231,21 @@
   measured error of 0.005&ndash;0.05. RCV used only templates released before 27 April 2026, the start of the
   CASP17 season. The other 21 targets will be scored when CASP releases the structures.</p>
   <table>
-    <thead><tr><th>Mean TM-score, model&nbsp;1</th><th>RCV 0.7.7</th><th>RCV 0.7.6</th><th>Median CASP17 group</th><th>Nucleo (Das lab, first in CASP17)</th></tr></thead>
+    <thead><tr><th>Mean TM-score, model&nbsp;1</th><th>RCV 0.7.8</th><th>RCV 0.7.7</th><th>RCV 0.7.6</th><th>Median CASP17 group</th><th>Nucleo (Das lab, first in CASP17)</th></tr></thead>
     <tbody>
-      <tr><td>5 targets with a PDB entry: four designed RNAs without a template, one ribozyme</td><td><b>0.23</b></td><td>0.23</td><td>0.33</td><td>0.39</td></tr>
-      <tr><td>8 targets with a stand-in reference, all with a template</td><td><b>0.78</b></td><td>0.69</td><td>0.77</td><td>0.91</td></tr>
+      <tr><td>5 targets with a PDB entry: four designed RNAs without a template, one ribozyme</td><td><b>0.23</b></td><td>0.23</td><td>0.23</td><td>0.33</td><td>0.39</td></tr>
+      <tr><td>8 targets with a stand-in reference, seven of them with a template</td><td><b>0.78</b></td><td>0.78</td><td>0.69</td><td>0.77</td><td>0.91</td></tr>
     </tbody>
   </table>
   <ul>
     <li><b>With a template RCV is at the level of the median CASP17 group</b>, and 0.14 behind Nucleo, the
         deep-learning method of the Das lab that came first.</li>
     <li><b>Without a template RCV is behind:</b> 0.23 against 0.33 for the median group on the designed RNAs.
-        Nothing in 0.7.7 changed this.</li>
+        Nothing in 0.7.7 or 0.7.8 changed this.</li>
+    <li><b>0.7.8 leaves CASP17 as it was.</b> Its three fixes of template models were found elsewhere, and
+        CASP17 was not looked at for them. The 15 targets with a template were run again: 0.779 against 0.776 on
+        the eight with a stand-in, none lower by more than 0.01, and the four <i>Tetrahymena</i> ribozymes of
+        389&ndash;394&nbsp;nt, which 0.7.7 already modelled at 0.94&ndash;0.96, each 0.001&ndash;0.004 higher.</li>
     <li><b>Three targets improved in 0.7.7:</b> the permuted group&nbsp;I intron R2429 (0.44 &rarr; 0.80), the
         <i>Tetrahymena</i> ribozyme mutant R2351 (0.74 &rarr; 0.94) and the glycine riboswitch R2318
         (0.54 &rarr; 0.64). R2429 and R2318 are the targets on which the two new rules were found, so their gain
@@ -245,32 +256,107 @@
   leading CASP17 methods did and what RCV took from it:
   <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/CASP17.md">docs/CASP17.md</a>.</p>
 
+  <h3 id="nucleo">Nucleo (2026): RCV next to the method that came first in CASP17</h3>
+  <p><a href="https://github.com/RNA-Structure-AI-HHMI/nucleo">Nucleo</a>, the deep-learning method of the Das
+  lab that came first in the RNA category of CASP17, became public in December 2026. Its paper evaluates it on
+  RNA structures that were released after its training data ended. For 21 of them, each a single RNA chain, the
+  inputs and the experimental structures are public: a test that is blind for both programs. RCV 0.7.8
+  predicted these 21 RNAs from the sequence (5 models, <i>thorough</i> sampling, templates only from structures
+  released before the target itself, which is the rule of the Nucleo evaluation). All models were scored the way
+  the Nucleo paper scores (US-align on C1&prime; atoms); scored here, Nucleo&rsquo;s own models reproduce its
+  published numbers.</p>
+  <table>
+    <thead><tr><th>Method</th><th>What it reads and runs on</th><th>Mean TM-score, model&nbsp;1 (21&nbsp;RNAs)</th><th>Natural RNAs (13)</th><th>Designed and selected RNAs (8)</th><th>Overall fold right (TM&nbsp;&ge;&nbsp;0.45)</th></tr></thead>
+    <tbody>
+      <tr><td><b>RCV 0.7.8</b> <span class="muted">(physics + templates, no deep learning)</span></td><td>the sequence; laptop CPU, 3.6&nbsp;minutes per RNA (median)</td><td><b>0.47</b></td><td><b>0.53</b></td><td><b>0.38</b></td><td>12 of 21</td></tr>
+      <tr><td>RCV 0.7.7</td><td>the same</td><td>0.39</td><td>0.42</td><td>0.35</td><td>9 of 21</td></tr>
+      <tr><td>Nucleo, as published</td><td>the sequence, an alignment of related sequences, templates; GPU; the best 5 of 75 structures</td><td>0.60</td><td>0.68</td><td>0.47</td><td>17 of 21</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Nucleo is ahead:</b> 0.60 against 0.47 on average, the overall fold right for 17 RNAs against 12.</li>
+    <li><b>Where RCV finds a template the two are close.</b> On those 12 RNAs RCV has 0.63 and Nucleo 0.70, and
+        RCV is the more accurate one on three: the two GOLLD RNAs of 378 and 476&nbsp;nt (0.84 and 0.68 against
+        0.73 and 0.65) and an RNA scaffold (0.63 against 0.51). Nucleo is far ahead where the template is only a
+        distant relative (two RNAs, 0.92 against 0.60 and 0.59): it reads the whole family from the alignment.</li>
+    <li><b>Where RCV finds no template it is not competitive:</b> 0.25 against 0.47 on the other 9 RNAs. One
+        of them, a pre-tRNA with a group&nbsp;I intron, has solved relatives that only the covariance models of
+        Rfam align: with Infernal installed and <code>--family infernal</code> it goes from 0.15 to 0.43, and
+        the mean of the 21 RNAs from 0.47 to 0.49.</li>
+    <li><b>The comparison made RCV better.</b> It exposed three faults in models built on a template, all in
+        large RNAs, which 0.7.8 fixes, and it led RCV to ask the RNA family where its search finds no template
+        (<a href="/releases">Release Notes</a>). The mean rose from 0.39 to 0.47, through five RNAs
+        (0.18&nbsp;&rarr;&nbsp;0.59, 0.12&nbsp;&rarr;&nbsp;0.68, 0.46&nbsp;&rarr;&nbsp;0.63,
+        0.47&nbsp;&rarr;&nbsp;0.60 and, through its family, 0.20&nbsp;&rarr;&nbsp;0.51). The faults and the
+        family step were worked out on these RNAs, so this gain is not a blind result. The independent
+        measures: on 16 other RNAs of 150&ndash;210&nbsp;nt with a known structure, each predicted from
+        structures released before it, the fixes raised the mean from 0.65 to 0.72; and four RNAs without a
+        template that get one through their family went from 0.25 to 0.52.</li>
+    <li><b>The inputs differ.</b> Nucleo&rsquo;s published numbers use an alignment of related sequences that
+        is made by searching large sequence databases, and a GPU. It also runs on a laptop CPU (3 to
+        9&nbsp;minutes for one seed up to 165&nbsp;nt); from the sequence alone it then scores 0.43 on the 14 RNAs
+        up to 198&nbsp;nt, against 0.51 with its alignment and 0.40 for RCV.</li>
+  </ul>
+  <details>
+    <summary>TM-score of model 1 on every target</summary>
+  <table>
+    <thead><tr><th>PDB</th><th>RNA</th><th>nt</th><th>RCV 0.7.8</th><th>Template (PDB)</th><th>RCV 0.7.7</th><th>Nucleo, published</th><th>Nucleo on this laptop, with its alignment</th><th>Nucleo on this laptop, sequence alone</th></tr></thead>
+    <tbody>
+      <tr><td>9M6C</td><td>xanthine aptamer</td><td>32</td><td><b>0.65</b></td><td>9M6E_B</td><td>0.65</td><td>0.65</td><td>0.53</td><td>0.40</td></tr>
+      <tr><td>9M6D</td><td>xanthine aptamer, long P1</td><td>42</td><td><b>0.50</b></td><td>&ndash;</td><td>0.50</td><td>0.55</td><td>0.58</td><td>0.58</td></tr>
+      <tr><td>9G4R</td><td>DUF2693-FD motif</td><td>47</td><td><b>0.31</b></td><td>&ndash;</td><td>0.31</td><td>0.53</td><td>0.53</td><td>0.62</td></tr>
+      <tr><td>9G4Q</td><td>salivarius-1 motif</td><td>52</td><td><b>0.21</b></td><td>&ndash;</td><td>0.21</td><td>0.53</td><td>0.51</td><td>0.25</td></tr>
+      <tr><td>9CFN</td><td>tlaRNA xrRNA</td><td>59</td><td><b>0.24</b></td><td>&ndash;</td><td>0.24</td><td>0.40</td><td>0.43</td><td>0.41</td></tr>
+      <tr><td>9HRD</td><td>GTP aptamer class V</td><td>68</td><td><b>0.30</b></td><td>&ndash;</td><td>0.30</td><td>0.46</td><td>0.42</td><td>0.38</td></tr>
+      <tr><td>9EBP</td><td>yjdF riboswitch</td><td>81</td><td><b>0.51</b></td><td>8UIW_N, through the family</td><td>0.20</td><td>0.53</td><td>0.56</td><td>0.54</td></tr>
+      <tr><td>11EH</td><td>Struct2SeQ design</td><td>100</td><td><b>0.18</b></td><td>&ndash;</td><td>0.18</td><td>0.24</td><td>0.25</td><td>0.25</td></tr>
+      <tr><td>10ZU</td><td>MPNN-fixbb design</td><td>100</td><td><b>0.17</b></td><td>&ndash;</td><td>0.17</td><td>0.41</td><td>0.41</td><td>0.39</td></tr>
+      <tr><td>10ZT</td><td>gRNAde design</td><td>100</td><td><b>0.21</b></td><td>&ndash;</td><td>0.21</td><td>0.46</td><td>0.51</td><td>0.52</td></tr>
+      <tr><td>9E9Q</td><td>SARS-CoV-2 SL5</td><td>101</td><td><b>0.55</b></td><td>8UYS_A</td><td>0.55</td><td>0.59</td><td>0.59</td><td>0.56</td></tr>
+      <tr><td>9NAM</td><td>RNA scaffold with Mango</td><td>129</td><td><b>0.63</b></td><td>9DID_B</td><td>0.46</td><td>0.51</td><td>0.53</td><td>0.48</td></tr>
+      <tr><td>9E75</td><td>raiA RNA, M. pumilum</td><td>165</td><td><b>0.77</b></td><td>9ELY_A</td><td>0.76</td><td>0.82</td><td>0.82</td><td>0.27</td></tr>
+      <tr><td>37SO</td><td>tC19Z polymerase ribozyme</td><td>198</td><td><b>0.36</b></td><td>8T2P_B</td><td>0.35</td><td>0.44</td><td>0.46</td><td>0.37</td></tr>
+      <tr><td>9K9J</td><td>Anabaena group I intron</td><td>251</td><td><b>0.68</b></td><td>9X6B_B</td><td>0.69</td><td>0.84</td><td>0.85</td><td>&ndash;</td></tr>
+      <tr><td>9E74</td><td>raiA RNA, Nocardioides</td><td>255</td><td><b>0.60</b></td><td>9G7C_A</td><td>0.47</td><td>0.92</td><td>0.92</td><td>&ndash;</td></tr>
+      <tr><td>9KGG</td><td>T4 td intron</td><td>267</td><td><b>0.59</b></td><td>2RKJ_C</td><td>0.18</td><td>0.92</td><td>0.91</td><td>&ndash;</td></tr>
+      <tr><td>9G4J</td><td>O. iheyensis intron D1-3</td><td>334</td><td><b>0.77</b></td><td>3IGI_A</td><td>0.75</td><td>0.80</td><td>0.81</td><td>&ndash;</td></tr>
+      <tr><td>9K9G</td><td>Anabaena pre-tRNA-Leu</td><td>334</td><td><b>0.15</b></td><td>&ndash;</td><td>0.15</td><td>0.60</td><td>0.62</td><td>&ndash;</td></tr>
+      <tr><td>9LEC</td><td>GOLLD RNA</td><td>378</td><td><b>0.84</b></td><td>9L0R_G</td><td>0.82</td><td>0.73</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td>9LEL</td><td>GOLLD RNA with tRNA-Ser</td><td>476</td><td><b>0.68</b></td><td>9L0R_G</td><td>0.12</td><td>0.65</td><td>&ndash;</td><td>&ndash;</td></tr>
+    </tbody>
+  </table>
+  </details>
+  <p class="muted">Per-target results and the scripts:
+  <a href="https://github.com/PrinceWang2018/RCV/tree/master/benchmark/nucleo_eval">benchmark/nucleo_eval</a>.
+  Nucleo on a computer without a GPU, what could be learnt from it and what RCV 0.7.8 takes from it:
+  <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/NUCLEO.md">docs/NUCLEO.md</a>.</p>
+
   <h3>Size, speed and RNAs that move</h3>
   <figure>
-    <img src="images/rcv_comparison.svg" width="1240" height="1010" alt="RCV next to deep-learning RNA structure predictors: download size, time per RNA on a laptop CPU, coverage of RNAs solved in several conformations, and features for RNAs that move" loading="lazy" style="border:0">
+    <img src="images/rcv_comparison.svg" width="1240" height="1080" alt="RCV next to deep-learning RNA structure predictors, Nucleo and AlphaFold 3 among them: download size, time per RNA on a laptop CPU, coverage of RNAs solved in several conformations, and features for RNAs that move" loading="lazy" style="border:0">
     <figcaption>(a) Download and disk space: RCV&rsquo;s complete installer next to the model weights and sequence
-    databases of AlphaFold&nbsp;3, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (log scale). (b) Time per CASP16 RNA
-    on a laptop CPU, with 16 cores (0.7.5) and 4 cores (measured with 0.7.4, which has the same run time). (c) CASP16 RNAs solved in several conformations: how well the five
+    databases of AlphaFold&nbsp;3, Nucleo, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (log scale). (b) Time per CASP16 RNA
+    on a laptop CPU, with 15 of its 16 cores (0.7.8) and with 4 cores (measured with 0.7.4). (c) CASP16 RNAs solved in several conformations: how well the five
     models of each method cover them. (d) What each tool provides for an RNA that moves.</figcaption>
   </figure>
 
   <details>
     <summary>TM-score of model 1 on every target</summary>
   <table>
-    <thead><tr><th>Target</th><th>RNA</th><th>nt</th><th>RCV 0.7.5</th><th>Template (PDB)</th><th>AlphaFold&nbsp;3</th><th>trRosettaRNA</th><th>Vfold</th><th>GuangzhouRNA</th><th>CASP16 median</th></tr></thead>
+    <thead><tr><th>Target</th><th>RNA</th><th>nt</th><th>RCV 0.7.8</th><th>Template (PDB)</th><th>AlphaFold&nbsp;3</th><th>trRosettaRNA</th><th>Vfold</th><th>GuangzhouRNA</th><th>CASP16 median</th></tr></thead>
     <tbody>
-      <tr><td>R1203</td><td>HIV-1 RRE stem-loop II</td><td>134</td><td><b>0.48</b></td><td>7LYF_A + 1I9F_A</td><td>0.59</td><td>0.50</td><td>0.46</td><td>0.52</td><td>0.52</td></tr>
+      <tr><td>R1203</td><td>HIV-1 RRE stem-loop II</td><td>134</td><td><b>0.49</b></td><td>7LYF_A + 1I9F_A</td><td>0.59</td><td>0.50</td><td>0.46</td><td>0.52</td><td>0.52</td></tr>
       <tr><td>R1205</td><td>xrRNA</td><td>59</td><td><b>0.28</b></td><td>&ndash;</td><td>0.34</td><td>0.28</td><td>0.33</td><td>0.23</td><td>0.29</td></tr>
       <tr><td>R1209</td><td>HIV-1 RRE stem-loop II (Fab complex)</td><td>72</td><td><b>0.34</b></td><td>&ndash;</td><td>0.26</td><td>0.31</td><td>0.33</td><td>0.30</td><td>0.27</td></tr>
       <tr><td>R1211</td><td>CVB3 cloverleaf</td><td>90</td><td><b>0.67</b></td><td>8DP3_R</td><td>0.43</td><td>0.63</td><td>0.61</td><td>0.52</td><td>0.42</td></tr>
       <tr><td>R1212</td><td>Fanzor2 &omega;RNA</td><td>247</td><td><b>0.24</b></td><td>&ndash;</td><td>0.23</td><td>0.23</td><td>0.25</td><td>0.30</td><td>0.23</td></tr>
-      <tr><td>R1221s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.58</td><td>0.61</td><td>0.65</td><td>0.64</td><td>0.57</td></tr>
-      <tr><td>R1224s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.59</td><td>0.60</td><td>0.60</td><td>0.64</td><td>0.59</td></tr>
-      <tr><td>R1261</td><td>ZTP riboswitch</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.64</td><td>0.61</td><td>0.68</td><td>0.72</td><td>0.61</td></tr>
-      <tr><td>R1262</td><td>ZTP riboswitch + AICA</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.65</td><td>0.60</td><td>0.67</td><td>0.69</td><td>0.62</td></tr>
+      <tr><td>R1221s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.64</b></td><td>7UO1_C</td><td>0.58</td><td>0.61</td><td>0.65</td><td>0.64</td><td>0.57</td></tr>
+      <tr><td>R1224s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.64</b></td><td>7UO1_C</td><td>0.59</td><td>0.60</td><td>0.60</td><td>0.64</td><td>0.59</td></tr>
+      <tr><td>R1261</td><td>ZTP riboswitch</td><td>89</td><td><b>0.63</b></td><td>5BTP_B</td><td>0.64</td><td>0.61</td><td>0.68</td><td>0.72</td><td>0.61</td></tr>
+      <tr><td>R1262</td><td>ZTP riboswitch + AICA</td><td>89</td><td><b>0.62</b></td><td>5BTP_B</td><td>0.65</td><td>0.60</td><td>0.67</td><td>0.69</td><td>0.62</td></tr>
       <tr><td>R1263</td><td>ZTP riboswitch (64 nt)</td><td>64</td><td><b>0.93</b></td><td>4XWF_A</td><td>0.66</td><td>0.80</td><td>0.93</td><td>0.93</td><td>0.60</td></tr>
       <tr><td>R1264</td><td>ZTP riboswitch (64 nt) + ligand</td><td>64</td><td><b>0.79</b></td><td>4XWF_A</td><td>0.63</td><td>0.72</td><td>0.79</td><td>0.79</td><td>0.59</td></tr>
-      <tr><td>R1271</td><td>tRNA (RECC complex)</td><td>77</td><td><b>0.39</b></td><td>7LJ3_B</td><td>0.61</td><td>0.63</td><td>0.64</td><td>0.62</td><td>0.62</td></tr>
+      <tr><td>R1271</td><td>tRNA (RECC complex)</td><td>77</td><td><b>0.48</b></td><td>7LJ3_B</td><td>0.61</td><td>0.63</td><td>0.64</td><td>0.62</td><td>0.62</td></tr>
       <tr><td>R1288</td><td>SAMURI ribozyme</td><td>58</td><td><b>0.28</b></td><td>&ndash;</td><td>0.25</td><td>0.25</td><td>0.26</td><td>0.23</td><td>0.26</td></tr>
       <tr><td>R1293</td><td>translation enhancer motif</td><td>82</td><td><b>0.23</b></td><td>&ndash;</td><td>0.37</td><td>0.31</td><td>0.47</td><td>0.43</td><td>0.28</td></tr>
       <tr><td>R1296</td><td>HIV-1 RRE stem-loop II (G34U mutant)</td><td>72</td><td><b>0.31</b></td><td>&ndash;</td><td>0.35</td><td>0.31</td><td>0.33</td><td>0.32</td><td>0.32</td></tr>

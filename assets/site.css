@@ -112,6 +112,50 @@
   .numbers { margin: 22px 0 24px; }
   .numbers b { color: var(--blue-dark); }
   .hero-fig { margin-top: 0; }
+
+  /* like button of the home page (script at the end of the file; worker/likes.js) */
+  .hero { position: relative; }
+  .like { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; }
+  .like-pad { position: relative; flex: none; line-height: 0; }
+  .like-btn {
+    --s: 64px; width: var(--s); height: var(--s); padding: 0; border: 0; border-radius: 50%; color: #fff;
+    background: linear-gradient(145deg, #3577c9, var(--blue) 58%, var(--blue-dark)); cursor: pointer;
+    box-shadow: 0 3px 10px rgba(31, 78, 140, .35); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  .like-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 7px 18px rgba(31, 78, 140, .42); filter: brightness(1.1); }
+  .like-btn:active { transform: scale(.92); }
+  .like-btn:focus-visible { outline: 3px solid #9db8dd; outline-offset: 3px; }
+  .like-btn svg { width: 52%; height: 52%; fill: currentColor; transform-origin: 28% 78%; pointer-events: none; }
+  .like-btn.pop { animation: like-pop .5s cubic-bezier(.3, 1.5, .5, 1); }
+  .like-btn.pop svg { animation: like-thumb .6s cubic-bezier(.3, 1.5, .5, 1); }
+  .like-info b { display: block; font-size: 24px; font-weight: 600; color: var(--blue-dark); line-height: 1.15;
+    font-variant-numeric: tabular-nums; transform-origin: 0 60%; }
+  .like-info b.bump { animation: like-bump .4s ease-out; }
+  .like-info span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .like-fx { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 5; line-height: 1; }
+  .like-fx > * { position: absolute; left: 0; top: 0; font-style: normal; will-change: transform, opacity; }
+  .like-ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 3px solid #f5a623; border-radius: 50%;
+    animation: like-ring .6s ease-out forwards; }
+  .like-dot { border-radius: 50%; background: currentColor; }
+  .like-glyph { margin: -.5em 0 0 -.5em; width: 1em; height: 1em; text-align: center; }
+  .like-plus { font-size: 20px; font-weight: 700; color: #e2892b; white-space: nowrap; text-shadow: 0 1px 0 #fff;
+    animation: like-plus .9s ease-out forwards; }
+  @keyframes like-pop { 0% { transform: scale(1); } 22% { transform: scale(.82); } 58% { transform: scale(1.16); } 100% { transform: scale(1); } }
+  @keyframes like-thumb { 0% { transform: rotate(0); } 28% { transform: rotate(-26deg) scale(1.18); } 62% { transform: rotate(9deg); } 100% { transform: rotate(0); } }
+  @keyframes like-bump { 0% { transform: scale(1.32); color: #e2892b; } 100% { transform: scale(1); } }
+  @keyframes like-ring { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes like-plus { 0% { transform: translate(-50%, -34px) scale(.5); opacity: 0; } 18% { transform: translate(-50%, -56px) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -112px) scale(1); opacity: 0; } }
+  @media (min-width: 1060px) {      /* room beside the headline: the button stands to its right */
+    .like { position: absolute; left: 100%; top: 2px; width: 120px; margin: 0 0 0 20px; flex-direction: column; gap: 8px; text-align: center; }
+    .like-btn { --s: 92px; }
+    .like-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; }
+    .like-info b { font-size: 27px; transform-origin: 50% 60%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .like-btn, .like-btn.pop, .like-btn.pop svg, .like-info b.bump { animation: none; transition: none; }
+  }
   .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .pillars > div { border-top: 3px solid var(--blue); background: var(--bg-soft); padding: 10px 16px 6px; }
   .pillars h4 { margin: 4px 0 6px; color: var(--blue-dark); }
@@ -171,6 +215,7 @@
   .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin: 6px 0 22px; }
   .stat-row.three { grid-template-columns: repeat(3, 1fr); }
   .stat-row.five { grid-template-columns: repeat(5, 1fr); }
+  .stat-row.six { grid-template-columns: repeat(6, 1fr); }
   .stat-row div[hidden] { display: none; }
   .stat-row div { padding: 12px 16px; border-left: 1px solid var(--line); }
   .stat-row div:first-child { border-left: 0; }
@@ -213,8 +258,9 @@
     .home-grid, .two-col, .side-img, .stats-cols, .pillars, .dl-grid { grid-template-columns: 1fr; }
     .tut { grid-template-columns: minmax(0, 1fr); }
     .toc { position: static; max-height: none; }
-    .stat-row, .stat-row.three, .stat-row.five { grid-template-columns: 1fr 1fr; }
+    .stat-row, .stat-row.three, .stat-row.five, .stat-row.six { grid-template-columns: 1fr 1fr; }
     .stat-row div:nth-child(3) { border-left: 0; }
+    .stat-row.five div:last-child { grid-column: 1 / -1; border-left: 0; }     /* the fifth tile takes the last line */
     .features { columns: 1; }
     .masthead .ext { display: none; }
     nav.tabs a { padding: 9px 10px; font-size: 14px; }

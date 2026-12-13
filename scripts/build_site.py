@@ -47,7 +47,8 @@ STORE = 'https://apps.microsoft.com/detail/9mxr72rkws7q'
 DEVELOPER = {'name': 'Zixiang Wang', 'url': 'https://github.com/PrinceWang2018'}
 SOCIAL_IMAGE = ('/images/rcv_social.png', 1200, 630,
                 'RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure')
-BENCHMARK_VERSION = '0.7.7'          # the RCV version of the CASP16 numbers in scripts/seo/llms*.txt.in
+BENCHMARK_VERSION = '0.7.8'          # the RCV version of the CASP16 numbers in scripts/seo/llms*.txt.in
+                                     # (engine 2.7.0: CASP16 run again, model 1 0.504, best of five 0.530)
 BEGIN, END = '<!-- seo:begin (written by scripts/build_site.py; do not edit) -->', '<!-- seo:end -->'
 R_BEGIN = '# pages:begin (written by scripts/build_site.py; do not edit)'
 R_END = '# pages:end'
@@ -66,19 +67,21 @@ FEATURES = [
     'Effect of temperature, salt and ligand binding',
     'Comparison with SHAPE/DMS, SAXS, FRET and cryo-EM data',
     'Modified nucleotides (97 modifications) and Z-RNA identification',
+    'RNA-protein docking against the conformations of an ensemble: helices rigid, loops re-sampled',
+    'Per-nucleotide reliability of a model (pLDDT scale), reported for helices and loops apart',
     'Publication figures, multi-conformation panels, plots, transition videos, interactive HTML, methods text',
     'Command console, command-line tools, JavaScript and Python plugins',
     'Runs offline on a laptop CPU; no GPU, no account; no data leave the computer',
 ]
 KEYWORDS = ['RNA 3D structure prediction', 'RNA conformational ensemble', 'RNA conformational switching',
             'riboswitch', 'RNA structure viewer', 'molecular visualization', 'modified nucleotides', 'Z-RNA',
-            'bioinformatics', 'structural biology']
+            'RNA-protein docking', 'RNA-binding protein', 'splicing factor', 'bioinformatics', 'structural biology']
 
 # The pages, in the order of the sitemap. id = the section in site.src.html; file None = index.html.
 # {v} in a description is the current version. index False: not for search results (noindex, not in the sitemap).
 PAGES = [
     {'id': 'home', 'path': '/', 'file': 'index.html', 'type': 'WebPage',
-     'title': 'RCV: RNA Conformation Viewer – RNA 3D structure prediction software',
+     'title': 'RCV: RNA Conformation Viewer – Conformation Switching Predicts Function',
      'description': None},           # the <meta name="description"> of site.src.html
     {'id': 'download', 'path': '/download', 'type': 'WebPage',
      'title': 'Download RCV for Windows, macOS and Linux – RNA Conformation Viewer',

@@ -80,7 +80,7 @@
    "url": "https://www.rnaconfviewer.com/",
    "applicationCategory": "Science",
    "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
-   "softwareVersion": "0.7.7",
+   "softwareVersion": "0.7.8",
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -184,9 +184,10 @@
       <li><a href="#t-map">Topology-aware ensemble map</a></li>
       <li><a href="#t-conditions">Conditions and ligands</a></li>
       <li><a href="#t-probing">Probing data (SHAPE, DMS)</a></li>
-      <li><a href="#t-confidence">Per-nucleotide confidence</a></li>
+      <li><a href="#t-confidence">Per-nucleotide reliability</a></li>
       <li><a href="#t-expdata">SAXS, FRET, cryo-EM</a></li>
       <li><a href="#t-advanced">Advanced analyses</a></li>
+      <li><a href="#t-rnpdock">RNA&ndash;protein docking</a></li>
       <li><a href="#t-screening">Compound screening</a></li>
       <li><a href="#t-metrics">Energies and metrics</a></li>
     </ol>
@@ -708,16 +709,22 @@ conditions standard</code></pre>
     flexibility within loops or protection by tertiary contacts or proteins.</p>
     <p class="ref">Reference: user guide <a href="guide/#84-probing-data-shape-dms">§8.4</a>.</p>
 
-    <h3 id="t-confidence">Per-nucleotide confidence</h3>
+    <h3 id="t-confidence">Per-nucleotide reliability</h3>
     <p>When an ensemble opens, RCV estimates how accurate each nucleotide of every conformation is likely to be: its
-    predicted <b>lDDT</b> against the true structure (0–1, higher is better). This works for any model, predicted by
-    RCV or by another tool.</p>
+    predicted <b>lDDT</b> against the true structure, on the <b>0&ndash;100 scale the field reads as pLDDT</b>. This
+    works for any model, predicted by RCV or by another tool; a structure from AlphaFold&nbsp;3 carries its own
+    pLDDT and that is shown instead, so one number and one legend cover both.</p>
     <ul>
-      <li>The metric <b>Confidence (predicted lDDT)</b>, the mean over the nucleotides, appears in the Energy tab,
+      <li>The metric <b>Reliability (predicted lDDT)</b>, the mean over the nucleotides, appears in the Energy tab,
           the conformation list, the plot studio and the HTML page.</li>
-      <li>The colour scheme <b>Confidence (per nucleotide)</b> shows four bands: high (≥ 0.8), medium, low and very
-          low (&lt; 0.5). Use it to see which parts of a model to trust, for example a well-defined stem next to an
-          uncertain loop.</li>
+      <li>The colour scheme of the same name uses the four colours of the AlphaFold convention. The band edges are
+          those of whichever produced the number: 90&nbsp;/&nbsp;70&nbsp;/&nbsp;50 for an AlphaFold pLDDT,
+          80&nbsp;/&nbsp;65&nbsp;/&nbsp;50 for the RCV model, which are the edges it was checked at.</li>
+      <li><i>(new in 0.7.8)</i> <b>Details &rsaquo; Reliability</b> splits the index into the part a prediction gets
+          right and the part it does not: the mean in the <b>helices</b>, the mean in the <b>loops and free ends</b>,
+          a row per region, the band counts, and the weakest stretches. On the benchmark the two differ by about a
+          factor of two &mdash; paired nucleotides reach a true lDDT of 0.56&ndash;0.63 and unpaired ones
+          0.30&ndash;0.32 &mdash; so a single mean over a whole RNA hides what matters.</li>
     </ul>
     <p>The model is a small neural network (two dense layers, about 3,200 parameters) that runs on your CPU in a
     fraction of a second, with no GPU and nothing to download. It reads only the coordinates (pairing, stacking,
@@ -726,7 +733,7 @@ conditions standard</code></pre>
     <p class="muted">Cross-validated per-nucleotide correlation r = 0.82; on benchmark RNAs never seen in training,
     r = 0.75–0.84. Picking the top model by confidence is not reliably better than the engine's own ranking, so the
     ranking is kept and confidence is shown as an additional guide.</p>
-    <p class="ref">Reference: user guide <a href="guide/#85-confidence-model-optional">§8.5</a>.</p>
+    <p class="ref">Reference: user guide <a href="guide/#85-reliability-how-much-of-a-model-to-trust-076-rewritten-in-078">§8.5</a>.</p>
 
     <h3 id="t-expdata">SAXS, FRET and cryo-EM data</h3>
     <p>The same idea as probing data, for measurements of the overall shape: which conformations agree with the
@@ -769,6 +776,38 @@ conditions standard</code></pre>
           AlphaFold&nbsp;3): the regions that moved, RMSD, TM-score, local agreement and pairing differences.</li>
     </ul>
     <p class="ref">Reference: user guide <a href="guide/#86-advanced-analyses-inside-the-tabs-074-075">§8.6</a>.</p>
+
+    <h3 id="t-rnpdock">RNA&ndash;protein docking <span class="muted" style="font-size:14px;font-weight:400">(experimental, new in 0.7.8)</span></h3>
+    <p>Give RCV a protein structure and it places it against the conformations of your RNA: where it binds, which
+    conformation it binds, and what that does to the RNA. The reason it is in RCV and not in a docking program is
+    one sentence: <b>an RNA is not one rigid body.</b> Its helices are rigid and are the part a prediction gets
+    right; its loops, bulges and free ends move, are the part a prediction gets wrong, and are where a binding
+    protein reads the bases. RCV treats the two differently at every step.</p>
+    <ol>
+      <li><i>Tools &rsaquo; RNA&ndash;protein docking&hellip;</i> opens the docking window; the main window stays
+          as it is.</li>
+      <li><b>RNA</b>: dock against every conformation (the answer to <i>which one binds</i>), only the one on
+          screen, or the first five; blind, or restrained to the nucleotides you selected.</li>
+      <li><b>Protein</b>: a PDB or mmCIF file, with its metal ions. The protein stays rigid, so give it in the
+          shape you expect it to bind in; an AlphaFold model of the domain works.</li>
+      <li><b>Run</b>, then read the result: which conformation fits best and how the prediction ranked it; the
+          poses with buried area, contacts, hydrogen bonds and salt bridges <b>split between the helical and the
+          single-stranded part</b>; the footprint over the sequence with a <b>mapping score</b> against a motif
+          you expect; and what the complex does to the stability and the reliability of the RNA.</li>
+    </ol>
+    <img src="images/rcv_rnpdock.png" width="1080" height="950" alt="The RNA-protein docking window: the RNA, the protein, the parameters and the run" loading="lazy">
+    <p>Command line: <code>rnafold3d rnpdock --rna x.rcv --protein p.pdb --motif AUUGCAC</code>.</p>
+    <p class="muted">A ranking of poses, not an affinity and not a claim that this protein binds this RNA.
+    Measured on fifteen splicing factors with the intron elements they read: with both molecules from the
+    experimental complex, acceptable or better at rank&nbsp;1 for 11 of 15 and essentially the experimental
+    complex for 10 of them; switching the stem/loop treatment off drops that to 7 of 15. With the RNA predicted
+    from its sequence it is 3 of 15, because a predicted RNA caps what any docking can reach (median ceiling
+    0.55) &mdash; but the footprint still lands on the experimental interface, median F1 0.97, so on a predicted
+    RNA read which nucleotides are covered rather than the pose. Choosing among conformations is the weakest
+    step: the best-scoring one was the nearest to the bound RNA in 4 of 14. A bare single strand of five or six
+    nucleotides is the case it fails on.</p>
+    <p class="ref">Reference: user guide <a href="guide/#88-rnaprotein-docking-window-078-experimental">§8.8</a> and
+    <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/RNP_DOCKING.md">what it was measured at</a>.</p>
 
     <h3 id="t-screening">Compound screening <span class="muted" style="font-size:14px;font-weight:400">(experimental)</span></h3>
     <p>Which compounds fit conformation A much better than conformation B &mdash; the ones that could hold the switch

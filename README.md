@@ -5,17 +5,17 @@ This repository holds the website of **RCV**, published at **https://www.rnaconf
 RCV predicts, explores and presents RNA 3D conformational ensembles on your own computer. Its source code,
 documentation and issue tracker are in **[PrinceWang2018/RCV](https://github.com/PrinceWang2018/RCV)**.
 
-## Download RCV 0.7.7
+## Download RCV 0.7.8
 
 | Platform | Download |
 |---|---|
-| **Linux** | [Debian / Ubuntu (.deb)](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-amd64.deb) · [Fedora / RHEL / openSUSE (.rpm)](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-x86_64.rpm) |
-| **Windows** | [Microsoft Store](https://www.rnaconfviewer.com/store) · [Installer (Setup.exe)](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Windows-x64-Setup.exe) |
-| **macOS** | [Apple silicon (arm64 .dmg)](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-arm64.dmg) · [Intel (x86_64 .dmg)](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-x86_64.dmg) |
+| **Linux** | [Debian / Ubuntu (.deb)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-amd64.deb) · [Fedora / RHEL / openSUSE (.rpm)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-x86_64.rpm) |
+| **Windows** | [Microsoft Store](https://www.rnaconfviewer.com/store) · [Installer (Setup.exe)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Windows-x64-Setup.exe) |
+| **macOS** | [Apple silicon (arm64 .dmg)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-arm64.dmg) · [Intel (x86_64 .dmg)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-x86_64.dmg) |
 
 <a href="https://www.rnaconfviewer.com/store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
 
-[SHA256 checksums](https://www.rnaconfviewer.com/download/v0.7.7/SHA256SUMS.txt) ·
+[SHA256 checksums](https://www.rnaconfviewer.com/download/v0.7.8/SHA256SUMS.txt) ·
 [installation guide](https://www.rnaconfviewer.com/install) ·
 [all releases](https://github.com/PrinceWang2018/RCV/releases)
 

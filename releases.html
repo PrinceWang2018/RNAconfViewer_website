@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RCV release notes – what is new in each version</title>
-<meta name="description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.">
+<meta name="description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.8 back.">
 <meta name="author" content="Zixiang Wang">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://www.rnaconfviewer.com/releases">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RCV: RNA Conformation Viewer">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="RCV release notes – what is new in each version">
-<meta property="og:description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.">
+<meta property="og:description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.8 back.">
 <meta property="og:url" content="https://www.rnaconfviewer.com/releases">
 <meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RCV release notes – what is new in each version">
-<meta name="twitter:description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.">
+<meta name="twitter:description" content="What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.8 back.">
 <meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
 <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
    "@id": "https://www.rnaconfviewer.com/releases#webpage",
    "url": "https://www.rnaconfviewer.com/releases",
    "name": "RCV release notes – what is new in each version",
-   "description": "What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.7 back.",
+   "description": "What was added and changed in each version of RCV (RNA Conformation Viewer), the software for RNA 3D conformational ensembles, from version 0.7.8 back.",
    "isPartOf": {
     "@id": "https://www.rnaconfviewer.com/#website"
    },
@@ -80,7 +80,7 @@
    "url": "https://www.rnaconfviewer.com/",
    "applicationCategory": "Science",
    "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
-   "softwareVersion": "0.7.7",
+   "softwareVersion": "0.7.8",
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -149,6 +149,90 @@
 
 <section id="releases" class="page active">
   <h1 class="page-title">Release Notes</h1>
+
+  <h3>RCV 0.7.8 &mdash; 13 December 2026</h3>
+  <p>RCV holds what a docking program is not given: several conformations of one RNA with the secondary structure
+  of each one annotated. This version is built on the consequence &mdash; an RNA is not one rigid body &mdash;
+  with RNA&ndash;protein docking that treats helices and loops differently, and a reliability index that reports
+  the two apart. RCV was also compared with Nucleo, the method that came first in CASP17, and the comparison
+  made the prediction of large RNAs from a template more accurate.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>RNA&ndash;protein docking</b> <i>(experimental)</i>: <i>Tools &rsaquo; RNA&ndash;protein
+        docking&hellip;</i> places a protein you supply against the conformations of your RNA. The helices stay
+        rigid; the loops and free ends may be pressed into during the search and are then re-sampled in torsion
+        space against the bound protein, with the helices held fixed. The result says which conformation the
+        protein binds and how the prediction ranked it, gives the usual interface numbers
+        <b>split between the helical and the single-stranded part</b>, draws the footprint over the sequence with
+        a <b>mapping score</b> against a motif you expect, and reports what the complex does to the stability and
+        the reliability of the RNA. <a href="/tutorial#t-rnpdock">Learn more</a>.</li>
+    <li><b>Measured on splicing factors.</b> Fifteen complexes of splicing factors with the intron elements they
+        read (U1A, U2B&Prime;, U1-70K, Nova-2, Sex-lethal, U2AF65, HuD, SF1, PTBP1, SRSF1, SRSF2, hnRNP&nbsp;A1,
+        hnRNP&nbsp;C, TDP-43, MBNL1), scored as the docking field scores (fnat, interface and ligand RMSD, DockQ).
+        With both molecules from the experimental complex the answer is acceptable or better at rank&nbsp;1 for
+        <b>11 of 15</b>, and essentially the experimental complex for 10 of them; with the stem/loop treatment
+        switched off, 7 of 15 (on U1A and U1 snRNA stem-loop&nbsp;II, DockQ 0.92 against 0.03). Almost all of
+        that gain is the soft core during the search; re-sampling the loops afterwards adds one target.</li>
+    <li><b>And measured again with the RNA predicted from its sequence</b>, which is what a user has: 3 of 15 at
+        rank&nbsp;1. The benchmark says why rather than guessing — a <i>ceiling</i> per target, the score a
+        perfect pose on that predicted RNA could reach, has a median of 0.55, so the RNA and not the docking is
+        usually the limit. The footprint survives it: it lands on the experimental interface with a median F1 of
+        0.97, 0.8 or better for 12 of 15.</li>
+    <li><b>Reliability of helices and loops, apart.</b> <i>Details &rsaquo; Reliability</i> splits the
+        per-nucleotide index into the part a prediction gets right and the part it does not, with a row per region
+        and the weakest stretches named. On the benchmark the helices of a model are about twice as accurate as
+        its loops (true lDDT 0.56&ndash;0.63 against 0.30&ndash;0.32), so one mean over a whole RNA hides what
+        matters.</li>
+    <li><b>Large RNAs follow their template</b> (prediction engine 2.7.0). Comparing RCV with Nucleo exposed
+        three faults in models built on a related experimental structure, all in RNAs above about 150
+        nucleotides. A model was thrown away when a single loop could not be closed exactly; of the template
+        models of such RNAs most were lost, and some RNAs lost all of them. The last steps of a model moved its
+        loops and chain ends away from the template, by 10 to 30&nbsp;&Aring;. And when a template covers only
+        part of an RNA, two parts of it could be left connected only through helices that have no template,
+        which were then bent onto each other: a 476-nucleotide RNA kept one template model in 28 attempts,
+        and keeps 19 now. All three are fixed. On 16 RNAs of 150&ndash;210&nbsp;nt with a known structure, each
+        predicted from structures released before it, the mean TM-score of the first model rose from 0.65 to
+        0.72. Small RNAs were hardly affected (CASP16: 0.501 before, 0.504 now).</li>
+    <li><b>RCV next to Nucleo</b>, the deep-learning method of the Das lab that came first in the RNA category of
+        CASP17 and became public this month: 21 RNAs that neither program had seen. Nucleo is ahead, 0.60
+        against 0.47 (RCV 0.7.7: 0.39); where RCV finds a template the two are close (0.63 against 0.70), and
+        RCV is the more accurate one on the two largest RNAs. <a href="/benchmark#nucleo">Benchmark</a>.</li>
+    <li><b>A model from another program as a template</b> <i>(command line)</i>:
+        <code>rnafold3d predict --template-model model.cif</code> takes a Nucleo or AlphaFold&nbsp;3 prediction, a
+        homology model or an earlier run as RCV takes a template from its library. The first conformation then
+        has the fold of that model, rebuilt with exact bond geometry and checked like every RCV model, and the
+        ensemble keeps the alternatives. Measured with the models Nucleo makes on a laptop CPU for 19 RNAs: the
+        first model of RCV is as accurate as the Nucleo model it was given (0.59; RCV by itself 0.44), and
+        all 80 models checked pass the all-atom validation, where 1 of 80 Nucleo models does as written.</li>
+    <li><b>The RNA family as a source of templates</b> (prediction engine 2.7.0). Two members of an RNA family
+        can share a fold while a third of their nucleotides differ, and the template search then finds nothing.
+        RCV now carries profiles of the 172 Rfam families that have a solved member. When the search finds no
+        template, the family of your RNA is looked up (0.1&nbsp;s, nothing to install), and a solved member that
+        covers at least 60% of the sequence becomes the template. On library RNAs searched as on the day before
+        their release, four of the 255 without a template got one, and their first model went from 0.25 to 0.52
+        (TM-score); no other prediction changed. The yjdF riboswitch of the Nucleo evaluation set went from
+        0.20 to 0.51. With Infernal installed, <code>rnafold3d predict --family infernal</code> uses the
+        covariance models of Rfam instead <i>(command line)</i>. They align more surely, also beside a remote
+        template and for relatives that cover less of the RNA: a 334-nucleotide pre-tRNA with a group&nbsp;I
+        intron went from 0.15 to 0.43.</li>
+  </ul>
+  <h4>Changed</h4>
+  <ul>
+    <li><b>The reliability index is on the 0&ndash;100 scale of pLDDT</b>, in the four colours of the AlphaFold
+        convention, from whichever source produced it: a structure from AlphaFold&nbsp;3 carries its own
+        per-nucleotide pLDDT, anything else is scored by the RCV confidence model. No recalibration was applied,
+        and that is a measurement: on held-out models the index is already nearly unbiased, and a calibration
+        fitted on the development split made it worse. It stays optimistic in one place and the guide says so
+        &mdash; an experimental structure scores about 86 rather than 100.</li>
+  </ul>
+  <h4>Fixed</h4>
+  <ul>
+    <li><b>A tab name in the right panel was cut off</b> when the tabs did not fit the panel (visible in the
+        screenshot on this site's front page, where a plugin tab read &ldquo;Dista&hellip;&rdquo;). Tabs that do
+        not fit now wrap onto a second row, so every name is readable at any panel width and in any language.</li>
+  </ul>
+  <p class="muted">The prediction engine is rnafold3d 2.7.0. A prediction for which no template is found, by the
+  search or through the RNA family, gives the same models as 0.7.7.</p>
 
   <h3>RCV 0.7.7 &mdash; 5 December 2026</h3>
   <p>What the CASP17 results showed about templates, taken into the prediction; structure files that open with a

@@ -15,7 +15,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RCV: RNA Conformation Viewer – RNA 3D structure prediction software</title>
+<title>RCV: RNA Conformation Viewer – Conformation Switching Predicts Function</title>
 <meta name="description" content="RCV (RNA Conformation Viewer): free, open-source desktop software that predicts RNA 3D conformational ensembles, analyses how RNAs switch between conformations and produces publication figures. AlphaFold 3-level accuracy on CASP16 on a laptop CPU, no GPU. Linux, Windows (Microsoft Store) and macOS.">
 <meta name="keywords" content="RNA 3D structure prediction, RNA conformational ensemble, RNA conformational switching, riboswitch, modified nucleotides, Z-RNA, RNA structure viewer, molecular visualization, bioinformatics software">
 <link rel="icon" href="favicon.ico">
@@ -28,7 +28,7 @@
 <meta property="og:site_name" content="RCV: RNA Conformation Viewer">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="RCV: RNA Conformation Viewer">
-<meta property="og:description" content="The RNA conformational ensemble, from sequence to figure, on your own computer. Free, open-source RNA 3D structure prediction and analysis for Linux, Windows and macOS.">
+<meta property="og:description" content="Conformation Switching Predicts Function. Free, open-source RNA 3D structure prediction and analysis for Linux, Windows and macOS.">
 <meta property="og:url" content="https://www.rnaconfviewer.com/">
 <meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_viewer.png">
 <meta property="og:image:width" content="3200">
@@ -153,6 +153,50 @@
   .numbers { margin: 22px 0 24px; }
   .numbers b { color: var(--blue-dark); }
   .hero-fig { margin-top: 0; }
+
+  /* like button of the home page (script at the end of the file; worker/likes.js) */
+  .hero { position: relative; }
+  .like { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; }
+  .like-pad { position: relative; flex: none; line-height: 0; }
+  .like-btn {
+    --s: 64px; width: var(--s); height: var(--s); padding: 0; border: 0; border-radius: 50%; color: #fff;
+    background: linear-gradient(145deg, #3577c9, var(--blue) 58%, var(--blue-dark)); cursor: pointer;
+    box-shadow: 0 3px 10px rgba(31, 78, 140, .35); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  .like-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 7px 18px rgba(31, 78, 140, .42); filter: brightness(1.1); }
+  .like-btn:active { transform: scale(.92); }
+  .like-btn:focus-visible { outline: 3px solid #9db8dd; outline-offset: 3px; }
+  .like-btn svg { width: 52%; height: 52%; fill: currentColor; transform-origin: 28% 78%; pointer-events: none; }
+  .like-btn.pop { animation: like-pop .5s cubic-bezier(.3, 1.5, .5, 1); }
+  .like-btn.pop svg { animation: like-thumb .6s cubic-bezier(.3, 1.5, .5, 1); }
+  .like-info b { display: block; font-size: 24px; font-weight: 600; color: var(--blue-dark); line-height: 1.15;
+    font-variant-numeric: tabular-nums; transform-origin: 0 60%; }
+  .like-info b.bump { animation: like-bump .4s ease-out; }
+  .like-info span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .like-fx { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 5; line-height: 1; }
+  .like-fx > * { position: absolute; left: 0; top: 0; font-style: normal; will-change: transform, opacity; }
+  .like-ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 3px solid #f5a623; border-radius: 50%;
+    animation: like-ring .6s ease-out forwards; }
+  .like-dot { border-radius: 50%; background: currentColor; }
+  .like-glyph { margin: -.5em 0 0 -.5em; width: 1em; height: 1em; text-align: center; }
+  .like-plus { font-size: 20px; font-weight: 700; color: #e2892b; white-space: nowrap; text-shadow: 0 1px 0 #fff;
+    animation: like-plus .9s ease-out forwards; }
+  @keyframes like-pop { 0% { transform: scale(1); } 22% { transform: scale(.82); } 58% { transform: scale(1.16); } 100% { transform: scale(1); } }
+  @keyframes like-thumb { 0% { transform: rotate(0); } 28% { transform: rotate(-26deg) scale(1.18); } 62% { transform: rotate(9deg); } 100% { transform: rotate(0); } }
+  @keyframes like-bump { 0% { transform: scale(1.32); color: #e2892b; } 100% { transform: scale(1); } }
+  @keyframes like-ring { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes like-plus { 0% { transform: translate(-50%, -34px) scale(.5); opacity: 0; } 18% { transform: translate(-50%, -56px) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -112px) scale(1); opacity: 0; } }
+  @media (min-width: 1060px) {      /* room beside the headline: the button stands to its right */
+    .like { position: absolute; left: 100%; top: 2px; width: 120px; margin: 0 0 0 20px; flex-direction: column; gap: 8px; text-align: center; }
+    .like-btn { --s: 92px; }
+    .like-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; }
+    .like-info b { font-size: 27px; transform-origin: 50% 60%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .like-btn, .like-btn.pop, .like-btn.pop svg, .like-info b.bump { animation: none; transition: none; }
+  }
   .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .pillars > div { border-top: 3px solid var(--blue); background: var(--bg-soft); padding: 10px 16px 6px; }
   .pillars h4 { margin: 4px 0 6px; color: var(--blue-dark); }
@@ -212,6 +256,7 @@
   .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin: 6px 0 22px; }
   .stat-row.three { grid-template-columns: repeat(3, 1fr); }
   .stat-row.five { grid-template-columns: repeat(5, 1fr); }
+  .stat-row.six { grid-template-columns: repeat(6, 1fr); }
   .stat-row div[hidden] { display: none; }
   .stat-row div { padding: 12px 16px; border-left: 1px solid var(--line); }
   .stat-row div:first-child { border-left: 0; }
@@ -254,8 +299,9 @@
     .home-grid, .two-col, .side-img, .stats-cols, .pillars, .dl-grid { grid-template-columns: 1fr; }
     .tut { grid-template-columns: minmax(0, 1fr); }
     .toc { position: static; max-height: none; }
-    .stat-row, .stat-row.three, .stat-row.five { grid-template-columns: 1fr 1fr; }
+    .stat-row, .stat-row.three, .stat-row.five, .stat-row.six { grid-template-columns: 1fr 1fr; }
     .stat-row div:nth-child(3) { border-left: 0; }
+    .stat-row.five div:last-child { grid-column: 1 / -1; border-left: 0; }     /* the fifth tile takes the last line */
     .features { columns: 1; }
     .masthead .ext { display: none; }
     nav.tabs a { padding: 9px 10px; font-size: 14px; }
@@ -300,7 +346,7 @@
 <!-- ============================== HOME ============================== -->
 <section id="home" class="page">
   <div class="hero">
-    <h1 class="hero-title">The RNA conformational ensemble, from sequence to figure, on your own computer</h1>
+    <h1 class="hero-title">Conformation Switching Predicts Function</h1>
     <p class="lead">
       RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts the 3D conformations
       an RNA can adopt, shows how it switches between them, and turns the result into publication-ready figures.
@@ -308,10 +354,19 @@
       runs on a laptop CPU: no GPU, no cloud service, no account.
     </p>
     <div class="cta">
-      <a class="btn big" href="#download">Download RCV 0.7.7</a>
+      <a class="btn big" href="#download">Download RCV 0.7.8</a>
       <a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a>
       <a class="btn secondary" href="#tutorial">Get started</a>
       <a class="btn secondary" href="#cite">Cite RCV</a>
+    </div>
+    <div class="like" id="like">
+      <div class="like-pad">
+        <button type="button" class="like-btn" id="like-btn" aria-label="Like RCV" title="Like RCV: click as often as you like">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="27" width="13" height="30" rx="3.5"/><path d="M23 29.5 33.6 8.4c1.2-2.5 3.7-3.4 5.9-2.6 2.9 1 4.3 4 3.6 7.4L41 24h12.5c4 0 6.8 3.7 5.9 7.6l-4.3 19c-.8 3.7-3.8 6.4-7.7 6.4H27c-2.2 0-4-1.8-4-4z"/></svg>
+        </button>
+        <span class="like-fx" id="like-fx" aria-hidden="true"></span>
+      </div>
+      <div class="like-info"><b id="like-count">&ndash;</b><span id="like-label">Likes</span></div>
     </div>
     <p class="platforms muted">Linux &middot; Windows &middot; macOS &nbsp;|&nbsp; GPL-3.0 &nbsp;|&nbsp;
       <a href="https://zenodo.org/records/24862270"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.24862270" style="vertical-align:middle"></a></p>
@@ -321,7 +376,7 @@
   </div>
 
   <div class="stat-row numbers">
-    <div><b>0.501</b><span>mean TM-score of model&nbsp;1 on the CASP16 blind test (AlphaFold&nbsp;3: 0.480)</span></div>
+    <div><b>0.504</b><span>mean TM-score of model&nbsp;1 on the CASP16 blind test (AlphaFold&nbsp;3: 0.480)</span></div>
     <div><b>1&ndash;8 min</b><span>per RNA on a laptop CPU, no GPU, at most 1.3&nbsp;GB of memory</span></div>
     <div><b>~70 MB</b><span>installer, everything included (AlphaFold&nbsp;3: 1&nbsp;GB weights + 630&nbsp;GB databases)</span></div>
     <div><b>3,964</b><span>experimental RNA chains built in as templates; nothing is downloaded</span></div>
@@ -407,9 +462,10 @@
       <ul class="features exp">
         <li><b>Modified nucleotides.</b> 97 modifications (m6A, &Psi;, m1&Psi;, inosine, 2&prime;-O-methyl, LNA, phosphorothioate&hellip;) in the 2D and 3D prediction. <a class="more" href="#t-mods">Learn more&nbsp;&rsaquo;</a></li>
         <li><b>Z-RNA prediction.</b> Builds a helix as left-handed Z-form when it is likely; off by default. <a class="more" href="#t-zrna">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>RNA&ndash;protein docking.</b> Dock a protein against the conformations of one RNA: helices rigid, loops free to move, results split between the two. <a class="more" href="#t-rnpdock">Learn more&nbsp;&rsaquo;</a></li>
         <li><b>Compound screening for RNAs that switch.</b> Rank compounds by how much better they fit one conformation than the other. <a class="more" href="#t-screening">Learn more&nbsp;&rsaquo;</a></li>
         <li><b>Advanced analyses.</b> Experiments that tell two states apart, variants, co-transcriptional folding, motifs, antisense sites. <a class="more" href="#t-advanced">Learn more&nbsp;&rsaquo;</a></li>
-        <li><b>Per-nucleotide confidence.</b> A small neural network estimates the local accuracy of a model. <a class="more" href="#t-confidence">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Per-nucleotide reliability.</b> How accurate each nucleotide is likely to be, on the 0&ndash;100 scale of pLDDT, reported for helices and loops apart. <a class="more" href="#t-confidence">Learn more&nbsp;&rsaquo;</a></li>
         <li><b>AlphaFold&nbsp;3 inside RCV.</b> Run your own AlphaFold&nbsp;3 installation from the start page. <a class="more" href="#t-af3">Learn more&nbsp;&rsaquo;</a></li>
       </ul>
     </div>
@@ -417,13 +473,18 @@
     <aside>
       <div class="sidebox">
         <h4>Current version</h4>
-        <p style="margin:0">RCV 0.7.7 &middot; December 2026<br>
+        <p style="margin:0">RCV 0.7.8 &middot; December 2026<br>
         Linux &middot; Windows &middot; macOS<br>
         <a href="#download">Download</a> &middot; <a href="#releases">What's new</a></p>
       </div>
       <div class="sidebox">
         <h4>News</h4>
         <dl class="news" style="margin:0">
+          <dt>2026-12-13</dt>
+          <dd>RCV 0.7.8: <b>RNA&ndash;protein docking</b> that keeps helices rigid and lets loops move, a
+              <b>reliability index</b> reported for helices and loops apart, and RCV
+              <b><a href="#nucleo">next to Nucleo</a></b>, with more accurate models of large RNAs.
+              <a href="#releases">What's new</a></dd>
           <dt>2026-12-05</dt>
           <dd>RCV 0.7.7: <b>templates in another order</b> and remote relatives in the prediction, structure
               files that open with a <b>double-click</b>, a new interface theme. <a href="#releases">What's new</a></dd>
@@ -463,23 +524,24 @@
   <p>RCV is free and open-source software (GPL-3.0). The installers include Python, the prediction engine,
   ViennaRNA, the demo data and the user guide; nothing else needs to be installed.</p>
 
-  <h3>RCV 0.7.7 <span class="muted" style="font-size:14px;font-weight:400">(December 2026)</span></h3>
-  <p>New in this version: templates are used when their parts follow in another order in your sequence, remote
-  relatives are aligned by their helices, structure files open in RCV with a double-click, base pairing is the
-  default colouring, and the interface has a new theme. <a href="#releases">Release notes</a>.</p>
+  <h3>RCV 0.7.8 <span class="muted" style="font-size:14px;font-weight:400">(December 2026)</span></h3>
+  <p>New in this version: <b>RNA&ndash;protein docking</b> against the conformations of an ensemble, with the
+  helices of the RNA held rigid and its loops re-sampled against the bound protein; the reliability of a model
+  reported for helices and loops apart, on the 0&ndash;100 scale of pLDDT; and a tab name in the right panel is
+  no longer cut off. <a href="#releases">Release notes</a>.</p>
 
   <div class="dl-grid">
     <div class="dl-card">
       <h4>Linux <span class="muted">64-bit</span></h4>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-amd64.deb">.deb</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-amd64.deb">.deb</a>
       Debian, Ubuntu, Linux Mint<br><span class="muted">Ubuntu 20.04, Debian 11 or newer</span></p>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-x86_64.rpm">.rpm</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-x86_64.rpm">.rpm</a>
       Fedora, RHEL, Rocky, AlmaLinux, openSUSE<br><span class="muted">Fedora 32, RHEL 9, openSUSE Leap 15.6 or newer</span></p>
       <p class="muted small">Adds the <code>rcv</code> command and a menu entry. <a href="#install">Install</a></p>
     </div>
     <div class="dl-card">
       <h4>Windows <span class="muted">10/11, 64-bit</span></h4>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Windows-x64-Setup.exe">Setup.exe</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Windows-x64-Setup.exe">Setup.exe</a>
       installer<br><span class="muted">Start-menu entries; <code>.rcv</code> and structure files open with RCV (optional)</span></p>
       <p><a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a><br>
       <span class="muted">Signed by Microsoft, no security prompt, updated automatically.</span></p>
@@ -487,17 +549,17 @@
     </div>
     <div class="dl-card">
       <h4>macOS <span class="muted">14 or later</span></h4>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-arm64.dmg">Apple Silicon</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-arm64.dmg">Apple Silicon</a>
       Macs with an M-series chip</p>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-x86_64.dmg">Intel</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-x86_64.dmg">Intel</a>
       Intel-based Macs</p>
       <p class="muted small">Drag RCV to Applications. <a href="#install">Install</a></p>
     </div>
   </div>
 
   <p class="muted small">Installers are 65&ndash;71&nbsp;MB.
-  <a href="https://www.rnaconfviewer.com/download/v0.7.7/SHA256SUMS.txt">SHA-256 checksums</a> &middot;
-  <a href="https://github.com/PrinceWang2018/RCV/archive/refs/tags/v0.7.7.zip">source code (zip)</a>, Python 3.10 or later, see <a href="#install">Install</a> &middot;
+  <a href="https://www.rnaconfviewer.com/download/v0.7.8/SHA256SUMS.txt">SHA-256 checksums</a> &middot;
+  <a href="https://github.com/PrinceWang2018/RCV/archive/refs/tags/v0.7.8.zip">source code (zip)</a>, Python 3.10 or later, see <a href="#install">Install</a> &middot;
   earlier versions on the <a href="https://github.com/PrinceWang2018/RNAconfViewer_website/releases">releases page</a>.
   Earlier releases were named RNAconfSwitch (0.4) and RNAconformer Viewer (0.3); their settings, plugins and
   projects are read by RCV 0.7.</p>
@@ -530,9 +592,9 @@
     <li>Download the <code>.deb</code> (Debian, Ubuntu, Linux Mint) or the <code>.rpm</code> (Fedora, RHEL, Rocky,
         AlmaLinux, openSUSE).</li>
     <li>Install it from the download folder:
-<pre><code>sudo apt install ./RCV-0.7.7-Linux-amd64.deb                 # Debian, Ubuntu, Linux Mint
-sudo dnf install ./RCV-0.7.7-Linux-x86_64.rpm                # Fedora, RHEL, Rocky, AlmaLinux
-sudo zypper install --allow-unsigned-rpm ./RCV-0.7.7-Linux-x86_64.rpm   # openSUSE</code></pre></li>
+<pre><code>sudo apt install ./RCV-0.7.8-Linux-amd64.deb                 # Debian, Ubuntu, Linux Mint
+sudo dnf install ./RCV-0.7.8-Linux-x86_64.rpm                # Fedora, RHEL, Rocky, AlmaLinux
+sudo zypper install --allow-unsigned-rpm ./RCV-0.7.8-Linux-x86_64.rpm   # openSUSE</code></pre></li>
     <li>Start RCV from the applications menu or type <code>rcv</code> in a terminal. Right-click the menu entry
         for <i>RCV with demo ensembles</i> and the <i>RCV User Guide</i>; <code>.rcv</code> files open with RCV, and
         the file manager offers RCV for structure files (<code>.pdb</code>, <code>.cif</code>).</li>
@@ -549,7 +611,7 @@ sudo zypper install --allow-unsigned-rpm ./RCV-0.7.7-Linux-x86_64.rpm   # openSU
       account, keeps it up to date and removes it cleanly; no security prompt appears.</p>
       <p><b>Setup.exe.</b></p>
       <ol>
-        <li>Download <code>RCV-0.7.7-Windows-x64-Setup.exe</code> and run it. Optionally create a desktop
+        <li>Download <code>RCV-0.7.8-Windows-x64-Setup.exe</code> and run it. Optionally create a desktop
             shortcut. <code>.rcv</code> files and structure files (<code>.pdb</code>, <code>.cif</code>,
             <code>.mmcif</code>, <code>.ent</code>) then open with RCV; untick the two boxes under
             <i>File types</i> to leave them with their present program.</li>
@@ -647,9 +709,10 @@ rcv               # opens the start page</code></pre>
       <li><a href="#t-map">Topology-aware ensemble map</a></li>
       <li><a href="#t-conditions">Conditions and ligands</a></li>
       <li><a href="#t-probing">Probing data (SHAPE, DMS)</a></li>
-      <li><a href="#t-confidence">Per-nucleotide confidence</a></li>
+      <li><a href="#t-confidence">Per-nucleotide reliability</a></li>
       <li><a href="#t-expdata">SAXS, FRET, cryo-EM</a></li>
       <li><a href="#t-advanced">Advanced analyses</a></li>
+      <li><a href="#t-rnpdock">RNA&ndash;protein docking</a></li>
       <li><a href="#t-screening">Compound screening</a></li>
       <li><a href="#t-metrics">Energies and metrics</a></li>
     </ol>
@@ -1171,16 +1234,22 @@ conditions standard</code></pre>
     flexibility within loops or protection by tertiary contacts or proteins.</p>
     <p class="ref">Reference: user guide <a href="guide/#84-probing-data-shape-dms">§8.4</a>.</p>
 
-    <h3 id="t-confidence">Per-nucleotide confidence</h3>
+    <h3 id="t-confidence">Per-nucleotide reliability</h3>
     <p>When an ensemble opens, RCV estimates how accurate each nucleotide of every conformation is likely to be: its
-    predicted <b>lDDT</b> against the true structure (0–1, higher is better). This works for any model, predicted by
-    RCV or by another tool.</p>
+    predicted <b>lDDT</b> against the true structure, on the <b>0&ndash;100 scale the field reads as pLDDT</b>. This
+    works for any model, predicted by RCV or by another tool; a structure from AlphaFold&nbsp;3 carries its own
+    pLDDT and that is shown instead, so one number and one legend cover both.</p>
     <ul>
-      <li>The metric <b>Confidence (predicted lDDT)</b>, the mean over the nucleotides, appears in the Energy tab,
+      <li>The metric <b>Reliability (predicted lDDT)</b>, the mean over the nucleotides, appears in the Energy tab,
           the conformation list, the plot studio and the HTML page.</li>
-      <li>The colour scheme <b>Confidence (per nucleotide)</b> shows four bands: high (≥ 0.8), medium, low and very
-          low (&lt; 0.5). Use it to see which parts of a model to trust, for example a well-defined stem next to an
-          uncertain loop.</li>
+      <li>The colour scheme of the same name uses the four colours of the AlphaFold convention. The band edges are
+          those of whichever produced the number: 90&nbsp;/&nbsp;70&nbsp;/&nbsp;50 for an AlphaFold pLDDT,
+          80&nbsp;/&nbsp;65&nbsp;/&nbsp;50 for the RCV model, which are the edges it was checked at.</li>
+      <li><i>(new in 0.7.8)</i> <b>Details &rsaquo; Reliability</b> splits the index into the part a prediction gets
+          right and the part it does not: the mean in the <b>helices</b>, the mean in the <b>loops and free ends</b>,
+          a row per region, the band counts, and the weakest stretches. On the benchmark the two differ by about a
+          factor of two &mdash; paired nucleotides reach a true lDDT of 0.56&ndash;0.63 and unpaired ones
+          0.30&ndash;0.32 &mdash; so a single mean over a whole RNA hides what matters.</li>
     </ul>
     <p>The model is a small neural network (two dense layers, about 3,200 parameters) that runs on your CPU in a
     fraction of a second, with no GPU and nothing to download. It reads only the coordinates (pairing, stacking,
@@ -1189,7 +1258,7 @@ conditions standard</code></pre>
     <p class="muted">Cross-validated per-nucleotide correlation r = 0.82; on benchmark RNAs never seen in training,
     r = 0.75–0.84. Picking the top model by confidence is not reliably better than the engine's own ranking, so the
     ranking is kept and confidence is shown as an additional guide.</p>
-    <p class="ref">Reference: user guide <a href="guide/#85-confidence-model-optional">§8.5</a>.</p>
+    <p class="ref">Reference: user guide <a href="guide/#85-reliability-how-much-of-a-model-to-trust-076-rewritten-in-078">§8.5</a>.</p>
 
     <h3 id="t-expdata">SAXS, FRET and cryo-EM data</h3>
     <p>The same idea as probing data, for measurements of the overall shape: which conformations agree with the
@@ -1232,6 +1301,38 @@ conditions standard</code></pre>
           AlphaFold&nbsp;3): the regions that moved, RMSD, TM-score, local agreement and pairing differences.</li>
     </ul>
     <p class="ref">Reference: user guide <a href="guide/#86-advanced-analyses-inside-the-tabs-074-075">§8.6</a>.</p>
+
+    <h3 id="t-rnpdock">RNA&ndash;protein docking <span class="muted" style="font-size:14px;font-weight:400">(experimental, new in 0.7.8)</span></h3>
+    <p>Give RCV a protein structure and it places it against the conformations of your RNA: where it binds, which
+    conformation it binds, and what that does to the RNA. The reason it is in RCV and not in a docking program is
+    one sentence: <b>an RNA is not one rigid body.</b> Its helices are rigid and are the part a prediction gets
+    right; its loops, bulges and free ends move, are the part a prediction gets wrong, and are where a binding
+    protein reads the bases. RCV treats the two differently at every step.</p>
+    <ol>
+      <li><i>Tools &rsaquo; RNA&ndash;protein docking&hellip;</i> opens the docking window; the main window stays
+          as it is.</li>
+      <li><b>RNA</b>: dock against every conformation (the answer to <i>which one binds</i>), only the one on
+          screen, or the first five; blind, or restrained to the nucleotides you selected.</li>
+      <li><b>Protein</b>: a PDB or mmCIF file, with its metal ions. The protein stays rigid, so give it in the
+          shape you expect it to bind in; an AlphaFold model of the domain works.</li>
+      <li><b>Run</b>, then read the result: which conformation fits best and how the prediction ranked it; the
+          poses with buried area, contacts, hydrogen bonds and salt bridges <b>split between the helical and the
+          single-stranded part</b>; the footprint over the sequence with a <b>mapping score</b> against a motif
+          you expect; and what the complex does to the stability and the reliability of the RNA.</li>
+    </ol>
+    <img src="images/rcv_rnpdock.png" width="1080" height="950" alt="The RNA-protein docking window: the RNA, the protein, the parameters and the run" loading="lazy">
+    <p>Command line: <code>rnafold3d rnpdock --rna x.rcv --protein p.pdb --motif AUUGCAC</code>.</p>
+    <p class="muted">A ranking of poses, not an affinity and not a claim that this protein binds this RNA.
+    Measured on fifteen splicing factors with the intron elements they read: with both molecules from the
+    experimental complex, acceptable or better at rank&nbsp;1 for 11 of 15 and essentially the experimental
+    complex for 10 of them; switching the stem/loop treatment off drops that to 7 of 15. With the RNA predicted
+    from its sequence it is 3 of 15, because a predicted RNA caps what any docking can reach (median ceiling
+    0.55) &mdash; but the footprint still lands on the experimental interface, median F1 0.97, so on a predicted
+    RNA read which nucleotides are covered rather than the pose. Choosing among conformations is the weakest
+    step: the best-scoring one was the nearest to the bound RNA in 4 of 14. A bare single strand of five or six
+    nucleotides is the case it fails on.</p>
+    <p class="ref">Reference: user guide <a href="guide/#88-rnaprotein-docking-window-078-experimental">§8.8</a> and
+    <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/RNP_DOCKING.md">what it was measured at</a>.</p>
 
     <h3 id="t-screening">Compound screening <span class="muted" style="font-size:14px;font-weight:400">(experimental)</span></h3>
     <p>Which compounds fit conformation A much better than conformation B &mdash; the ones that could hold the switch
@@ -1483,7 +1584,7 @@ rcv engine predict …                    # the prediction engine itself (rnafol
   <p><a href="https://predictioncenter.org/casp16/">CASP16</a> (2024) is a community-wide blind test of
   RNA 3D structure prediction, and the most recent one whose experimental structures are public
   (<a href="https://predictioncenter.org/casp17/">CASP17</a> published its scores in November 2026, the
-  structures not yet; <a href="#casp17">see below</a>). RCV 0.7.7 predicted its 15 single-chain RNA targets up to 250&nbsp;nt from the
+  structures not yet; <a href="#casp17">see below</a>). RCV 0.7.8 predicted its 15 single-chain RNA targets up to 250&nbsp;nt from the
   sequence &mdash; 5 models per target, <i>thorough</i> sampling, 1&ndash;8 minutes each on a laptop CPU (Intel
   Core Ultra&nbsp;9, 16 cores), no GPU &mdash; using as templates only structures released before 1 May 2024, the
   start of the CASP16 prediction season. RCV&rsquo;s models and the models submitted to CASP16 by
@@ -1499,7 +1600,8 @@ rcv engine predict …                    # the prediction engine itself (rnafol
   <table>
     <thead><tr><th>Method</th><th>Mean TM-score, model&nbsp;1</th><th>Mean TM-score, best of 5</th><th>Median RMSD, model&nbsp;1 (&Aring;)</th><th>Overall fold right (TM&nbsp;&ge;&nbsp;0.45)</th><th>Base pairs right (INF-WC)</th></tr></thead>
     <tbody>
-      <tr><td><b>RCV 0.7.7</b> <span class="muted">(physics + templates, no deep learning, CPU)</span></td><td><b>0.50</b></td><td><b>0.53</b></td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
+      <tr><td><b>RCV 0.7.8</b> <span class="muted">(physics + templates, no deep learning, CPU)</span></td><td><b>0.50</b></td><td><b>0.53</b></td><td>6.8</td><td>9 of 15</td><td>0.83</td></tr>
+      <tr><td>RCV 0.7.7</td><td>0.50</td><td>0.53</td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
       <tr><td>RCV 0.7.6</td><td>0.50</td><td>0.53</td><td>6.0</td><td>9 of 15</td><td>0.81</td></tr>
       <tr><td>RCV 0.7.5</td><td>0.50</td><td>0.53</td><td>7.8</td><td>8 of 15</td><td>0.81</td></tr>
       <tr><td>RCV 0.7.3</td><td>0.49</td><td>0.51</td><td>10.7</td><td>8 of 15</td><td>0.83</td></tr>
@@ -1513,14 +1615,20 @@ rcv engine predict …                    # the prediction engine itself (rnafol
 
   <h3>What the comparison shows</h3>
   <ul>
-    <li><b>RCV is as accurate as AlphaFold&nbsp;3 on CASP16.</b> The mean TM-score of its first model is 0.501
+    <li><b>RCV is as accurate as AlphaFold&nbsp;3 on CASP16.</b> The mean TM-score of its first model is 0.504
         (AlphaFold&nbsp;3 0.480), of the best of five 0.530 (0.501); the overall fold is right on 9 of the 15
         targets (AlphaFold&nbsp;3: 8), and RCV&rsquo;s first model is the better one on 8 of 15. RCV 0.7.2, without
         templates, had 0.25 and none.</li>
     <li><b>Where a related structure is known (9 targets), RCV&rsquo;s models follow it closely:</b> mean 0.65
         (AlphaFold&nbsp;3 0.60), for example the ZTP riboswitch R1263 0.93 (AlphaFold&nbsp;3 0.66), the CVB3
-        cloverleaf R1211 0.67 (0.43) and the pre-tRNA R1221s3 0.63 (0.58).</li>
-    <li><b>New in 0.7.7, templates in another order and remote relatives.</b> No CASP16 target has such a
+        cloverleaf R1211 0.67 (0.43) and the pre-tRNA R1221s3 0.64 (0.58).</li>
+    <li><b>New in 0.7.8, large RNAs follow their template.</b> Three faults in models built on a template were
+        fixed (<a href="#releases">Release Notes</a>). They act in RNAs above about 150&nbsp;nt, and the CASP16
+        RNAs are small, so CASP16 is the check that nothing else changed: model&nbsp;1 0.501 &rarr; 0.504, the
+        six targets without a template give the same models, and none of the nine with a template is worse.
+        The gain is measured on larger RNAs: 16 library RNAs of 150&ndash;210&nbsp;nt, 0.65 &rarr; 0.72 (95%
+        interval of the gain +0.03 to +0.14), and the <a href="#nucleo">Nucleo evaluation set</a>.</li>
+    <li><b>Since 0.7.7, templates in another order and remote relatives.</b> No CASP16 target has such a
         template, so CASP16 is the check that nothing else changed: model&nbsp;1 0.501 as in 0.7.6, best of five
         0.527 &rarr; 0.530. The gain is measured where the rules apply: 13 library RNAs permuted in silico,
         model&nbsp;1 0.38 &rarr; 0.68 (95% interval of the gain +0.22 to +0.37); the 25 library RNAs whose
@@ -1555,17 +1663,21 @@ rcv engine predict …                    # the prediction engine itself (rnafol
   measured error of 0.005&ndash;0.05. RCV used only templates released before 27 April 2026, the start of the
   CASP17 season. The other 21 targets will be scored when CASP releases the structures.</p>
   <table>
-    <thead><tr><th>Mean TM-score, model&nbsp;1</th><th>RCV 0.7.7</th><th>RCV 0.7.6</th><th>Median CASP17 group</th><th>Nucleo (Das lab, first in CASP17)</th></tr></thead>
+    <thead><tr><th>Mean TM-score, model&nbsp;1</th><th>RCV 0.7.8</th><th>RCV 0.7.7</th><th>RCV 0.7.6</th><th>Median CASP17 group</th><th>Nucleo (Das lab, first in CASP17)</th></tr></thead>
     <tbody>
-      <tr><td>5 targets with a PDB entry: four designed RNAs without a template, one ribozyme</td><td><b>0.23</b></td><td>0.23</td><td>0.33</td><td>0.39</td></tr>
-      <tr><td>8 targets with a stand-in reference, all with a template</td><td><b>0.78</b></td><td>0.69</td><td>0.77</td><td>0.91</td></tr>
+      <tr><td>5 targets with a PDB entry: four designed RNAs without a template, one ribozyme</td><td><b>0.23</b></td><td>0.23</td><td>0.23</td><td>0.33</td><td>0.39</td></tr>
+      <tr><td>8 targets with a stand-in reference, seven of them with a template</td><td><b>0.78</b></td><td>0.78</td><td>0.69</td><td>0.77</td><td>0.91</td></tr>
     </tbody>
   </table>
   <ul>
     <li><b>With a template RCV is at the level of the median CASP17 group</b>, and 0.14 behind Nucleo, the
         deep-learning method of the Das lab that came first.</li>
     <li><b>Without a template RCV is behind:</b> 0.23 against 0.33 for the median group on the designed RNAs.
-        Nothing in 0.7.7 changed this.</li>
+        Nothing in 0.7.7 or 0.7.8 changed this.</li>
+    <li><b>0.7.8 leaves CASP17 as it was.</b> Its three fixes of template models were found elsewhere, and
+        CASP17 was not looked at for them. The 15 targets with a template were run again: 0.779 against 0.776 on
+        the eight with a stand-in, none lower by more than 0.01, and the four <i>Tetrahymena</i> ribozymes of
+        389&ndash;394&nbsp;nt, which 0.7.7 already modelled at 0.94&ndash;0.96, each 0.001&ndash;0.004 higher.</li>
     <li><b>Three targets improved in 0.7.7:</b> the permuted group&nbsp;I intron R2429 (0.44 &rarr; 0.80), the
         <i>Tetrahymena</i> ribozyme mutant R2351 (0.74 &rarr; 0.94) and the glycine riboswitch R2318
         (0.54 &rarr; 0.64). R2429 and R2318 are the targets on which the two new rules were found, so their gain
@@ -1576,32 +1688,107 @@ rcv engine predict …                    # the prediction engine itself (rnafol
   leading CASP17 methods did and what RCV took from it:
   <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/CASP17.md">docs/CASP17.md</a>.</p>
 
+  <h3 id="nucleo">Nucleo (2026): RCV next to the method that came first in CASP17</h3>
+  <p><a href="https://github.com/RNA-Structure-AI-HHMI/nucleo">Nucleo</a>, the deep-learning method of the Das
+  lab that came first in the RNA category of CASP17, became public in December 2026. Its paper evaluates it on
+  RNA structures that were released after its training data ended. For 21 of them, each a single RNA chain, the
+  inputs and the experimental structures are public: a test that is blind for both programs. RCV 0.7.8
+  predicted these 21 RNAs from the sequence (5 models, <i>thorough</i> sampling, templates only from structures
+  released before the target itself, which is the rule of the Nucleo evaluation). All models were scored the way
+  the Nucleo paper scores (US-align on C1&prime; atoms); scored here, Nucleo&rsquo;s own models reproduce its
+  published numbers.</p>
+  <table>
+    <thead><tr><th>Method</th><th>What it reads and runs on</th><th>Mean TM-score, model&nbsp;1 (21&nbsp;RNAs)</th><th>Natural RNAs (13)</th><th>Designed and selected RNAs (8)</th><th>Overall fold right (TM&nbsp;&ge;&nbsp;0.45)</th></tr></thead>
+    <tbody>
+      <tr><td><b>RCV 0.7.8</b> <span class="muted">(physics + templates, no deep learning)</span></td><td>the sequence; laptop CPU, 3.6&nbsp;minutes per RNA (median)</td><td><b>0.47</b></td><td><b>0.53</b></td><td><b>0.38</b></td><td>12 of 21</td></tr>
+      <tr><td>RCV 0.7.7</td><td>the same</td><td>0.39</td><td>0.42</td><td>0.35</td><td>9 of 21</td></tr>
+      <tr><td>Nucleo, as published</td><td>the sequence, an alignment of related sequences, templates; GPU; the best 5 of 75 structures</td><td>0.60</td><td>0.68</td><td>0.47</td><td>17 of 21</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Nucleo is ahead:</b> 0.60 against 0.47 on average, the overall fold right for 17 RNAs against 12.</li>
+    <li><b>Where RCV finds a template the two are close.</b> On those 12 RNAs RCV has 0.63 and Nucleo 0.70, and
+        RCV is the more accurate one on three: the two GOLLD RNAs of 378 and 476&nbsp;nt (0.84 and 0.68 against
+        0.73 and 0.65) and an RNA scaffold (0.63 against 0.51). Nucleo is far ahead where the template is only a
+        distant relative (two RNAs, 0.92 against 0.60 and 0.59): it reads the whole family from the alignment.</li>
+    <li><b>Where RCV finds no template it is not competitive:</b> 0.25 against 0.47 on the other 9 RNAs. One
+        of them, a pre-tRNA with a group&nbsp;I intron, has solved relatives that only the covariance models of
+        Rfam align: with Infernal installed and <code>--family infernal</code> it goes from 0.15 to 0.43, and
+        the mean of the 21 RNAs from 0.47 to 0.49.</li>
+    <li><b>The comparison made RCV better.</b> It exposed three faults in models built on a template, all in
+        large RNAs, which 0.7.8 fixes, and it led RCV to ask the RNA family where its search finds no template
+        (<a href="#releases">Release Notes</a>). The mean rose from 0.39 to 0.47, through five RNAs
+        (0.18&nbsp;&rarr;&nbsp;0.59, 0.12&nbsp;&rarr;&nbsp;0.68, 0.46&nbsp;&rarr;&nbsp;0.63,
+        0.47&nbsp;&rarr;&nbsp;0.60 and, through its family, 0.20&nbsp;&rarr;&nbsp;0.51). The faults and the
+        family step were worked out on these RNAs, so this gain is not a blind result. The independent
+        measures: on 16 other RNAs of 150&ndash;210&nbsp;nt with a known structure, each predicted from
+        structures released before it, the fixes raised the mean from 0.65 to 0.72; and four RNAs without a
+        template that get one through their family went from 0.25 to 0.52.</li>
+    <li><b>The inputs differ.</b> Nucleo&rsquo;s published numbers use an alignment of related sequences that
+        is made by searching large sequence databases, and a GPU. It also runs on a laptop CPU (3 to
+        9&nbsp;minutes for one seed up to 165&nbsp;nt); from the sequence alone it then scores 0.43 on the 14 RNAs
+        up to 198&nbsp;nt, against 0.51 with its alignment and 0.40 for RCV.</li>
+  </ul>
+  <details>
+    <summary>TM-score of model 1 on every target</summary>
+  <table>
+    <thead><tr><th>PDB</th><th>RNA</th><th>nt</th><th>RCV 0.7.8</th><th>Template (PDB)</th><th>RCV 0.7.7</th><th>Nucleo, published</th><th>Nucleo on this laptop, with its alignment</th><th>Nucleo on this laptop, sequence alone</th></tr></thead>
+    <tbody>
+      <tr><td>9M6C</td><td>xanthine aptamer</td><td>32</td><td><b>0.65</b></td><td>9M6E_B</td><td>0.65</td><td>0.65</td><td>0.53</td><td>0.40</td></tr>
+      <tr><td>9M6D</td><td>xanthine aptamer, long P1</td><td>42</td><td><b>0.50</b></td><td>&ndash;</td><td>0.50</td><td>0.55</td><td>0.58</td><td>0.58</td></tr>
+      <tr><td>9G4R</td><td>DUF2693-FD motif</td><td>47</td><td><b>0.31</b></td><td>&ndash;</td><td>0.31</td><td>0.53</td><td>0.53</td><td>0.62</td></tr>
+      <tr><td>9G4Q</td><td>salivarius-1 motif</td><td>52</td><td><b>0.21</b></td><td>&ndash;</td><td>0.21</td><td>0.53</td><td>0.51</td><td>0.25</td></tr>
+      <tr><td>9CFN</td><td>tlaRNA xrRNA</td><td>59</td><td><b>0.24</b></td><td>&ndash;</td><td>0.24</td><td>0.40</td><td>0.43</td><td>0.41</td></tr>
+      <tr><td>9HRD</td><td>GTP aptamer class V</td><td>68</td><td><b>0.30</b></td><td>&ndash;</td><td>0.30</td><td>0.46</td><td>0.42</td><td>0.38</td></tr>
+      <tr><td>9EBP</td><td>yjdF riboswitch</td><td>81</td><td><b>0.51</b></td><td>8UIW_N, through the family</td><td>0.20</td><td>0.53</td><td>0.56</td><td>0.54</td></tr>
+      <tr><td>11EH</td><td>Struct2SeQ design</td><td>100</td><td><b>0.18</b></td><td>&ndash;</td><td>0.18</td><td>0.24</td><td>0.25</td><td>0.25</td></tr>
+      <tr><td>10ZU</td><td>MPNN-fixbb design</td><td>100</td><td><b>0.17</b></td><td>&ndash;</td><td>0.17</td><td>0.41</td><td>0.41</td><td>0.39</td></tr>
+      <tr><td>10ZT</td><td>gRNAde design</td><td>100</td><td><b>0.21</b></td><td>&ndash;</td><td>0.21</td><td>0.46</td><td>0.51</td><td>0.52</td></tr>
+      <tr><td>9E9Q</td><td>SARS-CoV-2 SL5</td><td>101</td><td><b>0.55</b></td><td>8UYS_A</td><td>0.55</td><td>0.59</td><td>0.59</td><td>0.56</td></tr>
+      <tr><td>9NAM</td><td>RNA scaffold with Mango</td><td>129</td><td><b>0.63</b></td><td>9DID_B</td><td>0.46</td><td>0.51</td><td>0.53</td><td>0.48</td></tr>
+      <tr><td>9E75</td><td>raiA RNA, M. pumilum</td><td>165</td><td><b>0.77</b></td><td>9ELY_A</td><td>0.76</td><td>0.82</td><td>0.82</td><td>0.27</td></tr>
+      <tr><td>37SO</td><td>tC19Z polymerase ribozyme</td><td>198</td><td><b>0.36</b></td><td>8T2P_B</td><td>0.35</td><td>0.44</td><td>0.46</td><td>0.37</td></tr>
+      <tr><td>9K9J</td><td>Anabaena group I intron</td><td>251</td><td><b>0.68</b></td><td>9X6B_B</td><td>0.69</td><td>0.84</td><td>0.85</td><td>&ndash;</td></tr>
+      <tr><td>9E74</td><td>raiA RNA, Nocardioides</td><td>255</td><td><b>0.60</b></td><td>9G7C_A</td><td>0.47</td><td>0.92</td><td>0.92</td><td>&ndash;</td></tr>
+      <tr><td>9KGG</td><td>T4 td intron</td><td>267</td><td><b>0.59</b></td><td>2RKJ_C</td><td>0.18</td><td>0.92</td><td>0.91</td><td>&ndash;</td></tr>
+      <tr><td>9G4J</td><td>O. iheyensis intron D1-3</td><td>334</td><td><b>0.77</b></td><td>3IGI_A</td><td>0.75</td><td>0.80</td><td>0.81</td><td>&ndash;</td></tr>
+      <tr><td>9K9G</td><td>Anabaena pre-tRNA-Leu</td><td>334</td><td><b>0.15</b></td><td>&ndash;</td><td>0.15</td><td>0.60</td><td>0.62</td><td>&ndash;</td></tr>
+      <tr><td>9LEC</td><td>GOLLD RNA</td><td>378</td><td><b>0.84</b></td><td>9L0R_G</td><td>0.82</td><td>0.73</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td>9LEL</td><td>GOLLD RNA with tRNA-Ser</td><td>476</td><td><b>0.68</b></td><td>9L0R_G</td><td>0.12</td><td>0.65</td><td>&ndash;</td><td>&ndash;</td></tr>
+    </tbody>
+  </table>
+  </details>
+  <p class="muted">Per-target results and the scripts:
+  <a href="https://github.com/PrinceWang2018/RCV/tree/master/benchmark/nucleo_eval">benchmark/nucleo_eval</a>.
+  Nucleo on a computer without a GPU, what could be learnt from it and what RCV 0.7.8 takes from it:
+  <a href="https://github.com/PrinceWang2018/RCV/blob/master/docs/NUCLEO.md">docs/NUCLEO.md</a>.</p>
+
   <h3>Size, speed and RNAs that move</h3>
   <figure>
-    <img src="images/rcv_comparison.svg" width="1240" height="1010" alt="RCV next to deep-learning RNA structure predictors: download size, time per RNA on a laptop CPU, coverage of RNAs solved in several conformations, and features for RNAs that move" loading="lazy" style="border:0">
+    <img src="images/rcv_comparison.svg" width="1240" height="1080" alt="RCV next to deep-learning RNA structure predictors, Nucleo and AlphaFold 3 among them: download size, time per RNA on a laptop CPU, coverage of RNAs solved in several conformations, and features for RNAs that move" loading="lazy" style="border:0">
     <figcaption>(a) Download and disk space: RCV&rsquo;s complete installer next to the model weights and sequence
-    databases of AlphaFold&nbsp;3, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (log scale). (b) Time per CASP16 RNA
-    on a laptop CPU, with 16 cores (0.7.5) and 4 cores (measured with 0.7.4, which has the same run time). (c) CASP16 RNAs solved in several conformations: how well the five
+    databases of AlphaFold&nbsp;3, Nucleo, RoseTTAFold2NA, RhoFold+ and trRosettaRNA2 (log scale). (b) Time per CASP16 RNA
+    on a laptop CPU, with 15 of its 16 cores (0.7.8) and with 4 cores (measured with 0.7.4). (c) CASP16 RNAs solved in several conformations: how well the five
     models of each method cover them. (d) What each tool provides for an RNA that moves.</figcaption>
   </figure>
 
   <details>
     <summary>TM-score of model 1 on every target</summary>
   <table>
-    <thead><tr><th>Target</th><th>RNA</th><th>nt</th><th>RCV 0.7.5</th><th>Template (PDB)</th><th>AlphaFold&nbsp;3</th><th>trRosettaRNA</th><th>Vfold</th><th>GuangzhouRNA</th><th>CASP16 median</th></tr></thead>
+    <thead><tr><th>Target</th><th>RNA</th><th>nt</th><th>RCV 0.7.8</th><th>Template (PDB)</th><th>AlphaFold&nbsp;3</th><th>trRosettaRNA</th><th>Vfold</th><th>GuangzhouRNA</th><th>CASP16 median</th></tr></thead>
     <tbody>
-      <tr><td>R1203</td><td>HIV-1 RRE stem-loop II</td><td>134</td><td><b>0.48</b></td><td>7LYF_A + 1I9F_A</td><td>0.59</td><td>0.50</td><td>0.46</td><td>0.52</td><td>0.52</td></tr>
+      <tr><td>R1203</td><td>HIV-1 RRE stem-loop II</td><td>134</td><td><b>0.49</b></td><td>7LYF_A + 1I9F_A</td><td>0.59</td><td>0.50</td><td>0.46</td><td>0.52</td><td>0.52</td></tr>
       <tr><td>R1205</td><td>xrRNA</td><td>59</td><td><b>0.28</b></td><td>&ndash;</td><td>0.34</td><td>0.28</td><td>0.33</td><td>0.23</td><td>0.29</td></tr>
       <tr><td>R1209</td><td>HIV-1 RRE stem-loop II (Fab complex)</td><td>72</td><td><b>0.34</b></td><td>&ndash;</td><td>0.26</td><td>0.31</td><td>0.33</td><td>0.30</td><td>0.27</td></tr>
       <tr><td>R1211</td><td>CVB3 cloverleaf</td><td>90</td><td><b>0.67</b></td><td>8DP3_R</td><td>0.43</td><td>0.63</td><td>0.61</td><td>0.52</td><td>0.42</td></tr>
       <tr><td>R1212</td><td>Fanzor2 &omega;RNA</td><td>247</td><td><b>0.24</b></td><td>&ndash;</td><td>0.23</td><td>0.23</td><td>0.25</td><td>0.30</td><td>0.23</td></tr>
-      <tr><td>R1221s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.58</td><td>0.61</td><td>0.65</td><td>0.64</td><td>0.57</td></tr>
-      <tr><td>R1224s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.63</b></td><td>7UO1_C</td><td>0.59</td><td>0.60</td><td>0.60</td><td>0.64</td><td>0.59</td></tr>
-      <tr><td>R1261</td><td>ZTP riboswitch</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.64</td><td>0.61</td><td>0.68</td><td>0.72</td><td>0.61</td></tr>
-      <tr><td>R1262</td><td>ZTP riboswitch + AICA</td><td>89</td><td><b>0.61</b></td><td>5BTP_B</td><td>0.65</td><td>0.60</td><td>0.67</td><td>0.69</td><td>0.62</td></tr>
+      <tr><td>R1221s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.64</b></td><td>7UO1_C</td><td>0.58</td><td>0.61</td><td>0.65</td><td>0.64</td><td>0.57</td></tr>
+      <tr><td>R1224s3</td><td>RNase P substrate (pre-tRNA)</td><td>86</td><td><b>0.64</b></td><td>7UO1_C</td><td>0.59</td><td>0.60</td><td>0.60</td><td>0.64</td><td>0.59</td></tr>
+      <tr><td>R1261</td><td>ZTP riboswitch</td><td>89</td><td><b>0.63</b></td><td>5BTP_B</td><td>0.64</td><td>0.61</td><td>0.68</td><td>0.72</td><td>0.61</td></tr>
+      <tr><td>R1262</td><td>ZTP riboswitch + AICA</td><td>89</td><td><b>0.62</b></td><td>5BTP_B</td><td>0.65</td><td>0.60</td><td>0.67</td><td>0.69</td><td>0.62</td></tr>
       <tr><td>R1263</td><td>ZTP riboswitch (64 nt)</td><td>64</td><td><b>0.93</b></td><td>4XWF_A</td><td>0.66</td><td>0.80</td><td>0.93</td><td>0.93</td><td>0.60</td></tr>
       <tr><td>R1264</td><td>ZTP riboswitch (64 nt) + ligand</td><td>64</td><td><b>0.79</b></td><td>4XWF_A</td><td>0.63</td><td>0.72</td><td>0.79</td><td>0.79</td><td>0.59</td></tr>
-      <tr><td>R1271</td><td>tRNA (RECC complex)</td><td>77</td><td><b>0.39</b></td><td>7LJ3_B</td><td>0.61</td><td>0.63</td><td>0.64</td><td>0.62</td><td>0.62</td></tr>
+      <tr><td>R1271</td><td>tRNA (RECC complex)</td><td>77</td><td><b>0.48</b></td><td>7LJ3_B</td><td>0.61</td><td>0.63</td><td>0.64</td><td>0.62</td><td>0.62</td></tr>
       <tr><td>R1288</td><td>SAMURI ribozyme</td><td>58</td><td><b>0.28</b></td><td>&ndash;</td><td>0.25</td><td>0.25</td><td>0.26</td><td>0.23</td><td>0.26</td></tr>
       <tr><td>R1293</td><td>translation enhancer motif</td><td>82</td><td><b>0.23</b></td><td>&ndash;</td><td>0.37</td><td>0.31</td><td>0.47</td><td>0.43</td><td>0.28</td></tr>
       <tr><td>R1296</td><td>HIV-1 RRE stem-loop II (G34U mutant)</td><td>72</td><td><b>0.31</b></td><td>&ndash;</td><td>0.35</td><td>0.31</td><td>0.33</td><td>0.32</td><td>0.32</td></tr>
@@ -1699,6 +1886,90 @@ def compute(sequence, residues):
 <!-- ============================== RELEASE NOTES ============================== -->
 <section id="releases" class="page">
   <h2>Release Notes</h2>
+
+  <h3>RCV 0.7.8 &mdash; 13 December 2026</h3>
+  <p>RCV holds what a docking program is not given: several conformations of one RNA with the secondary structure
+  of each one annotated. This version is built on the consequence &mdash; an RNA is not one rigid body &mdash;
+  with RNA&ndash;protein docking that treats helices and loops differently, and a reliability index that reports
+  the two apart. RCV was also compared with Nucleo, the method that came first in CASP17, and the comparison
+  made the prediction of large RNAs from a template more accurate.</p>
+  <h4>New</h4>
+  <ul>
+    <li><b>RNA&ndash;protein docking</b> <i>(experimental)</i>: <i>Tools &rsaquo; RNA&ndash;protein
+        docking&hellip;</i> places a protein you supply against the conformations of your RNA. The helices stay
+        rigid; the loops and free ends may be pressed into during the search and are then re-sampled in torsion
+        space against the bound protein, with the helices held fixed. The result says which conformation the
+        protein binds and how the prediction ranked it, gives the usual interface numbers
+        <b>split between the helical and the single-stranded part</b>, draws the footprint over the sequence with
+        a <b>mapping score</b> against a motif you expect, and reports what the complex does to the stability and
+        the reliability of the RNA. <a href="#t-rnpdock">Learn more</a>.</li>
+    <li><b>Measured on splicing factors.</b> Fifteen complexes of splicing factors with the intron elements they
+        read (U1A, U2B&Prime;, U1-70K, Nova-2, Sex-lethal, U2AF65, HuD, SF1, PTBP1, SRSF1, SRSF2, hnRNP&nbsp;A1,
+        hnRNP&nbsp;C, TDP-43, MBNL1), scored as the docking field scores (fnat, interface and ligand RMSD, DockQ).
+        With both molecules from the experimental complex the answer is acceptable or better at rank&nbsp;1 for
+        <b>11 of 15</b>, and essentially the experimental complex for 10 of them; with the stem/loop treatment
+        switched off, 7 of 15 (on U1A and U1 snRNA stem-loop&nbsp;II, DockQ 0.92 against 0.03). Almost all of
+        that gain is the soft core during the search; re-sampling the loops afterwards adds one target.</li>
+    <li><b>And measured again with the RNA predicted from its sequence</b>, which is what a user has: 3 of 15 at
+        rank&nbsp;1. The benchmark says why rather than guessing — a <i>ceiling</i> per target, the score a
+        perfect pose on that predicted RNA could reach, has a median of 0.55, so the RNA and not the docking is
+        usually the limit. The footprint survives it: it lands on the experimental interface with a median F1 of
+        0.97, 0.8 or better for 12 of 15.</li>
+    <li><b>Reliability of helices and loops, apart.</b> <i>Details &rsaquo; Reliability</i> splits the
+        per-nucleotide index into the part a prediction gets right and the part it does not, with a row per region
+        and the weakest stretches named. On the benchmark the helices of a model are about twice as accurate as
+        its loops (true lDDT 0.56&ndash;0.63 against 0.30&ndash;0.32), so one mean over a whole RNA hides what
+        matters.</li>
+    <li><b>Large RNAs follow their template</b> (prediction engine 2.7.0). Comparing RCV with Nucleo exposed
+        three faults in models built on a related experimental structure, all in RNAs above about 150
+        nucleotides. A model was thrown away when a single loop could not be closed exactly; of the template
+        models of such RNAs most were lost, and some RNAs lost all of them. The last steps of a model moved its
+        loops and chain ends away from the template, by 10 to 30&nbsp;&Aring;. And when a template covers only
+        part of an RNA, two parts of it could be left connected only through helices that have no template,
+        which were then bent onto each other: a 476-nucleotide RNA kept one template model in 28 attempts,
+        and keeps 19 now. All three are fixed. On 16 RNAs of 150&ndash;210&nbsp;nt with a known structure, each
+        predicted from structures released before it, the mean TM-score of the first model rose from 0.65 to
+        0.72. Small RNAs were hardly affected (CASP16: 0.501 before, 0.504 now).</li>
+    <li><b>RCV next to Nucleo</b>, the deep-learning method of the Das lab that came first in the RNA category of
+        CASP17 and became public this month: 21 RNAs that neither program had seen. Nucleo is ahead, 0.60
+        against 0.47 (RCV 0.7.7: 0.39); where RCV finds a template the two are close (0.63 against 0.70), and
+        RCV is the more accurate one on the two largest RNAs. <a href="#nucleo">Benchmark</a>.</li>
+    <li><b>A model from another program as a template</b> <i>(command line)</i>:
+        <code>rnafold3d predict --template-model model.cif</code> takes a Nucleo or AlphaFold&nbsp;3 prediction, a
+        homology model or an earlier run as RCV takes a template from its library. The first conformation then
+        has the fold of that model, rebuilt with exact bond geometry and checked like every RCV model, and the
+        ensemble keeps the alternatives. Measured with the models Nucleo makes on a laptop CPU for 19 RNAs: the
+        first model of RCV is as accurate as the Nucleo model it was given (0.59; RCV by itself 0.44), and
+        all 80 models checked pass the all-atom validation, where 1 of 80 Nucleo models does as written.</li>
+    <li><b>The RNA family as a source of templates</b> (prediction engine 2.7.0). Two members of an RNA family
+        can share a fold while a third of their nucleotides differ, and the template search then finds nothing.
+        RCV now carries profiles of the 172 Rfam families that have a solved member. When the search finds no
+        template, the family of your RNA is looked up (0.1&nbsp;s, nothing to install), and a solved member that
+        covers at least 60% of the sequence becomes the template. On library RNAs searched as on the day before
+        their release, four of the 255 without a template got one, and their first model went from 0.25 to 0.52
+        (TM-score); no other prediction changed. The yjdF riboswitch of the Nucleo evaluation set went from
+        0.20 to 0.51. With Infernal installed, <code>rnafold3d predict --family infernal</code> uses the
+        covariance models of Rfam instead <i>(command line)</i>. They align more surely, also beside a remote
+        template and for relatives that cover less of the RNA: a 334-nucleotide pre-tRNA with a group&nbsp;I
+        intron went from 0.15 to 0.43.</li>
+  </ul>
+  <h4>Changed</h4>
+  <ul>
+    <li><b>The reliability index is on the 0&ndash;100 scale of pLDDT</b>, in the four colours of the AlphaFold
+        convention, from whichever source produced it: a structure from AlphaFold&nbsp;3 carries its own
+        per-nucleotide pLDDT, anything else is scored by the RCV confidence model. No recalibration was applied,
+        and that is a measurement: on held-out models the index is already nearly unbiased, and a calibration
+        fitted on the development split made it worse. It stays optimistic in one place and the guide says so
+        &mdash; an experimental structure scores about 86 rather than 100.</li>
+  </ul>
+  <h4>Fixed</h4>
+  <ul>
+    <li><b>A tab name in the right panel was cut off</b> when the tabs did not fit the panel (visible in the
+        screenshot on this site's front page, where a plugin tab read &ldquo;Dista&hellip;&rdquo;). Tabs that do
+        not fit now wrap onto a second row, so every name is readable at any panel width and in any language.</li>
+  </ul>
+  <p class="muted">The prediction engine is rnafold3d 2.7.0. A prediction for which no template is found, by the
+  search or through the RNA family, gives the same models as 0.7.7.</p>
 
   <h3>RCV 0.7.7 &mdash; 5 December 2026</h3>
   <p>What the CASP17 results showed about templates, taken into the prediction; structure files that open with a
@@ -1969,13 +2240,16 @@ def compute(sequence, residues):
 <!-- ============================== STATISTICS ============================== -->
 <section id="statistics" class="page">
   <h2>Statistics</h2>
-  <p>Usage of this website and downloads of RCV. The numbers are updated once a day.</p>
+  <p>Usage of this website and downloads of RCV. The numbers are updated once a day; the likes are counted as
+  they come.</p>
 
   <!-- The number of downloads is not shown at present. To show it again: remove "hidden" from the Downloads tile
-       (and give the row the class "five"), from the span in the footer and from #st-release-block below, and let
-       scripts/update_stats.py publish the counts (STATS_PUBLIC_DOWNLOADS=1 in the workflow). -->
-  <div class="stat-row">
+       (and give the row the class "six" instead of "five"), from the span in the footer and from #st-release-block
+       below, and let scripts/update_stats.py publish the counts (STATS_PUBLIC_DOWNLOADS=1 in the workflow).
+       Likes: the clicks on the thumbs-up button of the home page, read from /api/likes when the page opens. -->
+  <div class="stat-row five">
     <div><b data-stat="visits">&ndash;</b><span>Website visitors</span></div>
+    <div><b data-stat="likes">&ndash;</b><span>Likes</span></div>
     <div><b data-stat="requests">&ndash;</b><span>Requests</span></div>
     <div><b data-stat="countries">&ndash;</b><span>Countries and regions</span></div>
     <div hidden><b data-stat="downloads">&ndash;</b><span>Downloads</span></div>
@@ -2029,7 +2303,8 @@ def compute(sequence, residues):
     and no addresses are stored. The shares by platform are those of the installer downloads from the GitHub
     releases and of the downloads of the source code from <a href="https://zenodo.org/records/24862270">Zenodo</a>
     (all versions; Zenodo leaves out robots and repeated clicks). Copies of the source code from GitHub are not
-    counted.
+    counted. Likes are the clicks on the thumbs-up button of the <a href="#home">home page</a>, counted as they
+    come: a visitor may click as often as they like, and only the number is kept.
   </p>
 </section>
 
@@ -2065,9 +2340,11 @@ def compute(sequence, residues):
   when you ask it to fetch an entry from the PDB.</p></div>
 
   <h3 id="q-accuracy">How accurate are the predictions?</h3>
-  <div class="answer"><p>On the 15 single-chain RNA targets of the CASP16 blind test, the first model of RCV 0.7.7
+  <div class="answer"><p>On the 15 single-chain RNA targets of the CASP16 blind test, the first model of RCV 0.7.8
   has a mean TM-score of 0.50; AlphaFold 3 has 0.48, the trRosettaRNA server 0.49, and the expert groups Vfold and
-  GuangzhouRNA 0.53. All were scored the same way, with US-align. Without a related experimental structure,
+  GuangzhouRNA 0.53. All were scored the same way, with US-align. On 21 newer RNAs that were also blind for
+  Nucleo, the deep-learning method that came first in CASP17, RCV has 0.47 and Nucleo 0.60; where RCV finds a
+  related experimental structure the two are close (0.63 and 0.70). Without a related experimental structure,
   accuracy is good for hairpins and small motifs and limited for large multi-branched RNAs.
   <span class="see"><a href="#benchmark">Benchmark</a></span></p></div>
 
@@ -2194,13 +2471,13 @@ def compute(sequence, residues):
   <h3 id="cite">How to cite</h3>
   <p><a href="https://zenodo.org/records/24862270"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.24862270" style="vertical-align:middle"></a></p>
   <p>If you use RCV in your work, please cite:</p>
-  <pre><code>Wang Z. RCV: RNA Conformation Viewer, version 0.7.7 (2026). Zenodo.
+  <pre><code>Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo.
 https://zenodo.org/records/24862270</code></pre>
   <p>
     <a class="btn" href="cite/RCV.bib" download="RCV.bib">Download citation (BibTeX)</a>&nbsp;
     <a class="btn secondary" href="cite/RCV.ris" download="RCV.ris">RIS (EndNote, Zotero, Mendeley)</a>
   </p>
-  <p class="muted">This is the Zenodo record of version 0.7.7 (DOI 10.5281/zenodo.24862270). Every version has its own record; all of them are listed there under <i>Versions</i>.</p>
+  <p class="muted">This is the Zenodo record of version 0.7.7 (DOI 10.5281/zenodo.24862270); the record of 0.7.8 appears when it is released. Every version has its own record; all of them are listed there under <i>Versions</i>.</p>
   <p>Please also cite ViennaRNA when you use predictions from sequence:<br>
   Lorenz R. et al. ViennaRNA Package 2.0. <i>Algorithms for Molecular Biology</i> 6, 26 (2011).</p>
   <p class="muted">The methods text generated by RCV (<i>Export &rsaquo; Methods text</i>) includes the exact versions and parameters of each run.</p>
@@ -2520,6 +2797,96 @@ https://zenodo.org/records/24862270</code></pre>
         })
         .catch(function () { say('Sending failed (no connection). Please try again later.', 'err'); })
         .then(function () { button.disabled = false; });
+    });
+  })();
+</script>
+<script>
+  // ---- Likes: the thumbs-up button of the home page and the number in the Statistics tab (/api/likes, worker/likes.js) ----
+  (function () {
+    var btn = document.getElementById('like-btn');
+    var outs = Array.prototype.slice.call(document.querySelectorAll('#like-count, [data-stat="likes"]'));
+    if (!btn && !outs.length) return;                       // a page with neither asks the server nothing
+    var API = '/api/likes', MAX = 100;                      // MAX: what one request may add (MAX_BATCH of the Worker)
+    var known = null;                                       // the number shown; null until the server has answered
+    var pending = 0, busy = false, failures = 0, timer = null;   // clicks not sent yet, and their sending
+    var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+    function show(n) { known = n; outs.forEach(function (el) { el.textContent = fmt(n); }); }
+    // the server's number plus the clicks it has not seen; never below what is on the page already
+    function got(r) { if (r && r.ok && typeof r.count === 'number') show(Math.max(known === null ? 0 : known, r.count + pending)); }
+    fetch(API, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(got).catch(function () {});
+    if (!btn) return;
+
+    // Clicks are sent together: 0.7 s after the last one, and every 25 clicks while the clicking goes on.
+    function send() {
+      timer = null;
+      if (busy || !pending || failures > 3) return;
+      var n = Math.min(pending, MAX);
+      pending -= n; busy = true;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: n }), keepalive: true })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('refused')); })
+        .then(function (r) { failures = 0; got(r); })
+        .catch(function () { failures += 1; pending += n; })
+        .then(function () { busy = false; if (pending) plan(failures ? 4000 * failures : 250); });
+    }
+    function plan(ms) { if (timer) clearTimeout(timer); timer = setTimeout(send, ms); }
+    function leave() {                                      // the page is closed or hidden: what waits goes out now
+      if (!pending || !navigator.sendBeacon) return;
+      if (timer) { clearTimeout(timer); timer = null; }
+      while (pending > 0) {
+        var n = Math.min(pending, MAX), sent = false;
+        try { sent = navigator.sendBeacon(API, new Blob([JSON.stringify({ n: n })], { type: 'application/json' })); } catch (e) { sent = false; }
+        if (!sent) { plan(0); break; }                      // a browser that refuses: the ordinary way, while the page lasts
+        pending -= n;
+      }
+    }
+    window.addEventListener('pagehide', leave);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
+
+    // The show: the button pops, a ring spreads, dots, hearts and stars fly, "+n" rises (n: clicks in a row).
+    var fx = document.getElementById('like-fx'), count = document.getElementById('like-count'), label = document.getElementById('like-label');
+    var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var COLORS = ['#f5a623', '#ff6b8b', '#4fa3ff', '#37c98b', '#ffd54d', '#9b6bff'];
+    var streak = 0, streakTimer = null, labelTimer = null;
+    function again(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+    function gone(el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; }
+    function burst(big) {
+      if (!fx || !fx.animate || fx.childElementCount > 160) return;        // very fast clicking: the show thins out, the count does not
+      var ring = document.createElement('i'); ring.className = 'like-ring';
+      ring.addEventListener('animationend', gone(ring)); fx.appendChild(ring);
+      for (var k = 0, n = big ? 28 : 11; k < n; k++) {
+        var p = document.createElement('i'), kind = Math.random(), size = 7 + Math.random() * 8;
+        var angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * (big ? 1.95 : 1.5);      // mostly upwards
+        var far = (big ? 95 : 62) + Math.random() * (big ? 115 : 72), spin = (Math.random() - 0.5) * 560;
+        var dx = Math.cos(angle) * far, dy = Math.sin(angle) * far;
+        p.style.color = COLORS[(Math.random() * COLORS.length) | 0];
+        if (kind < 0.55) { p.className = 'like-dot'; p.style.width = p.style.height = size + 'px'; p.style.margin = (-size / 2) + 'px 0 0 ' + (-size / 2) + 'px'; }
+        else { p.className = 'like-glyph'; p.textContent = kind < 0.85 ? '\u2665' : '\u2605'; p.style.fontSize = (size + 9) + 'px'; }
+        fx.appendChild(p);
+        p.animate([
+          { transform: 'translate(0,0) scale(.3) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1) rotate(' + spin * 0.6 + 'deg)', opacity: 1, offset: 0.6 },
+          { transform: 'translate(' + dx * 1.12 + 'px,' + (dy + 28) + 'px) scale(.5) rotate(' + spin + 'deg)', opacity: 0 }
+        ], { duration: 650 + Math.random() * 520, easing: 'cubic-bezier(.16,.8,.3,1)' }).onfinish = gone(p);
+      }
+    }
+    var rising = null;
+    function plus(text) {                                   // one number at a time: a new click starts it again
+      if (!fx) return;
+      if (rising) gone(rising)();
+      var s = rising = document.createElement('span'); s.className = 'like-plus'; s.textContent = text;
+      s.addEventListener('animationend', gone(s)); fx.appendChild(s);
+    }
+    btn.addEventListener('click', function () {
+      pending += 1;
+      if (known !== null) show(known + 1);                  // at once; the server's answer follows
+      streak += 1;
+      clearTimeout(streakTimer); streakTimer = setTimeout(function () { streak = 0; }, 1500);
+      if (label) {
+        label.textContent = 'Thank you!';
+        clearTimeout(labelTimer); labelTimer = setTimeout(function () { label.textContent = 'Likes'; }, 2200);
+      }
+      if (!calm) { again(btn, 'pop'); again(count, 'bump'); burst(streak % 10 === 0); plus('+' + streak); }
+      plan(pending >= 25 ? 0 : 700);
     });
   })();
 </script>

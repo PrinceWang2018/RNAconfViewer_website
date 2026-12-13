@@ -242,3 +242,91 @@
         .then(function () { button.disabled = false; });
     });
   })();
+  // ---- Likes: the thumbs-up button of the home page and the number in the Statistics tab (/api/likes, worker/likes.js) ----
+  (function () {
+    var btn = document.getElementById('like-btn');
+    var outs = Array.prototype.slice.call(document.querySelectorAll('#like-count, [data-stat="likes"]'));
+    if (!btn && !outs.length) return;                       // a page with neither asks the server nothing
+    var API = '/api/likes', MAX = 100;                      // MAX: what one request may add (MAX_BATCH of the Worker)
+    var known = null;                                       // the number shown; null until the server has answered
+    var pending = 0, busy = false, failures = 0, timer = null;   // clicks not sent yet, and their sending
+    var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+    function show(n) { known = n; outs.forEach(function (el) { el.textContent = fmt(n); }); }
+    // the server's number plus the clicks it has not seen; never below what is on the page already
+    function got(r) { if (r && r.ok && typeof r.count === 'number') show(Math.max(known === null ? 0 : known, r.count + pending)); }
+    fetch(API, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(got).catch(function () {});
+    if (!btn) return;
+
+    // Clicks are sent together: 0.7 s after the last one, and every 25 clicks while the clicking goes on.
+    function send() {
+      timer = null;
+      if (busy || !pending || failures > 3) return;
+      var n = Math.min(pending, MAX);
+      pending -= n; busy = true;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: n }), keepalive: true })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('refused')); })
+        .then(function (r) { failures = 0; got(r); })
+        .catch(function () { failures += 1; pending += n; })
+        .then(function () { busy = false; if (pending) plan(failures ? 4000 * failures : 250); });
+    }
+    function plan(ms) { if (timer) clearTimeout(timer); timer = setTimeout(send, ms); }
+    function leave() {                                      // the page is closed or hidden: what waits goes out now
+      if (!pending || !navigator.sendBeacon) return;
+      if (timer) { clearTimeout(timer); timer = null; }
+      while (pending > 0) {
+        var n = Math.min(pending, MAX), sent = false;
+        try { sent = navigator.sendBeacon(API, new Blob([JSON.stringify({ n: n })], { type: 'application/json' })); } catch (e) { sent = false; }
+        if (!sent) { plan(0); break; }                      // a browser that refuses: the ordinary way, while the page lasts
+        pending -= n;
+      }
+    }
+    window.addEventListener('pagehide', leave);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
+
+    // The show: the button pops, a ring spreads, dots, hearts and stars fly, "+n" rises (n: clicks in a row).
+    var fx = document.getElementById('like-fx'), count = document.getElementById('like-count'), label = document.getElementById('like-label');
+    var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var COLORS = ['#f5a623', '#ff6b8b', '#4fa3ff', '#37c98b', '#ffd54d', '#9b6bff'];
+    var streak = 0, streakTimer = null, labelTimer = null;
+    function again(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+    function gone(el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; }
+    function burst(big) {
+      if (!fx || !fx.animate || fx.childElementCount > 160) return;        // very fast clicking: the show thins out, the count does not
+      var ring = document.createElement('i'); ring.className = 'like-ring';
+      ring.addEventListener('animationend', gone(ring)); fx.appendChild(ring);
+      for (var k = 0, n = big ? 28 : 11; k < n; k++) {
+        var p = document.createElement('i'), kind = Math.random(), size = 7 + Math.random() * 8;
+        var angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * (big ? 1.95 : 1.5);      // mostly upwards
+        var far = (big ? 95 : 62) + Math.random() * (big ? 115 : 72), spin = (Math.random() - 0.5) * 560;
+        var dx = Math.cos(angle) * far, dy = Math.sin(angle) * far;
+        p.style.color = COLORS[(Math.random() * COLORS.length) | 0];
+        if (kind < 0.55) { p.className = 'like-dot'; p.style.width = p.style.height = size + 'px'; p.style.margin = (-size / 2) + 'px 0 0 ' + (-size / 2) + 'px'; }
+        else { p.className = 'like-glyph'; p.textContent = kind < 0.85 ? '\u2665' : '\u2605'; p.style.fontSize = (size + 9) + 'px'; }
+        fx.appendChild(p);
+        p.animate([
+          { transform: 'translate(0,0) scale(.3) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1) rotate(' + spin * 0.6 + 'deg)', opacity: 1, offset: 0.6 },
+          { transform: 'translate(' + dx * 1.12 + 'px,' + (dy + 28) + 'px) scale(.5) rotate(' + spin + 'deg)', opacity: 0 }
+        ], { duration: 650 + Math.random() * 520, easing: 'cubic-bezier(.16,.8,.3,1)' }).onfinish = gone(p);
+      }
+    }
+    var rising = null;
+    function plus(text) {                                   // one number at a time: a new click starts it again
+      if (!fx) return;
+      if (rising) gone(rising)();
+      var s = rising = document.createElement('span'); s.className = 'like-plus'; s.textContent = text;
+      s.addEventListener('animationend', gone(s)); fx.appendChild(s);
+    }
+    btn.addEventListener('click', function () {
+      pending += 1;
+      if (known !== null) show(known + 1);                  // at once; the server's answer follows
+      streak += 1;
+      clearTimeout(streakTimer); streakTimer = setTimeout(function () { streak = 0; }, 1500);
+      if (label) {
+        label.textContent = 'Thank you!';
+        clearTimeout(labelTimer); labelTimer = setTimeout(function () { label.textContent = 'Likes'; }, 2200);
+      }
+      if (!calm) { again(btn, 'pop'); again(count, 'bump'); burst(streak % 10 === 0); plus('+' + streak); }
+      plan(pending >= 25 ? 0 : 700);
+    });
+  })();

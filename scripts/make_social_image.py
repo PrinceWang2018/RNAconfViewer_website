@@ -69,7 +69,7 @@ def main():
     d.text((left + 106, 118), 'RNA Conformation Viewer', font=reg(24), fill=MUTED)
     y = 190
     f = bold(35)
-    for line in wrap(d, 'The RNA conformational ensemble, from sequence to figure, on your own computer', f, width):
+    for line in wrap(d, 'Conformation Switching Predicts Function', f, width):
         d.text((left, y), line, font=f, fill=TEXT)
         y += 45
     y += 14

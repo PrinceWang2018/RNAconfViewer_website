@@ -86,9 +86,26 @@ assessment.
 CASP17 (2026) published its scores on 30 November 2026 but not yet the experimental structures. On the 13
 single-chain RNA targets that can be scored today, the mean TM-score of the first model of RCV {{benchmark_version}} is
 0.23 on the 5 targets with a PDB entry (four designed RNAs without a template, one ribozyme; median CASP17
-group 0.33, Nucleo of the Das lab 0.39) and 0.78 on the 8 targets with a template, which are scored against the
-best submitted model as a stand-in (median group 0.77, Nucleo 0.91). With a template RCV is at the level of the
-median CASP17 group; without one it is behind it.
+group 0.33, Nucleo of the Das lab 0.39) and 0.78 on the 8 targets that are scored against the best submitted
+model as a stand-in, seven of which have a template (median group 0.77, Nucleo 0.91). With a template RCV is at
+the level of the median CASP17 group; without one it is behind it.
+
+Nucleo evaluation set (2026). Nucleo, the deep-learning method of the Das lab that came first in the RNA
+category of CASP17, became public in December 2026. Its paper evaluates it on RNA structures released after its
+training data ended; 21 of them are single RNA chains with public inputs and structures, a test that is blind
+for both programs. RCV used only templates released before each target and was scored as the Nucleo paper
+scores (US-align on C1' atoms).
+
+| Method | Mean TM-score, model 1 (21 RNAs) | 12 RNAs with a template for RCV | 9 RNAs without | Overall fold right (TM >= 0.45) |
+|---|---|---|---|---|
+| RCV {{benchmark_version}} (the sequence; laptop CPU, median 3.6 minutes per RNA) | 0.47 | 0.63 | 0.25 | 12 of 21 |
+| RCV 0.7.7 | 0.39 | 0.50 | 0.25 | 9 of 21 |
+| Nucleo, as published (sequence, alignment of related sequences, templates; GPU) | 0.60 | 0.70 | 0.47 | 17 of 21 |
+
+Nucleo is ahead on average. Where RCV finds a template the two are close, and RCV is the more accurate one on
+three RNAs, among them the two largest (378 and 476 nt). The gain of RCV {{benchmark_version}} over 0.7.7 comes from three
+fixes of models built on a template in large RNAs, which this comparison exposed, and from asking the RNA
+family for a template where the search finds none (one RNA of the 21).
 
 Details and per-target results: https://www.rnaconfviewer.com/benchmark
 

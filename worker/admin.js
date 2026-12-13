@@ -2,7 +2,7 @@
 //   /admin/feedback   the comments sent from the Feedback tab
 //   /admin/stats      download counts by platform, release and file, their history, and the visitor numbers
 //                     (admin/stats.json, written daily by scripts/update_stats.py; the Statistics tab shows
-//                     only the shares by platform)
+//                     only the shares by platform); the likes of the home page, per day (D1, likes.js)
 //   /admin            forwards to /admin/stats; any other /admin/ address is "not found"
 //
 // Protected by HTTP basic authentication: user "admin", password = the secret FEEDBACK_ADMIN_PASSWORD of the
@@ -10,6 +10,7 @@
 // new, delete it. ?format=csv downloads everything as a spreadsheet file.
 
 import { SCHEMA } from './feedback.js';
+import { summary as likesSummary } from './likes.js';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -54,6 +55,25 @@ function csvCell(v) { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? '"'
 const NAV = '<nav><a href="/admin/stats">Statistics</a> · <a href="/admin/feedback">Feedback</a> · <a href="/">Website</a></nav>';
 const num = (n) => Number(n || 0).toLocaleString('en-US');
 const share = (n, total) => (total ? (100 * n / total).toFixed(1) + '%' : '');
+
+// The likes of the home page (worker/likes.js): the total now, and the days of the last month. Read from the
+// database at the moment the page is opened, so unlike the numbers above it is not a day old.
+async function likesBlock(env) {
+  if (!env.FEEDBACK_DB) return '';
+  let s;
+  try { s = await likesSummary(env.FEEDBACK_DB); } catch { return '<h2>Likes</h2><p class="muted">The counter could not be read.</p>'; }
+  const today = new Date().toISOString().slice(0, 10);
+  const since = (n) => { const from = new Date(Date.now() - (n - 1) * 864e5).toISOString().slice(0, 10); return s.days.filter((d) => d.day >= from).reduce((a, d) => a + Number(d.count), 0); };
+  return `<h2>Likes (thumbs-up button of the home page)</h2><div class="tiles">
+<div><b>${num(s.total)}</b><span>all likes</span></div>
+<div><b>${num(since(1))}</b><span>today (UTC, ${esc(today)})</span></div>
+<div><b>${num(since(7))}</b><span>last 7 days</span></div>
+<div><b>${num(since(30))}</b><span>last 30 days</span></div></div>
+<table class="narrow"><thead><tr><th>Day (UTC)</th><th class="num">Likes</th></tr></thead><tbody>${
+    s.days.map((d) => `<tr><td>${esc(d.day)}</td><td class="num">${num(d.count)}</td></tr>`).join('')
+    || '<tr><td colspan="2" class="muted">No likes yet.</td></tr>'}</tbody></table>
+<p class="muted">Live from the database${s.updated ? ', last like ' + esc(String(s.updated).replace('T', ' ').slice(0, 16)) + ' UTC' : ''}. A visitor may click as often as they like.</p>`;
+}
 
 // /admin/stats: everything scripts/update_stats.py collects. admin/stats.json is a file of the site that only
 // this script hands out (all /admin/ addresses run the Worker first); before its first daily run the numbers
@@ -114,6 +134,7 @@ async function statsPage(request, env) {
 <h2>Visitors by country (all)</h2><table class="narrow"><thead><tr><th>Country / region</th><th class="num">Visitors</th><th class="num">Share</th><th class="num">Requests</th></tr></thead><tbody>${
       (v.countries || []).map((c) => `<tr><td>${esc(name(c))}</td><td class="num">${num(c.count)}</td><td class="num">${share(c.count, v.total)}</td><td class="num">${num(c.requests)}</td></tr>`).join('')}</tbody></table>`;
   }
+  body += await likesBlock(env);
   body += '<p class="muted">Visitors: Cloudflare, unique visitors per day added up, crawlers included; per country estimated from the requests. Downloads: GitHub release files and Zenodo. The Statistics tab of the website shows the visitors and only the shares of the downloads by platform.</p>';
   return page(body, 200, 'RCV statistics');
 }

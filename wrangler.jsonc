@@ -1,4 +1,5 @@
-// Cloudflare Worker of www.rnaconfviewer.com: the static site plus the feedback form (README_for_developer.md, "Feedback").
+// Cloudflare Worker of www.rnaconfviewer.com: the static site plus the feedback form and the likes of the home page
+// (README_for_developer.md, "Feedback" and "Likes").
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Must be the name of the existing Worker (Workers & Pages overview), or a second Worker is created.
@@ -10,7 +11,7 @@
     "binding": "ASSETS",
     // An address that is no file gets 404.html with status 404 (before: an empty answer).
     "not_found_handling": "404-page",
-    // Only the feedback and owner addresses run the script; every other request is a static file, as before.
+    // Only the feedback, likes and owner addresses run the script; every other request is a static file, as before.
     "run_worker_first": ["/api/*", "/admin", "/admin/*"]
   },
   "d1_databases": [

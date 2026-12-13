@@ -3,6 +3,7 @@
 // (run_worker_first in wrangler.jsonc):
 //
 //   POST /api/feedback     a comment from the Feedback tab -> D1 database FEEDBACK_DB   (feedback.js)
+//   GET, POST /api/likes   the thumbs-up button of the home page -> the same database   (likes.js)
 //   /admin/feedback        the comments, for the site owner (password)                  (admin.js)
 //   /admin/stats           download counts and visitor numbers, for the site owner      (admin.js)
 //
@@ -10,6 +11,7 @@
 // served as plain static files.
 
 import * as feedback from './feedback.js';
+import * as likes from './likes.js';
 import * as admin from './admin.js';
 
 export default {
@@ -19,6 +21,7 @@ export default {
     if (pathname === '/api/feedback') {
       return request.method === 'POST' ? feedback.onRequestPost(context) : feedback.onRequest(context);
     }
+    if (pathname === '/api/likes') return likes.onRequest(context);
     if (pathname === '/admin' || pathname.startsWith('/admin/')) return admin.onRequest(context);
     return env.ASSETS.fetch(request);
   },
