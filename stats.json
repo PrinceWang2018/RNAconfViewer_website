@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-13 17:43 UTC",
+ "updated": "2026-12-14 19:16 UTC",
  "visits": {
-  "total": 8949,
+  "total": 9193,
   "since": "2026-10-23",
-  "requests": 102434,
-  "page_views": 10026,
+  "requests": 104676,
+  "page_views": 10167,
   "monthly": [
    {
     "month": "2026-10",
@@ -16,29 +16,29 @@
    },
    {
     "month": "2026-12",
-    "count": 2416
+    "count": 2660
    }
   ],
   "countries": [
    {
     "code": "US",
-    "count": 1862,
-    "requests": 14102
+    "count": 1910,
+    "requests": 14286
    },
    {
     "code": "BE",
-    "count": 1447,
-    "requests": 14179
+    "count": 1602,
+    "requests": 15899
    },
    {
     "code": "NL",
-    "count": 1034,
-    "requests": 10486
+    "count": 1014,
+    "requests": 10512
    },
    {
     "code": "SG",
-    "count": 861,
-    "requests": 6337
+    "count": 870,
+    "requests": 6417
    },
    {
     "code": "CA",
@@ -47,33 +47,33 @@
    },
    {
     "code": "HK",
-    "count": 517,
-    "requests": 11300
+    "count": 522,
+    "requests": 11316
    },
    {
     "code": "PL",
-    "count": 364,
-    "requests": 4351
+    "count": 366,
+    "requests": 4355
    },
    {
     "code": "DE",
-    "count": 342,
-    "requests": 2773
-   },
-   {
-    "code": "CN",
-    "count": 246,
-    "requests": 1413
+    "count": 348,
+    "requests": 2807
    },
    {
     "code": "GB",
-    "count": 245,
-    "requests": 1907
+    "count": 262,
+    "requests": 1983
+   },
+   {
+    "code": "CN",
+    "count": 257,
+    "requests": 1466
    },
    {
     "code": "FR",
-    "count": 234,
-    "requests": 2524
+    "count": 237,
+    "requests": 2531
    },
    {
     "code": "TW",
@@ -83,7 +83,7 @@
    {
     "code": "KR",
     "count": 155,
-    "requests": 1334
+    "requests": 1337
    },
    {
     "code": "CH",
@@ -91,34 +91,34 @@
     "requests": 841
    },
    {
-    "code": "IN",
-    "count": 101,
-    "requests": 607
-   },
-   {
     "code": "JP",
-    "count": 100,
-    "requests": 1152
+    "count": 101,
+    "requests": 1155
    },
    {
     "code": "SE",
-    "count": 97,
-    "requests": 1038
+    "count": 100,
+    "requests": 1044
+   },
+   {
+    "code": "IN",
+    "count": 100,
+    "requests": 608
    },
    {
     "code": "FI",
     "count": 90,
-    "requests": 1042
+    "requests": 1044
    },
    {
     "code": "BR",
-    "count": 71,
-    "requests": 467
+    "count": 73,
+    "requests": 474
    },
    {
     "code": "ID",
-    "count": 70,
-    "requests": 588
+    "count": 72,
+    "requests": 592
    },
    {
     "code": "RO",
@@ -131,14 +131,14 @@
     "requests": 640
    },
    {
-    "code": "RU",
-    "count": 23,
-    "requests": 225
+    "code": "TH",
+    "count": 22,
+    "requests": 134
    },
    {
-    "code": "TH",
-    "count": 23,
-    "requests": 134
+    "code": "RU",
+    "count": 21,
+    "requests": 225
    },
    {
     "code": "LT",
@@ -158,7 +158,7 @@
    {
     "code": "CZ",
     "count": 10,
-    "requests": 36
+    "requests": 39
    },
    {
     "code": "BD",
@@ -181,6 +181,11 @@
     "requests": 34
    },
    {
+    "code": "UA",
+    "count": 4,
+    "requests": 33
+   },
+   {
     "code": "BO",
     "count": 4,
     "requests": 23
@@ -191,12 +196,12 @@
     "requests": 58
    },
    {
-    "code": "UA",
+    "code": "MA",
     "count": 3,
-    "requests": 26
+    "requests": 15
    },
    {
-    "code": "MA",
+    "code": "VN",
     "count": 3,
     "requests": 15
    },
@@ -214,11 +219,6 @@
     "code": "MY",
     "count": 2,
     "requests": 12
-   },
-   {
-    "code": "ES",
-    "count": 2,
-    "requests": 9
    },
    {
     "code": "MK",
@@ -241,12 +241,12 @@
     "requests": 12
    },
    {
-    "code": "EE",
+    "code": "ES",
     "count": 1,
     "requests": 9
    },
    {
-    "code": "VN",
+    "code": "EE",
     "count": 1,
     "requests": 9
    },
@@ -424,8 +424,8 @@
    "Linux": 40.0,
    "Windows": 23.6,
    "macOS (Apple Silicon)": 17.4,
-   "macOS (Intel)": 15.9,
-   "Source code (Zenodo)": 3.0
+   "macOS (Intel)": 16.0,
+   "Source code (Zenodo)": 2.9
   },
   "release_count": 8
  }
