@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-15 23:06 UTC",
+ "updated": "2026-12-16 14:23 UTC",
  "visits": {
-  "total": 9354,
+  "total": 9488,
   "since": "2026-10-23",
-  "requests": 105086,
-  "page_views": 10281,
+  "requests": 106634,
+  "page_views": 10369,
   "monthly": [
    {
     "month": "2026-10",
@@ -16,29 +16,29 @@
    },
    {
     "month": "2026-12",
-    "count": 2821
+    "count": 2955
    }
   ],
   "countries": [
    {
     "code": "US",
-    "count": 1995,
-    "requests": 14500
+    "count": 1990,
+    "requests": 14656
    },
    {
     "code": "BE",
-    "count": 1603,
-    "requests": 15902
+    "count": 1700,
+    "requests": 17050
    },
    {
     "code": "NL",
-    "count": 1022,
-    "requests": 10531
+    "count": 1018,
+    "requests": 10562
    },
    {
     "code": "SG",
-    "count": 880,
-    "requests": 6444
+    "count": 906,
+    "requests": 6544
    },
    {
     "code": "CA",
@@ -47,43 +47,43 @@
    },
    {
     "code": "HK",
-    "count": 529,
-    "requests": 11333
+    "count": 527,
+    "requests": 11340
    },
    {
     "code": "PL",
-    "count": 367,
+    "count": 366,
     "requests": 4357
    },
    {
     "code": "DE",
-    "count": 358,
-    "requests": 2831
+    "count": 365,
+    "requests": 2854
    },
    {
     "code": "CN",
-    "count": 270,
-    "requests": 1498
+    "count": 275,
+    "requests": 1527
    },
    {
     "code": "GB",
     "count": 262,
-    "requests": 1983
+    "requests": 1984
    },
    {
     "code": "FR",
-    "count": 239,
-    "requests": 2538
+    "count": 240,
+    "requests": 2545
    },
    {
     "code": "TW",
     "count": 171,
-    "requests": 1088
+    "requests": 1090
    },
    {
     "code": "KR",
-    "count": 157,
-    "requests": 1342
+    "count": 158,
+    "requests": 1347
    },
    {
     "code": "CH",
@@ -91,34 +91,34 @@
     "requests": 842
    },
    {
-    "code": "JP",
-    "count": 104,
-    "requests": 1161
+    "code": "SE",
+    "count": 107,
+    "requests": 1060
    },
    {
-    "code": "SE",
-    "count": 101,
-    "requests": 1047
+    "code": "JP",
+    "count": 104,
+    "requests": 1164
    },
    {
     "code": "IN",
-    "count": 100,
-    "requests": 608
+    "count": 101,
+    "requests": 610
    },
    {
     "code": "FI",
-    "count": 91,
+    "count": 90,
     "requests": 1046
    },
    {
     "code": "BR",
-    "count": 75,
-    "requests": 481
+    "count": 76,
+    "requests": 486
    },
    {
     "code": "ID",
-    "count": 73,
-    "requests": 595
+    "count": 74,
+    "requests": 599
    },
    {
     "code": "RO",
@@ -128,12 +128,12 @@
    {
     "code": "AU",
     "count": 56,
-    "requests": 640
+    "requests": 641
    },
    {
     "code": "TH",
     "count": 23,
-    "requests": 137
+    "requests": 139
    },
    {
     "code": "RU",
@@ -151,14 +151,14 @@
     "requests": 63
    },
    {
-    "code": "CZ",
+    "code": "IE",
     "count": 12,
-    "requests": 42
+    "requests": 54
    },
    {
-    "code": "IE",
-    "count": 11,
-    "requests": 51
+    "code": "CZ",
+    "count": 12,
+    "requests": 45
    },
    {
     "code": "BD",
@@ -169,11 +169,6 @@
     "code": "MX",
     "count": 5,
     "requests": 30
-   },
-   {
-    "code": "VN",
-    "count": 5,
-    "requests": 19
    },
    {
     "code": "BG",
@@ -196,14 +191,14 @@
     "requests": 23
    },
    {
+    "code": "VN",
+    "count": 4,
+    "requests": 19
+   },
+   {
     "code": "IQ",
     "count": 4,
     "requests": 14
-   },
-   {
-    "code": "AE",
-    "count": 4,
-    "requests": 13
    },
    {
     "code": "T1",
@@ -221,9 +216,19 @@
     "requests": 12
    },
    {
+    "code": "PK",
+    "count": 2,
+    "requests": 27
+   },
+   {
     "code": "IT",
     "count": 2,
     "requests": 15
+   },
+   {
+    "code": "AE",
+    "count": 2,
+    "requests": 13
    },
    {
     "code": "MY",
@@ -239,11 +244,6 @@
     "code": "JO",
     "count": 2,
     "requests": 4
-   },
-   {
-    "code": "PK",
-    "count": 1,
-    "requests": 24
    },
    {
     "code": "ZA",
@@ -426,10 +426,10 @@
  },
  "downloads": {
   "shares": {
-   "Linux": 40.0,
-   "Windows": 23.7,
-   "macOS (Apple Silicon)": 17.3,
-   "macOS (Intel)": 15.9,
+   "Linux": 39.9,
+   "Windows": 23.6,
+   "macOS (Apple Silicon)": 17.5,
+   "macOS (Intel)": 15.8,
    "Source code (Zenodo)": 3.2
   },
   "release_count": 8
