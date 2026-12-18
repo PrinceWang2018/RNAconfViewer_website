@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-17 09:51 UTC",
+ "updated": "2026-12-18 09:36 UTC",
  "visits": {
-  "total": 9601,
+  "total": 9734,
   "since": "2026-10-23",
-  "requests": 108135,
-  "page_views": 10443,
+  "requests": 108698,
+  "page_views": 10510,
   "monthly": [
    {
     "month": "2026-10",
@@ -16,29 +16,29 @@
    },
    {
     "month": "2026-12",
-    "count": 3068
+    "count": 3201
    }
   ],
   "countries": [
    {
     "code": "US",
-    "count": 2059,
-    "requests": 15856
+    "count": 2170,
+    "requests": 16293
    },
    {
     "code": "BE",
     "count": 1700,
-    "requests": 17050
+    "requests": 17051
    },
    {
     "code": "NL",
-    "count": 1026,
-    "requests": 10584
+    "count": 1028,
+    "requests": 10604
    },
    {
     "code": "SG",
-    "count": 904,
-    "requests": 6576
+    "count": 906,
+    "requests": 6588
    },
    {
     "code": "CA",
@@ -48,7 +48,12 @@
    {
     "code": "HK",
     "count": 527,
-    "requests": 11345
+    "requests": 11348
+   },
+   {
+    "code": "DE",
+    "count": 370,
+    "requests": 2895
    },
    {
     "code": "PL",
@@ -56,34 +61,29 @@
     "requests": 4361
    },
    {
-    "code": "DE",
-    "count": 365,
-    "requests": 2867
-   },
-   {
     "code": "CN",
-    "count": 276,
-    "requests": 1544
+    "count": 279,
+    "requests": 1565
    },
    {
     "code": "FR",
-    "count": 270,
+    "count": 273,
     "requests": 2689
    },
    {
     "code": "GB",
-    "count": 262,
+    "count": 263,
     "requests": 1991
    },
    {
     "code": "TW",
     "count": 172,
-    "requests": 1092
+    "requests": 1094
    },
    {
     "code": "KR",
-    "count": 158,
-    "requests": 1358
+    "count": 160,
+    "requests": 1367
    },
    {
     "code": "CH",
@@ -91,14 +91,14 @@
     "requests": 842
    },
    {
-    "code": "SE",
+    "code": "JP",
     "count": 106,
-    "requests": 1060
+    "requests": 1181
    },
    {
-    "code": "JP",
-    "count": 105,
-    "requests": 1177
+    "code": "SE",
+    "count": 106,
+    "requests": 1063
    },
    {
     "code": "IN",
@@ -112,13 +112,13 @@
    },
    {
     "code": "ID",
-    "count": 77,
-    "requests": 612
+    "count": 78,
+    "requests": 619
    },
    {
     "code": "BR",
-    "count": 76,
-    "requests": 488
+    "count": 77,
+    "requests": 493
    },
    {
     "code": "RO",
@@ -138,7 +138,7 @@
    {
     "code": "RU",
     "count": 21,
-    "requests": 225
+    "requests": 227
    },
    {
     "code": "LT",
@@ -153,7 +153,7 @@
    {
     "code": "IE",
     "count": 13,
-    "requests": 61
+    "requests": 62
    },
    {
     "code": "CZ",
@@ -218,7 +218,7 @@
    {
     "code": "PK",
     "count": 2,
-    "requests": 27
+    "requests": 30
    },
    {
     "code": "IT",
@@ -248,7 +248,7 @@
    {
     "code": "ZA",
     "count": 1,
-    "requests": 16
+    "requests": 17
    },
    {
     "code": "NO",
@@ -356,6 +356,16 @@
     "requests": 2
    },
    {
+    "code": "GT",
+    "count": 0,
+    "requests": 2
+   },
+   {
+    "code": "PH",
+    "count": 0,
+    "requests": 2
+   },
+   {
     "code": "UZ",
     "count": 0,
     "requests": 1
@@ -421,7 +431,7 @@
     "requests": 1
    }
   ],
-  "country_count": 79,
+  "country_count": 81,
   "source": "cloudflare"
  },
  "downloads": {
