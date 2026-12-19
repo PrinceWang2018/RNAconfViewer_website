@@ -17,7 +17,13 @@ documentation and issue tracker are in **[PrinceWang2018/RCV](https://github.com
 
 [SHA256 checksums](https://www.rnaconfviewer.com/download/v0.7.9/SHA256SUMS.txt) ·
 [installation guide](https://www.rnaconfviewer.com/install) ·
-[all releases](https://github.com/PrinceWang2018/RCV/releases)
+[release notes](https://www.rnaconfviewer.com/releases#v0-7-9) ·
+[all installer releases](https://github.com/PrinceWang2018/RNAconfViewer_website/releases)
+
+## Cite RCV 0.7.9
+
+Wang Z. RCV: RNA Conformation Viewer, version 0.7.9 (2026). Zenodo.
+[10.5281/zenodo.25411125](https://doi.org/10.5281/zenodo.25411125) · [BibTeX](cite/RCV.bib) · [RIS](cite/RCV.ris)
 
 ## Links
 

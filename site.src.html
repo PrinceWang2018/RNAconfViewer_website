@@ -435,7 +435,7 @@
         <a class="btn secondary" href="#cite">Cite RCV</a>
       </div>
       <p class="platforms muted">Linux &middot; Windows &middot; macOS &nbsp;|&nbsp; GPL-3.0 <span class="divider">&nbsp;|&nbsp;</span>
-        <a href="https://doi.org/10.5281/zenodo.24163503"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.24163503" style="vertical-align:middle"></a></p>
+        <a href="https://zenodo.org/records/25411125"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25411125.svg" alt="DOI: 10.5281/zenodo.25411125" style="vertical-align:middle"></a></p>
     </div>
     <figure class="hero-fig">
       <a href="images/rcv_viewer.png" title="View full size"><img src="images/rcv_viewer.png" width="1600" height="1000" alt="RCV main window showing an RNA ensemble with the sequence bar, the 2D window and the Switch tab"></a>
@@ -614,7 +614,7 @@
 
   <h3>RCV 0.7.9 <span class="muted" style="font-size:14px;font-weight:400">(December 2026)</span></h3>
   <p>Compare aligned models, predict a wild type and variant together, guide folding with SHAPE or DMS
-  and export a quality report. <a href="#releases">Release notes</a>.</p>
+  and export a quality report. <a href="#v0-7-9">Release notes</a> &middot; <a href="#cite">Cite RCV 0.7.9</a></p>
 
   <div class="dl-grid">
     <div class="dl-card">
@@ -1624,9 +1624,9 @@ conditions standard</code></pre>
           Click a row to locate the motif in 2D and 3D. Inspect candidate non-canonical contacts in sticks view.</li>
       <li>In <i>Details &rsaquo; Pockets</i>, choose a second model under <i>Compare with</i> and click
           <i>Find pockets</i>. Select a row and check which residues line the site in each model.</li>
-      <li>To compare the two TAR ensembles in 0.7.8, open <i>Details &rsaquo; Compare with another ensemble</i>,
+      <li>To compare the two TAR ensembles, open <i>Details &rsaquo; Compare with another ensemble</i>,
           choose the other TAR entry and click <i>Compare</i>. For an independent fit of a selected region,
-          use the <a href="#t-compare">0.7.9 comparison dialog</a>.</li>
+          use <a href="#t-compare">Compare conformations and quality</a>.</li>
     </ol>
     <p class="ref">Reference: user guide <a href="guide/#86-advanced-analyses-inside-the-tabs-074-075">§8.6</a>.</p>
 
@@ -2283,13 +2283,42 @@ def compute(sequence, residues):
 <section id="releases" class="page">
   <h2>Release Notes</h2>
 
-  <h3>RCV 0.7.9 &mdash; 19 December 2026</h3>
+  <h3 id="v0-7-9">RCV 0.7.9 &mdash; 19 December 2026</h3>
+  <p>RCV 0.7.9 brings prediction, comparison and experimental checks into one workflow.
+  Start with the <a href="#t-compare">worked TAR example</a> to see how two conformations with the same
+  base pairs can differ in 3D. The release includes rnafold3d 2.7.1.</p>
+  <p><a href="#download">Download RCV 0.7.9</a> &middot;
+  <a href="https://github.com/PrinceWang2018/RCV/releases/tag/v0.7.9">Source code</a> &middot;
+  <a href="https://doi.org/10.5281/zenodo.25411125">Zenodo DOI 10.5281/zenodo.25411125</a> &middot;
+  <a href="#cite">BibTeX and RIS</a></p>
+
+  <h4>Compare structures and explore switching</h4>
   <ul>
-    <li><a href="#t-compare">Compare conformations</a> side by side or superposed. Fit a selected region separately and inspect changes in base pairing and movement.</li>
-    <li><a href="#t-variant">Predict a wild type and variant</a> with shared settings, follow background jobs and save their logs.</li>
-    <li>Use <a href="#t-guided">SHAPE or DMS</a> during folding and review the profile in the viewer.</li>
-    <li>Explore the <a href="#t-landscape">2D energy landscape</a> and export <a href="#t-report">quality, confidence and experimental agreement</a> as CSV or JSON.</li>
-    <li>Press <kbd>6</kbd> for a backbone tube or double-click a nucleotide in 2D to zoom to its pair in 3D. Includes rnafold3d 2.7.1.</li>
+    <li><a href="#t-compare">View two conformations</a> side by side, superpose them or step through a
+      geometric morph. Fit a selected region separately to distinguish local changes from movement of
+      the region as a whole. Inspect global and local RMSD, gained and lost pairs and shifts in stems.</li>
+    <li>In the <a href="#t-landscape">2D energy landscape</a>, compare relative folding energy and
+      base-pair distance from the lowest-energy displayed state. Select a point to inspect its 3D models.</li>
+    <li>Double-click a nucleotide in the <a href="#t-2d">2D view</a> to zoom to it and its partner in 3D.
+      Press <kbd>6</kbd> to trace the backbone as a tube.</li>
+  </ul>
+  <h4>Predict and check variants</h4>
+  <ul>
+    <li><a href="#t-variant">Predict a wild type and a variant</a> with the same settings. Keep both
+      projects and the comparison in <code>comparison.json</code>.</li>
+    <li><a href="#t-guided">Guide folding with SHAPE or DMS</a> and inspect the same profile in the
+      viewer. DMS guidance uses the reactivities of A and C positions.</li>
+  </ul>
+  <h4>Manage jobs and share results</h4>
+  <ul>
+    <li><a href="#t-jobs">Jobs</a> tracks background predictions during a session. Check progress,
+      cancel a run, open results or save a log. Each prediction gets its own output folder.</li>
+    <li>Export a <a href="#t-report">structure quality report</a> as a CSV model table or a detailed
+      JSON file. The report separates structure quality, prediction confidence and agreement with
+      available experimental data.</li>
+    <li><a href="#t-rcv">Saved viewer projects</a> include <code>quality.json</code> and up to 500
+      recent edit summaries when available. On WSL, RCV opens a browser tab if it cannot find the
+      dedicated Windows browser profile.</li>
   </ul>
 
   <h3>RCV 0.7.8 &mdash; 13 December 2026</h3>
@@ -2870,7 +2899,7 @@ def compute(sequence, residues):
   email address is optional and used only to reply.</p>
 
   <h3 id="cite">How to cite</h3>
-  <p><a href="https://zenodo.org/records/25411125"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.25411125" style="vertical-align:middle"></a></p>
+  <p><a href="https://zenodo.org/records/25411125"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25411125.svg" alt="DOI: 10.5281/zenodo.25411125" style="vertical-align:middle"></a></p>
   <p>If you use RCV in your work, please cite:</p>
   <pre><code>Wang Z. RCV: RNA Conformation Viewer, version 0.7.9 (2026). Zenodo.
 https://zenodo.org/records/25411125</code></pre>

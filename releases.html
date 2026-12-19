@@ -150,13 +150,42 @@
 <section id="releases" class="page active">
   <h1 class="page-title">Release Notes</h1>
 
-  <h3>RCV 0.7.9 &mdash; 19 December 2026</h3>
+  <h3 id="v0-7-9">RCV 0.7.9 &mdash; 19 December 2026</h3>
+  <p>RCV 0.7.9 brings prediction, comparison and experimental checks into one workflow.
+  Start with the <a href="/tutorial#t-compare">worked TAR example</a> to see how two conformations with the same
+  base pairs can differ in 3D. The release includes rnafold3d 2.7.1.</p>
+  <p><a href="/download">Download RCV 0.7.9</a> &middot;
+  <a href="https://github.com/PrinceWang2018/RCV/releases/tag/v0.7.9">Source code</a> &middot;
+  <a href="https://doi.org/10.5281/zenodo.25411125">Zenodo DOI 10.5281/zenodo.25411125</a> &middot;
+  <a href="/about#cite">BibTeX and RIS</a></p>
+
+  <h4>Compare structures and explore switching</h4>
   <ul>
-    <li><a href="/tutorial#t-compare">Compare conformations</a> side by side or superposed. Fit a selected region separately and inspect changes in base pairing and movement.</li>
-    <li><a href="/tutorial#t-variant">Predict a wild type and variant</a> with shared settings, follow background jobs and save their logs.</li>
-    <li>Use <a href="/tutorial#t-guided">SHAPE or DMS</a> during folding and review the profile in the viewer.</li>
-    <li>Explore the <a href="/tutorial#t-landscape">2D energy landscape</a> and export <a href="/tutorial#t-report">quality, confidence and experimental agreement</a> as CSV or JSON.</li>
-    <li>Press <kbd>6</kbd> for a backbone tube or double-click a nucleotide in 2D to zoom to its pair in 3D. Includes rnafold3d 2.7.1.</li>
+    <li><a href="/tutorial#t-compare">View two conformations</a> side by side, superpose them or step through a
+      geometric morph. Fit a selected region separately to distinguish local changes from movement of
+      the region as a whole. Inspect global and local RMSD, gained and lost pairs and shifts in stems.</li>
+    <li>In the <a href="/tutorial#t-landscape">2D energy landscape</a>, compare relative folding energy and
+      base-pair distance from the lowest-energy displayed state. Select a point to inspect its 3D models.</li>
+    <li>Double-click a nucleotide in the <a href="/tutorial#t-2d">2D view</a> to zoom to it and its partner in 3D.
+      Press <kbd>6</kbd> to trace the backbone as a tube.</li>
+  </ul>
+  <h4>Predict and check variants</h4>
+  <ul>
+    <li><a href="/tutorial#t-variant">Predict a wild type and a variant</a> with the same settings. Keep both
+      projects and the comparison in <code>comparison.json</code>.</li>
+    <li><a href="/tutorial#t-guided">Guide folding with SHAPE or DMS</a> and inspect the same profile in the
+      viewer. DMS guidance uses the reactivities of A and C positions.</li>
+  </ul>
+  <h4>Manage jobs and share results</h4>
+  <ul>
+    <li><a href="/tutorial#t-jobs">Jobs</a> tracks background predictions during a session. Check progress,
+      cancel a run, open results or save a log. Each prediction gets its own output folder.</li>
+    <li>Export a <a href="/tutorial#t-report">structure quality report</a> as a CSV model table or a detailed
+      JSON file. The report separates structure quality, prediction confidence and agreement with
+      available experimental data.</li>
+    <li><a href="/tutorial#t-rcv">Saved viewer projects</a> include <code>quality.json</code> and up to 500
+      recent edit summaries when available. On WSL, RCV opens a browser tab if it cannot find the
+      dedicated Windows browser profile.</li>
   </ul>
 
   <h3>RCV 0.7.8 &mdash; 13 December 2026</h3>
