@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RCV: RNA Conformation Viewer – Conformation Switching Predicts Function</title>
-<meta name="description" content="RCV (RNA Conformation Viewer): free, open-source desktop software that predicts RNA 3D conformational ensembles, analyses how RNAs switch between conformations and produces publication figures. AlphaFold 3-level accuracy on CASP16 on a laptop CPU, no GPU. Linux, Windows (Microsoft Store) and macOS.">
+<title>RCV: RNA Conformation Viewer – An integrated platform for end-to-end RNA conformational switching analysis</title>
+<meta name="description" content="RCV is an integrated platform for end-to-end RNA conformational switching analysis. Predict RNA structures, compare states and test switching models against experimental data on your computer.">
 <meta name="keywords" content="RNA 3D structure prediction, RNA conformational ensemble, RNA conformational switching, riboswitch, modified nucleotides, Z-RNA, RNA structure viewer, molecular visualization, bioinformatics software">
 <meta name="author" content="Zixiang Wang">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="RCV: RNA Conformation Viewer">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="RCV: RNA Conformation Viewer">
-<meta property="og:description" content="RCV (RNA Conformation Viewer): free, open-source desktop software that predicts RNA 3D conformational ensembles, analyses how RNAs switch between conformations and produces publication figures. AlphaFold 3-level accuracy on CASP16 on a laptop CPU, no GPU. Linux, Windows (Microsoft Store) and macOS.">
+<meta property="og:description" content="RCV is an integrated platform for end-to-end RNA conformational switching analysis. Predict RNA structures, compare states and test switching models against experimental data on your computer.">
 <meta property="og:url" content="https://www.rnaconfviewer.com/">
 <meta property="og:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
 <meta property="og:image:width" content="1200">
@@ -26,11 +26,11 @@
 <meta property="og:image:alt" content="RCV, RNA Conformation Viewer: an RNA conformation in 3D with its linked 2D structure">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RCV: RNA Conformation Viewer">
-<meta name="twitter:description" content="RCV (RNA Conformation Viewer): free, open-source desktop software that predicts RNA 3D conformational ensembles, analyses how RNAs switch between conformations and produces publication figures. AlphaFold 3-level accuracy on CASP16 on a laptop CPU, no GPU. Linux, Windows (Microsoft Store) and macOS.">
+<meta name="twitter:description" content="RCV is an integrated platform for end-to-end RNA conformational switching analysis. Predict RNA structures, compare states and test switching models against experimental data on your computer.">
 <meta name="twitter:image" content="https://www.rnaconfviewer.com/images/rcv_social.png">
 <script>
 // The website was one page until December 2026: forward its addresses (/#download, /#t-pull).
-(function () { var moved = {"about":"/about","benchmark":"/benchmark","casp17":"/benchmark#casp17","cite":"/about#cite","contact":"/contact","download":"/download","faq":"/faq","fb-count":"/feedback#fb-count","fb-email":"/feedback#fb-email","fb-form":"/feedback#fb-form","fb-message":"/feedback#fb-message","fb-status":"/feedback#fb-status","fb-submit":"/feedback#fb-submit","fb-version":"/feedback#fb-version","fb-website":"/feedback#fb-website","feedback":"/feedback","install":"/install","limitations":"/about#limitations","nucleo":"/benchmark#nucleo","plugins":"/plugins","privacy":"/about#privacy","q-accuracy":"/faq#q-accuracy","q-alphafold":"/faq#q-alphafold","q-cite":"/faq#q-cite","q-complexes":"/faq#q-complexes","q-files":"/faq#q-files","q-free":"/faq#q-free","q-gpu":"/faq#q-gpu","q-help":"/faq#q-help","q-modified":"/faq#q-modified","q-privacy":"/faq#q-privacy","q-systems":"/faq#q-systems","q-update":"/faq#q-update","q-warning":"/faq#q-warning","q-what":"/faq#q-what","releases":"/releases","st-countries":"/statistics#st-countries","st-map":"/statistics#st-map","st-monthly":"/statistics#st-monthly","st-platforms":"/statistics#st-platforms","st-release-block":"/statistics#st-release-block","st-releases":"/statistics#st-releases","statistics":"/statistics","t-2d":"/tutorial#t-2d","t-advanced":"/tutorial#t-advanced","t-af3":"/tutorial#t-af3","t-cli":"/tutorial#t-cli","t-conditions":"/tutorial#t-conditions","t-confidence":"/tutorial#t-confidence","t-console":"/tutorial#t-console","t-expdata":"/tutorial#t-expdata","t-export":"/tutorial#t-export","t-keys":"/tutorial#t-keys","t-layout":"/tutorial#t-layout","t-map":"/tutorial#t-map","t-measure":"/tutorial#t-measure","t-metrics":"/tutorial#t-metrics","t-mods":"/tutorial#t-mods","t-open":"/tutorial#t-open","t-pathway":"/tutorial#t-pathway","t-plugins":"/tutorial#t-plugins","t-predict":"/tutorial#t-predict","t-probing":"/tutorial#t-probing","t-pull":"/tutorial#t-pull","t-rcv":"/tutorial#t-rcv","t-rnpdock":"/tutorial#t-rnpdock","t-screening":"/tutorial#t-screening","t-start":"/tutorial#t-start","t-style":"/tutorial#t-style","t-switch":"/tutorial#t-switch","t-tools":"/tutorial#t-tools","t-window":"/tutorial#t-window","t-zrna":"/tutorial#t-zrna","tutorial":"/tutorial","updates":"/install#updates"};
+(function () { var moved = {"about":"/about","benchmark":"/benchmark","casp17":"/benchmark#casp17","cite":"/about#cite","contact":"/contact","download":"/download","faq":"/faq","fb-count":"/feedback#fb-count","fb-email":"/feedback#fb-email","fb-form":"/feedback#fb-form","fb-message":"/feedback#fb-message","fb-status":"/feedback#fb-status","fb-submit":"/feedback#fb-submit","fb-version":"/feedback#fb-version","fb-website":"/feedback#fb-website","feedback":"/feedback","install":"/install","limitations":"/about#limitations","nucleo":"/benchmark#nucleo","plugins":"/plugins","privacy":"/about#privacy","q-accuracy":"/faq#q-accuracy","q-alphafold":"/faq#q-alphafold","q-cite":"/faq#q-cite","q-complexes":"/faq#q-complexes","q-files":"/faq#q-files","q-free":"/faq#q-free","q-gpu":"/faq#q-gpu","q-help":"/faq#q-help","q-modified":"/faq#q-modified","q-privacy":"/faq#q-privacy","q-systems":"/faq#q-systems","q-update":"/faq#q-update","q-warning":"/faq#q-warning","q-what":"/faq#q-what","releases":"/releases","st-countries":"/statistics#st-countries","st-map":"/statistics#st-map","st-monthly":"/statistics#st-monthly","st-platforms":"/statistics#st-platforms","st-release-block":"/statistics#st-release-block","st-releases":"/statistics#st-releases","statistics":"/statistics","t-2d":"/tutorial#t-2d","t-advanced":"/tutorial#t-advanced","t-af3":"/tutorial#t-af3","t-cli":"/tutorial#t-cli","t-compare":"/tutorial#t-compare","t-conditions":"/tutorial#t-conditions","t-confidence":"/tutorial#t-confidence","t-console":"/tutorial#t-console","t-expdata":"/tutorial#t-expdata","t-export":"/tutorial#t-export","t-guided":"/tutorial#t-guided","t-jobs":"/tutorial#t-jobs","t-keys":"/tutorial#t-keys","t-landscape":"/tutorial#t-landscape","t-layout":"/tutorial#t-layout","t-library":"/tutorial#t-library","t-map":"/tutorial#t-map","t-measure":"/tutorial#t-measure","t-metrics":"/tutorial#t-metrics","t-mods":"/tutorial#t-mods","t-open":"/tutorial#t-open","t-pathway":"/tutorial#t-pathway","t-plugins":"/tutorial#t-plugins","t-predict":"/tutorial#t-predict","t-probing":"/tutorial#t-probing","t-pull":"/tutorial#t-pull","t-rcv":"/tutorial#t-rcv","t-report":"/tutorial#t-report","t-rnpdock":"/tutorial#t-rnpdock","t-screening":"/tutorial#t-screening","t-start":"/tutorial#t-start","t-style":"/tutorial#t-style","t-switch":"/tutorial#t-switch","t-tools":"/tutorial#t-tools","t-variant":"/tutorial#t-variant","t-window":"/tutorial#t-window","t-zrna":"/tutorial#t-zrna","tutorial":"/tutorial","updates":"/install#updates"};
   var to = moved[decodeURIComponent(location.hash.slice(1))]; if (to) location.replace(to); })();
 </script>
 <script type="application/ld+json">
@@ -46,7 +46,7 @@
     "RCV",
     "RNA Conformation Viewer"
    ],
-   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "description": "RCV (RNA Conformation Viewer) is an integrated platform for end-to-end RNA conformational switching analysis. Predict ensembles, compare structures and evaluate switching pathways against experimental data locally on Linux, Windows and macOS.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://www.rnaconfviewer.com/#developer"
@@ -56,8 +56,8 @@
    "@type": "WebPage",
    "@id": "https://www.rnaconfviewer.com/#webpage",
    "url": "https://www.rnaconfviewer.com/",
-   "name": "RCV: RNA Conformation Viewer – Conformation Switching Predicts Function",
-   "description": "RCV (RNA Conformation Viewer): free, open-source desktop software that predicts RNA 3D conformational ensembles, analyses how RNAs switch between conformations and produces publication figures. AlphaFold 3-level accuracy on CASP16 on a laptop CPU, no GPU. Linux, Windows (Microsoft Store) and macOS.",
+   "name": "RCV: RNA Conformation Viewer – An integrated platform for end-to-end RNA conformational switching analysis",
+   "description": "RCV is an integrated platform for end-to-end RNA conformational switching analysis. Predict RNA structures, compare states and test switching models against experimental data on your computer.",
    "isPartOf": {
     "@id": "https://www.rnaconfviewer.com/#website"
    },
@@ -84,7 +84,7 @@
     "RNAconfSwitch",
     "RNAconformer Viewer"
    ],
-   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "description": "RCV (RNA Conformation Viewer) is an integrated platform for end-to-end RNA conformational switching analysis. Predict ensembles, compare structures and evaluate switching pathways against experimental data locally on Linux, Windows and macOS.",
    "url": "https://www.rnaconfviewer.com/",
    "mainEntityOfPage": "https://www.rnaconfviewer.com/",
    "applicationCategory": "Science",
@@ -236,51 +236,38 @@
 
 <section id="home" class="page active">
   <div class="hero">
-    <h1 class="hero-title">Conformation Switching Predicts Function</h1>
-    <p class="lead">
-      RCV (RNA Conformation Viewer) is a free, open-source desktop application that predicts the 3D conformations
-      an RNA can adopt, shows how it switches between them, and turns the result into publication-ready figures.
-      Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer, in one program that
-      runs on a laptop CPU: no GPU, no cloud service, no account.
-    </p>
-    <div class="cta">
-      <a class="btn big" href="/download">Download RCV 0.7.8</a>
-      <a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a>
-      <a class="btn secondary" href="/tutorial">Get started</a>
-      <a class="btn secondary" href="/about#cite">Cite RCV</a>
-    </div>
-    <div class="like" id="like">
-      <div class="like-pad">
-        <button type="button" class="like-btn" id="like-btn" aria-label="Like RCV" title="Like RCV: click as often as you like">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="27" width="13" height="30" rx="3.5"/><path d="M23 29.5 33.6 8.4c1.2-2.5 3.7-3.4 5.9-2.6 2.9 1 4.3 4 3.6 7.4L41 24h12.5c4 0 6.8 3.7 5.9 7.6l-4.3 19c-.8 3.7-3.8 6.4-7.7 6.4H27c-2.2 0-4-1.8-4-4z"/></svg>
-        </button>
-        <span class="like-fx" id="like-fx" aria-hidden="true"></span>
+    <h1 class="hero-title">An integrated platform for end-to-end RNA conformational switching analysis</h1>
+    <div>
+      <p class="lead">Start with an RNA sequence or your own structures. Follow changes in base pairing
+        and 3D shape, estimate how often each state occurs, and trace possible switching pathways.
+        Compare predictions with experimental data and export your results.</p>
+      <p>RCV (RNA Conformation Viewer) is free and open source. All analysis runs locally on your computer.</p>
+      <div class="cta">
+        <a class="btn big" href="/download">Download RCV 0.7.8</a>
+        <a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a>
+        <a class="btn secondary" href="/tutorial">Get started</a>
+        <a class="btn secondary" href="/about#cite">Cite RCV</a>
       </div>
-      <div class="like-info"><b id="like-count">&ndash;</b><span id="like-label">Likes</span></div>
+      <p class="platforms muted">Linux &middot; Windows &middot; macOS &nbsp;|&nbsp; GPL-3.0 <span class="divider">&nbsp;|&nbsp;</span>
+        <a href="https://doi.org/10.5281/zenodo.24163503"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.24163503" style="vertical-align:middle"></a></p>
     </div>
-    <p class="platforms muted">Linux &middot; Windows &middot; macOS &nbsp;|&nbsp; GPL-3.0 &nbsp;|&nbsp;
-      <a href="https://zenodo.org/records/25156699"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.25156699" style="vertical-align:middle"></a></p>
-    <blockquote class="motto">
-      <p>RNA structure is not confined to a single answer, and neither is life.</p>
-    </blockquote>
+    <figure class="hero-fig">
+      <a href="images/rcv_viewer.png" title="View full size"><img src="images/rcv_viewer.png" width="1600" height="1000" alt="RCV main window showing an RNA ensemble with the sequence bar, the 2D window and the Switch tab"></a>
+      <figcaption>HIV-1 TAR ensemble with the sequence bar, the linked 2D structure window and the Switch tab.</figcaption>
+    </figure>
   </div>
 
   <div class="stat-row numbers">
-    <div><b>0.504</b><span>mean TM-score of model&nbsp;1 on the CASP16 blind test (AlphaFold&nbsp;3: 0.480)</span></div>
-    <div><b>1&ndash;8 min</b><span>per RNA on a laptop CPU, no GPU, at most 1.3&nbsp;GB of memory</span></div>
-    <div><b>~70 MB</b><span>installer, everything included (AlphaFold&nbsp;3: 1&nbsp;GB weights + 630&nbsp;GB databases)</span></div>
-    <div><b>3,964</b><span>experimental RNA chains built in as templates; nothing is downloaded</span></div>
+    <div><b>0.504</b><span>mean TM-score for model&nbsp;1 on CASP16</span></div>
+    <div><b>1&ndash;8 min</b><span>per RNA on a laptop CPU</span></div>
+    <div><b>~70 MB</b><span>installer with the prediction engine</span></div>
+    <div><b>3,964</b><span>built-in RNA template chains</span></div>
   </div>
-
-  <figure class="hero-fig">
-    <img src="images/rcv_viewer.png" width="1600" height="1000" alt="RCV main window showing an RNA ensemble with the sequence bar, the 2D window and the Switch tab">
-    <figcaption>HIV-1 TAR ensemble with the sequence bar, the linked 2D structure window and the Switch tab.</figcaption>
-  </figure>
 
   <h3>What RCV does</h3>
   <div class="pillars">
     <div>
-      <h4>1 &middot; Predict</h4>
+      <h4>1 &middot; Build an ensemble</h4>
       <p>From a sequence (or a FASTA file of many) to a ranked ensemble of distinct, validated all-atom
       conformations. Templates from known structures where they exist, physics where they do not. Or open your own:
       NMR ensembles, MD snapshots, any predictor&rsquo;s models, a PDB entry.</p>
@@ -292,38 +279,56 @@
       with SHAPE/DMS, SAXS, FRET and cryo-EM data.</p>
     </div>
     <div>
-      <h4>3 &middot; Present</h4>
+      <h4>3 &middot; Share the evidence</h4>
       <p>Figures and multi-conformation panels, plots, transition videos, an interactive web page for reviewers,
       and a methods paragraph with every version and parameter. All conformations in one open <code>.rcv</code>
       file.</p>
     </div>
   </div>
 
-  <h3>What is new about it</h3>
-  <ul class="novel">
-    <li><b>Ensembles, not a single answer.</b> Most structure tools return one model. RCV is built around the set of
-        conformations an RNA visits and the paths between them: riboswitches, RNA thermometers and other switches.</li>
-    <li><b>AlphaFold&nbsp;3-level accuracy without deep learning.</b> Templates and physics, on a CPU, in minutes;
-        on the 15 blind CASP16 RNA targets as accurate as AlphaFold&nbsp;3 on average. <a class="more" href="/benchmark">Benchmark&nbsp;&rsaquo;</a></li>
-    <li><b>Interactive switching.</b> Drag a residue and the structure moves to the nearest stable conformation; the
-        Pathway tab explains how one fold turns into the other. <a class="more" href="/tutorial#t-pathway">Learn more&nbsp;&rsaquo;</a></li>
-    <li><b>Chemistry beyond A, C, G, U.</b> 97 modified nucleotides in the prediction, and left-handed Z-RNA marked
-        automatically in every frame. <a class="more" href="/tutorial#t-mods">Learn more&nbsp;&rsaquo;</a></li>
-  </ul>
+  <div class="home-preview" id="preview">
+    <h3>What’s coming in RCV 0.7.9</h3>
+    <p>These workflows are in the source preview. The <a href="/download">current installers</a> provide RCV 0.7.8.</p>
+    <ul class="preview-links">
+      <li><a href="/tutorial#t-variant">Predict a wild type and variant</a>Run both RNAs with the same settings and inspect the changes in pairing and shape.</li>
+      <li><a href="/tutorial#t-compare">Compare conformations</a>Rotate aligned backbones together, superpose models and measure movement within a selected region.</li>
+      <li><a href="/tutorial#t-landscape">Explore the 2D energy landscape</a>See which states differ in pairing, how their energies compare and which 3D models belong to each.</li>
+      <li><a href="/tutorial#t-guided">Guide prediction with SHAPE or DMS</a>Choose the reagent, use reactivities in the prediction and review agreement in the viewer.</li>
+      <li><a href="/tutorial#t-jobs">Manage background predictions</a>Keep exploring while a job runs, check its progress and save the computation log.</li>
+      <li><a href="/tutorial#t-report">Export a quality report</a>Review structural differences, prediction confidence and agreement with experiments in a table or JSON file.</li>
+    </ul>
+  </div>
 
-  <h3>Why you can rely on it</h3>
-  <ul class="trust">
-    <li><b>Blind-tested.</b> Compared with AlphaFold&nbsp;3, trRosettaRNA and the best CASP16 groups on the same
-        targets with the official scoring (US-align), including where RCV is behind. <a class="more" href="/benchmark">Results&nbsp;&rsaquo;</a></li>
-    <li><b>Every model checked.</b> An independent all-atom validation (bonds, angles, chirality, clashes) runs on every
-        conformation; models that fail are not shown.</li>
-    <li><b>Reproducible.</b> Deterministic for a given seed and version; provenance and parameters travel with the
-        file; the methods text is generated from them.</li>
-    <li><b>Open and private.</b> GPL-3.0 source code, an open file format, a Zenodo DOI. Your sequences and structures
-        never leave your computer. <a class="more" href="/about#privacy">Privacy&nbsp;&rsaquo;</a></li>
-    <li><b>Honest about limits.</b> Experimental functions are marked as such and show what they were measured at.
-        <a class="more" href="/about#limitations">Limitations&nbsp;&rsaquo;</a></li>
-  </ul>
+  <div class="home-overview">
+    <div>
+      <h3>What is new about it</h3>
+      <ul class="novel">
+        <li><b>Ensembles, not a single answer.</b> Most structure tools return one model. RCV is built around the set of
+            conformations an RNA visits and the paths between them: riboswitches, RNA thermometers and other switches.</li>
+        <li><b>AlphaFold&nbsp;3-level accuracy without deep learning.</b> Templates and physics, on a CPU, in minutes;
+            on the 15 blind CASP16 RNA targets as accurate as AlphaFold&nbsp;3 on average. <a class="more" href="/benchmark">Benchmark&nbsp;&rsaquo;</a></li>
+        <li><b>Interactive switching.</b> Drag a residue and the structure moves to the nearest stable conformation; the
+            Pathway tab explains how one fold turns into the other. <a class="more" href="/tutorial#t-pathway">Learn more&nbsp;&rsaquo;</a></li>
+        <li><b>Chemistry beyond A, C, G, U.</b> 97 modified nucleotides in the prediction, and left-handed Z-RNA marked
+            automatically in every frame. <a class="more" href="/tutorial#t-mods">Learn more&nbsp;&rsaquo;</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Why you can rely on it</h3>
+      <ul class="trust">
+        <li><b>Blind-tested.</b> Compared with AlphaFold&nbsp;3, trRosettaRNA and the best CASP16 groups on the same
+            targets with the official scoring (US-align), including where RCV is behind. <a class="more" href="/benchmark">Results&nbsp;&rsaquo;</a></li>
+        <li><b>Every model checked.</b> An independent all-atom validation (bonds, angles, chirality, clashes) runs on every
+            conformation; models that fail are not shown.</li>
+        <li><b>Reproducible.</b> Deterministic for a given seed and version; provenance and parameters travel with the
+            file; the methods text is generated from them.</li>
+        <li><b>Open and private.</b> GPL-3.0 source code, an open file format, a Zenodo DOI. Your sequences and structures
+            never leave your computer. <a class="more" href="/about#privacy">Privacy&nbsp;&rsaquo;</a></li>
+        <li><b>Honest about limits.</b> Experimental functions are marked as such and show what they were measured at.
+            <a class="more" href="/about#limitations">Limitations&nbsp;&rsaquo;</a></li>
+      </ul>
+    </div>
+  </div>
 
   <div class="home-grid">
     <div>
@@ -362,12 +367,16 @@
 
     <aside>
       <div class="sidebox">
-        <h4>Current version</h4>
+        <h4>Available installers</h4>
         <p style="margin:0">RCV 0.7.8 &middot; December 2026<br>
         Linux &middot; Windows &middot; macOS<br>
         <a href="/download">Download</a> &middot; <a href="/releases">What's new</a></p>
       </div>
       <div class="sidebox">
+        <h4>Try the TAR demo</h4>
+        <p>Open the <a href="/tutorial#t-start">bundled ensembles</a> and <a href="/tutorial#t-2d">follow a base pair</a> from the sequence to the 3D model. The <a href="/tutorial#t-compare">0.7.9 preview exercise</a> compares two folds with identical pairs.</p>
+      </div>
+      <div class="sidebox updates">
         <h4>News</h4>
         <dl class="news" style="margin:0">
           <dt>2026-12-13</dt>

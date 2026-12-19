@@ -97,7 +97,7 @@
     "RCV",
     "RNA Conformation Viewer"
    ],
-   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "description": "RCV (RNA Conformation Viewer) is an integrated platform for end-to-end RNA conformational switching analysis. Predict ensembles, compare structures and evaluate switching pathways against experimental data locally on Linux, Windows and macOS.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://www.rnaconfviewer.com/#developer"
@@ -149,16 +149,9 @@
 
 <section id="statistics" class="page active">
   <h1 class="page-title">Statistics</h1>
-  <p>Usage of this website and downloads of RCV. The numbers are updated once a day; the likes are counted as
-  they come.</p>
-
-  <!-- The number of downloads is not shown at present. To show it again: remove "hidden" from the Downloads tile
-       (and give the row the class "six" instead of "five"), from the span in the footer and from #st-release-block
-       below, and let scripts/update_stats.py publish the counts (STATS_PUBLIC_DOWNLOADS=1 in the workflow).
-       Likes: the clicks on the thumbs-up button of the home page, read from /api/likes when the page opens. -->
-  <div class="stat-row five">
+  <p>Website traffic and release statistics are updated daily.</p>
+  <div class="stat-row">
     <div><b data-stat="visits">&ndash;</b><span>Website visitors</span></div>
-    <div><b data-stat="likes">&ndash;</b><span>Likes</span></div>
     <div><b data-stat="requests">&ndash;</b><span>Requests</span></div>
     <div><b data-stat="countries">&ndash;</b><span>Countries and regions</span></div>
     <div hidden><b data-stat="downloads">&ndash;</b><span>Downloads</span></div>
@@ -210,10 +203,9 @@
     makes many requests. Cloudflare reports the requests per country,
     so the visitors of a country are estimated from its share of each day&rsquo;s requests. No cookies are used
     and no addresses are stored. The shares by platform are those of the installer downloads from the GitHub
-    releases and of the downloads of the source code from <a href="https://zenodo.org/records/25156699">Zenodo</a>
+    releases and of the downloads of the source code from <a href="https://doi.org/10.5281/zenodo.24163503">Zenodo</a>
     (all versions; Zenodo leaves out robots and repeated clicks). Copies of the source code from GitHub are not
-    counted. Likes are the clicks on the thumbs-up button of the <a href="/">home page</a>, counted as they
-    come: a visitor may click as often as they like, and only the number is kept.
+    counted.
   </p>
 </section>
 

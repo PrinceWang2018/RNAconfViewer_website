@@ -54,10 +54,9 @@ R_BEGIN = '# pages:begin (written by scripts/build_site.py; do not edit)'
 R_END = '# pages:end'
 GENERATED = '<!-- Written by scripts/build_site.py from site.src.html: edit that file and run the script. -->'
 
-DESCRIPTION = ('RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D '
-               'conformational ensemble of an RNA from its sequence, analyses how the RNA switches between '
-               'conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on '
-               'Linux, Windows and macOS.')
+DESCRIPTION = ('RCV (RNA Conformation Viewer) is an integrated platform for end-to-end RNA conformational '
+               'switching analysis. Predict ensembles, compare structures and evaluate switching pathways '
+               'against experimental data locally on Linux, Windows and macOS.')
 FEATURES = [
     'RNA 3D structure prediction from sequence: a ranked ensemble of validated all-atom conformations',
     'Templates from 3,964 experimental RNA chains of the PDB, built in; physics-based search without deep learning',
@@ -81,7 +80,7 @@ KEYWORDS = ['RNA 3D structure prediction', 'RNA conformational ensemble', 'RNA c
 # {v} in a description is the current version. index False: not for search results (noindex, not in the sitemap).
 PAGES = [
     {'id': 'home', 'path': '/', 'file': 'index.html', 'type': 'WebPage',
-     'title': 'RCV: RNA Conformation Viewer – Conformation Switching Predicts Function',
+     'title': 'RCV: RNA Conformation Viewer – An integrated platform for end-to-end RNA conformational switching analysis',
      'description': None},           # the <meta name="description"> of site.src.html
     {'id': 'download', 'path': '/download', 'type': 'WebPage',
      'title': 'Download RCV for Windows, macOS and Linux – RNA Conformation Viewer',

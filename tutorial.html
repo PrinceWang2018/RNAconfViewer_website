@@ -97,7 +97,7 @@
     "RCV",
     "RNA Conformation Viewer"
    ],
-   "description": "RCV (RNA Conformation Viewer) is free, open-source desktop software that predicts the 3D conformational ensemble of an RNA from its sequence, analyses how the RNA switches between conformations and produces publication figures. It runs on a laptop CPU, without a GPU, on Linux, Windows and macOS.",
+   "description": "RCV (RNA Conformation Viewer) is an integrated platform for end-to-end RNA conformational switching analysis. Predict ensembles, compare structures and evaluate switching pathways against experimental data locally on Linux, Windows and macOS.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://www.rnaconfviewer.com/#developer"
@@ -149,12 +149,18 @@
 
 <section id="tutorial" class="page active">
   <h1 class="page-title">Tutorial</h1>
-  <p>This tutorial walks through everything RCV does, from the first prediction to a publication figure. Each
-  section explains what a feature is for, how to use it step by step, and how to read the result. Most sections
-  can be followed with the <b>demo ensembles</b> (start page &rsaquo; <i>Demo ensembles</i>, or
+  <p>Start with the <b>demo ensembles</b> (start page &rsaquo; <i>Demo ensembles</i>, or
   <code>rcv --demo</code>): the HIV-1 TAR NMR ensemble (PDB 1ANR, 20 models), a prediction of HIV-1 TAR (29 nt) and
-  a prediction of yeast tRNA<sup>Phe</sup> (76 nt), so you do not have to wait for a prediction. Use the contents
-  to jump to a section; every menu, option and command is listed in the full <a href="guide/">user guide</a>.</p>
+  a prediction of yeast tRNA<sup>Phe</sup> (76 nt). You can explore them without running a prediction.</p>
+  <div class="tutorial-routes">
+    <p><b>Using the 0.7.8 installers?</b> <a href="#t-start">Open the demo</a>, <a href="#t-2d">follow a pair</a>,
+      <a href="#t-switch">compare 2D states</a> and <a href="#t-export">export a figure</a>.
+      The <a href="guide/">user guide</a> covers the released version.</p>
+    <p><b>Using the 0.7.9 source preview?</b> Start with the <a href="#t-compare">worked TAR comparison</a>,
+      <a href="#t-landscape">inspect the landscape</a> and <a href="#t-report">save the evidence</a>.
+      For your own sequences, try <a href="#t-variant">WT and variant prediction</a> or
+      <a href="#t-guided">SHAPE/DMS guidance</a>. Features marked <b>0.7.9 preview</b> are absent from the 0.7.8 installers.</p>
+  </div>
 
   <div class="tut">
   <nav class="toc" aria-label="Tutorial contents">
@@ -163,6 +169,9 @@
     <ol>
       <li><a href="#t-start">The start page</a></li>
       <li><a href="#t-predict">Predict from sequence</a></li>
+      <li><a href="#t-guided">Guide a prediction</a></li>
+      <li><a href="#t-jobs">Background jobs</a></li>
+      <li><a href="#t-variant">WT and variant prediction</a></li>
       <li><a href="#t-mods">Modified nucleotides</a></li>
       <li><a href="#t-open">Open your own structures</a></li>
       <li><a href="#t-af3">AlphaFold&nbsp;3 in RCV</a></li>
@@ -171,6 +180,7 @@
     <ol>
       <li><a href="#t-window">Explore the ensemble</a></li>
       <li><a href="#t-2d">Linked 2D and 3D</a></li>
+      <li><a href="#t-compare">Compare models and regions</a></li>
       <li><a href="#t-zrna">Z-RNA</a></li>
       <li><a href="#t-pull">Pull to switch</a></li>
       <li><a href="#t-tools">Mouse tools, annotations, undo</a></li>
@@ -180,6 +190,7 @@
     <p class="toc-group">Analyse</p>
     <ol>
       <li><a href="#t-switch">Switch analysis</a></li>
+      <li><a href="#t-landscape">2D energy landscape</a></li>
       <li><a href="#t-pathway">Pathway A &rarr; B</a></li>
       <li><a href="#t-map">Topology-aware ensemble map</a></li>
       <li><a href="#t-conditions">Conditions and ligands</a></li>
@@ -194,7 +205,9 @@
     <p class="toc-group">Share and automate</p>
     <ol>
       <li><a href="#t-export">Publication output</a></li>
+      <li><a href="#t-report">Quality reports</a></li>
       <li><a href="#t-rcv">The .rcv file</a></li>
+      <li><a href="#t-library">Project library</a></li>
       <li><a href="#t-console">Command console</a></li>
       <li><a href="#t-cli">Command line and batch</a></li>
     </ol>
@@ -212,7 +225,7 @@
     <p class="t-group">Get started</p>
 
     <h3 id="t-start">The start page</h3>
-    <p>When RCV starts, it shows the two ways to use it, side by side:</p>
+    <p>When RCV starts without a file, choose one of two starting points.</p>
     <ol>
       <li><b>Predict RNA conformations from sequence(s).</b> Paste one RNA sequence, or several in FASTA format,
           and click <i>Predict conformations</i> (<a href="#t-predict">next section</a>).</li>
@@ -243,7 +256,7 @@
     cores; no internet connection and no GPU are needed.</p>
     <h4>One sequence</h4>
     <ol>
-      <li>Paste the sequence into the box on the start page: plain text or FASTA, T is read as U. The line under the
+      <li>Paste one RNA of 8–400 nucleotides into the box on the start page. Use plain text or FASTA. RCV reads T as U. The line under the
           box checks the input as you type and estimates the run time. Leave the box empty to run the demo sequence
           (HIV-1 TAR, 29 nt).</li>
       <li>Optional: open <i>Advanced settings</i> to set
@@ -254,7 +267,9 @@
               kept conformation; deeper sampling takes longer and explores more);</li>
           <li>the number of <b>CPU cores</b>;</li>
           <li>a <b>known secondary structure</b> in dot-bracket notation, if you have one;</li>
-          <li>the <b>random seed</b>. The same seed and version always give the same result;</li>
+          <li>the <b>random seed</b>. Record it with the version and settings when repeating a run.</li>
+          <li>For a single sequence, optionally attach <a href="#t-guided">probing data or an alignment</a>.
+              A supplied dot-bracket takes precedence over both.</li>
           <li><b>Use related experimental structures (templates)</b>, on by default. Switch it off for a
               physics-only prediction, for example to test whether a design folds on its own.</li>
         </ul></li>
@@ -265,6 +280,11 @@
     doing: the templates found, the ViennaRNA hypotheses and their energies, the cores used, trajectories that were
     rejected and why, and the conformations kept. <i>Cancel</i> stops the engine. When the run finishes, the viewer opens. The run
     folder holds PDB and mmCIF files, the engine manifest and a <code>&lt;name&gt;.rcv</code> file.</p>
+    <div class="try"><b>Check a short run.</b> Enter <code>GGGAAACCC</code>, choose <i>Fast</i> and request one
+    conformation. To supply the stem explicitly, enter <code>(((...)))</code> in the secondary structure field.
+    Each bracket or dot occupies one position. Here the three central A residues form the loop.
+    After the run, open <i>Details</i> and compare the annotated pairs with your input. The number requested
+    is an upper limit. Similar models can be merged and failed models discarded.</div>
     <h4>Several sequences (batch)</h4>
     <ol>
       <li>Paste a multi-record FASTA text, or use <i>Load a FASTA file&hellip;</i> (dropping a FASTA file on the box
@@ -278,13 +298,109 @@
           <i>Open selected in the viewer</i>). The others stay in the batch folder as <code>.rcv</code> files, with
           <code>batch_summary.csv</code> and <code>batch.json</code>.</li>
     </ol>
-    <p>The <i>Details</i> tab shows the template of every conformation, with a link to its PDB entry.</p>
+    <p>For template-based models, check <i>Details</i> for the source template and its PDB link.</p>
     <p class="muted">Typical run times on an 8-core laptop: a 12–14 nt hairpin with Fast sampling, 10–60 s;
     a 29 nt hairpin with Standard sampling, 5–7 minutes. With 16 cores and Thorough sampling, the 60&ndash;250 nt
     CASP16 RNAs took 1&ndash;7 minutes each (<a href="/benchmark">Benchmark</a>).</p>
     <p class="ref">Reference: user guide <a href="guide/#2-start-page">§2</a>,
     <a href="guide/#3-prediction-progress-and-batch-results">§3</a>,
     <a href="guide/#31-how-the-rcv-engine-builds-3d-models-073">§3.1</a>.</p>
+
+    <h3 id="t-guided">Guide a prediction with SHAPE or DMS <span class="preview-tag">0.7.9 preview</span></h3>
+    <p><b>Choose when to use your data.</b> To check an existing model, <a href="#t-probing">load a profile in the viewer</a>.
+    To guide which 2D structures seed a new prediction, attach the file on the start page. The 0.7.9 preview
+    adds the reagent selector and carries the input profile into the viewer.</p>
+    <ol>
+      <li>Choose the built-in engine and enter one sequence. For the example, use <i>Fill in the demo sequence</i>
+          to populate the box with the 29-nt HIV-1 TAR sequence. Leave the known secondary structure empty.</li>
+      <li>Save the following illustrative data as <code>tar-dms.txt</code>. Each row contains a position starting at 1
+          and a reactivity. These are synthetic values for practising file import.</li>
+    </ol>
+    <pre><code>3 0.12
+    4 0.08
+    6 0.19
+    8 1.05
+    11 0.15
+    13 0.09
+    14 0.92
+    19 0.88
+    21 0.11
+    23 0.17
+    25 0.21
+    28 0.07
+    29 0.10</code></pre>
+    <ol start="3">
+      <li>In <i>Advanced settings &rsaquo; Probing data</i>, choose <i>DMS (A, C)</i> and attach the file.
+          For SHAPE, choose <i>SHAPE</i> and provide your own profile. You can also use one value per nucleotide
+          in sequence order. Keep missing positions in that format with <code>-999</code> or <code>NA</code>.</li>
+      <li>Choose <i>Predict conformations</i>. The engine uses the profile as pseudo-energies when generating 2D
+          hypotheses. In <i>Details &rsaquo; Probing data</i>, check the reagent and coverage. This example gives
+          13 usable positions out of 29. Compare the agreement scores across models if several survived.</li>
+      <li>For a control, click the attached file on the start page to remove it. Repeat with the same sequence,
+          seed and sampling settings. Load the profile in the viewer afterwards to score the control.
+          Agreement in the guided run reflects data that helped build the models.</li>
+    </ol>
+    <p><b>If the file is refused,</b> check numbering and missing values. The prediction requires at least five
+    usable positions and at least the sequence length divided by four, rounded down. DMS excludes G and U
+    before this check. A bracketed modification counts as one position.</p>
+    <h4>Using an alignment instead</h4>
+    <p>Under <i>Alignment of homologs</i>, attach aligned FASTA with gaps, Stockholm or Clustal.
+    Include the query sequence as one of the rows. Check that removing its gaps gives the sequence you entered.
+    RCV uses the consensus supported by covariation as a starting structure. Batch predictions ignore
+    single-sequence probing and alignment files.</p>
+
+    <h3 id="t-jobs">Run and recover background jobs <span class="preview-tag">0.7.9 preview</span></h3>
+    <ol>
+      <li>Start a <a href="#t-predict">single prediction or batch</a>. On the progress screen choose
+          <i>Run in background</i>. Keep RCV open. You can now inspect an existing ensemble or start another run.</li>
+      <li>Open <i>Jobs</i> on the start page or <i>File &rsaquo; Jobs</i> in the viewer. Match the title to your run.
+          The active stage, percentage and elapsed time show how far it has progressed. The time left is an estimate.</li>
+      <li>Choose <i>Compute log &rsaquo; Save log</i> for the timestamped notes and recent engine output.
+          Save this before closing RCV if you need to diagnose a failure.</li>
+      <li>When the status reads <i>done</i>, choose <i>Open result</i> for one prediction or a sequence name for a
+          batch. Each run has a distinct folder, even when you reuse a name.</li>
+    </ol>
+    <p><b>Cancelled or failed?</b> <i>Cancel</i> stops the active calculation. An interrupted run cannot resume.
+    For a batch, inspect each sequence and open any projects already saved. If memory ran out, reduce the
+    CPU cores before retrying. Check the log and the reported output folder before starting again.</p>
+    <p>Jobs and logs last for the current session. After restarting RCV, use the
+    <a href="#t-library">project library</a> to reopen saved results.</p>
+
+    <h3 id="t-variant">Predict a wild type and variant <span class="preview-tag">0.7.9 preview</span></h3>
+    <p>Use this workflow to predict two complete 3D ensembles under the same settings. For a faster
+    secondary-structure screen of multiple substitutions, use <a href="#t-advanced">Switch &rsaquo; Variants</a>.</p>
+    <h4>Try one substitution</h4>
+    <ol>
+      <li>Choose <i>Predict WT and variant</i> on the start page, or <i>Conformation &rsaquo; Predict WT and variant</i>
+          in the viewer. Check the wild-type (WT) field, which can be filled from the open ensemble.</li>
+      <li>Enter <code>GGGAAACCC</code> as WT. Set <i>Variant input</i> to <i>Substitutions</i> and enter
+          <code>A4U</code>. Count from 1 at the start of the sequence. You should obtain <code>GGGUAACCC</code>.</li>
+      <li>Set <i>Models per RNA</i> to 1 for a quick check or request several to explore diversity.
+          Click <i>Predict both</i>. The two predictions run in order. You can close the Jobs dialog while they run.</li>
+      <li>In <a href="#t-jobs">Jobs</a> choose <i>Compare WT and variant</i> when both finish.
+          Check that the edited site is position 4. Compare pairs gained or lost, then inspect the largest
+          displacements. The edited-site button gives the shift after global alignment and a separate local
+          fit over up to five nearby positions. Click it to locate the site in WT. A substitution can leave
+          all annotated pairs unchanged.</li>
+    </ol>
+    <h4>Other ways to enter the pair</h4>
+    <ul>
+      <li><b>Multiple edits in one RNA.</b> Enter <code>G3C+A6U</code> for the same WT. Both positions refer to
+          the original sequence. Check the original letters and use each position only once.</li>
+      <li><b>Modified nucleotide.</b> Choose <i>Full or modified sequence</i> and enter <code>GGG[m6A]AACCC</code>.
+          This replaces the first A with m6A. Use a full sequence when editing an already modified site.</li>
+      <li><b>Two FASTA records.</b> Paste the example below on the start page, then choose
+          <i>Predict WT and variant</i>. The first record fills WT and the second fills the variant.
+          The ordinary batch button runs separate predictions without the automatic comparison.</li>
+    </ul>
+    <pre><code>&gt;WT
+    GGGAAACCC
+    &gt;Variant
+    GGGUAACCC</code></pre>
+    <p>Both sequences must be different and equally long. Insertions and deletions require a separate alignment.
+    The batch folder contains two <code>.rcv</code> projects and <code>comparison.json</code> with each
+    variant model compared against the first WT model. If either prediction fails, inspect the individual
+    logs and retry. Keep both projects to try another reference later.</p>
 
     <h3 id="t-mods">Modified nucleotides <span class="muted" style="font-size:14px;font-weight:400">(experimental)</span></h3>
     <p>RNAs in cells and RNA drugs carry modified nucleotides. RCV knows <b>97</b> of them: methylations (m6A, m1A,
@@ -318,8 +434,8 @@
       <li><b>One ensemble from several files.</b> Several structure files, or the models of one multi-model file,
           open together as <b>one ensemble</b> of the same RNA, in file-name order (<code>model_2</code> before
           <code>model_10</code>). The first is the reference for superposition. Residues are matched by position when
-          the sequences are identical, otherwise by author numbering. Files of different RNAs opened together give
-          one ensemble per RNA.</li>
+          the sequences are identical, otherwise by author numbering. If the sequences differ, open them separately so each keeps its own positions.
+          Check warnings about missing residues before comparing models.</li>
       <li><b>Fetch from the PDB</b> (<i>Fetch PDB&hellip;</i>, <kbd>Ctrl+Shift+F</kbd>, or console
           <code>fetch 1ANR</code>): type a 4-character PDB ID, optionally a chain. RCV downloads the mmCIF file from
           the RCSB PDB into <code>projects/fetched/</code> and opens it. This is the only time RCV uses the internet,
@@ -332,7 +448,9 @@ rcv 1ANR.cif              # multi-model file: one conformation per model
 rcv 1ANR.cif --chain B    # one chain of a multi-chain file
 rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
     <p class="muted">Wildcards such as <code>models\*.pdb</code> also work in the Windows Command Prompt and
-    PowerShell. Multi-chain complexes and non-canonical base-pair annotation are not supported yet.</p>
+    PowerShell. For a multi-chain entry, choose the RNA chain to analyse. Nearby proteins, other chains,
+    ions and ligands can appear as context. Use <a href="#t-advanced">Structural motifs</a> for candidate
+    non-canonical contacts and <a href="#t-rnpdock">RNA–protein docking</a> for a separate docking run.</p>
     <div class="try"><b>Try it:</b> press <kbd>Ctrl+Shift+F</kbd>, type <code>1EHZ</code> and compare the crystal
     structure of tRNA<sup>Phe</sup> with the demo prediction.</div>
     <p class="ref">Reference: user guide <a href="guide/#11-files-rcv-structures-workspaces">§11</a>.</p>
@@ -394,7 +512,7 @@ rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
     <h4>The Energy tab</h4>
     <p>Choose a <b>metric</b> at the top (energy, scores, descriptors, measurements, confidence…). The large value
     shows it for the shown conformation, with the change from the previous one. Below are the energy profile, a
-    landscape view (<i>Funnel</i>, the topology-aware <i>Map</i> of <a href="#t-map">section 12</a>, or classical
+    landscape view (<i>Funnel</i>, the <a href="#t-map">topology-aware map</a>, or classical
     <i>MDS</i>) whose marker follows every morph, the additive energy terms and a two-sided base-pair arc diagram.
     Every chart has an <b>export button</b> (PDF, SVG, PNG, TIFF, copy, or <i>Open in the plot studio</i>); right-click
     a table to copy it as tab- or comma-separated text.</p>
@@ -411,21 +529,67 @@ rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
     <ul>
       <li>nucleotides are <b>coloured exactly like the 3D structure</b>, in any scheme and with custom colours;</li>
       <li><b>hover</b> a nucleotide to highlight it in 3D and in the sequence bar (and the other way round);
-          <b>click</b> selects (Shift adds), <b>double-click</b> centres the 3D view on it;</li>
+          <b>click</b> selects (Shift adds). In 0.7.8, double-click centres the 3D view on that nucleotide.</li>
       <li>when the conformation changes, the drawing <b>morphs with the 3D model</b>: pairs that break fade out in
           the first half, new pairs fade in during the second half and stay <b>orange</b>; pseudoknotted pairs are
           <b>purple</b> arcs;</li>
       <li>buttons move it to another corner and switch between small, medium and large; maximise it from its title
           bar.</li>
     </ul>
+    <h4>Inspect a pair <span class="preview-tag">0.7.9 preview</span></h4>
+    <p>Hover over a paired nucleotide in the 2D inset, sequence bar or 3D view. The tooltip identifies its
+    partner and distinguishes Watson–Crick and G–U wobble pairs. Double-click the nucleotide in the 2D inset
+    to select and zoom to both partners. For an unpaired position you get just that nucleotide. Choose
+    <i>Conformation &rsaquo; Zoom to selection</i> to inspect a larger selection, then press <kbd>R</kbd> to reset.</p>
     <h4>The sequence bar</h4>
     <p>The sequence, numbered and coloured like the structure, with the dot-bracket of the shown conformation
     underneath. Positions whose pairing changed since the previous conformation are <b>underlined</b>. Click,
     Shift+click or drag to select; hover to highlight in 3D and 2D.</p>
     <p>The same 2D drawing appears in transition videos, figure panels and the interactive HTML page.</p>
-    <div class="try"><b>Try it:</b> open the TAR prediction, press <kbd>D</kbd>, then step with <kbd>&rarr;</kbd>.
-    Watch which pairs turn orange and which positions are underlined in the sequence bar.</div>
+    <div class="try"><b>Try it.</b> Open the 29-nt TAR prediction and show the inset with <kbd>D</kbd>.
+    Compare <code>conf_001</code> and <code>conf_005</code>. Watch for orange pairs and underlined positions
+    in the sequence bar. Two consecutive models can have identical pairs even when their 3D shapes differ.</div>
     <p class="ref">Reference: user guide <a href="guide/#5-the-2d-structure-window">§5</a>.</p>
+
+    <h3 id="t-compare">Compare conformations and fit a region <span class="preview-tag">0.7.9 preview</span></h3>
+    <p><b>Do the same base pairs imply the same 3D shape?</b> Use the bundled TAR prediction to test this
+    without computing anything new. The comparison matches sequence positions starting at 1. File residue
+    numbers can start elsewhere.</p>
+    <ol>
+      <li>Open <a href="#t-start">Demo ensembles</a>. Select the 29-nt <b>TAR prediction</b> with ten
+          conformations. The <b>1ANR</b> ensemble with twenty NMR models is for the second exercise.</li>
+      <li>Choose <i>Conformation &rsaquo; Compare conformations and quality</i>. Set <i>Reference A</i>
+          to <code>conf_001</code>. Keep <i>Ensemble B</i> on the same prediction.</li>
+      <li>Enter <code>12-17</code> in <i>Region (1-based)</i>, click <i>Apply</i>, then choose
+          <code>conf_002</code> as <i>Model B</i>. You can also select residues in the viewer before
+          opening the dialog, or combine ranges such as <code>2-6,24-28</code>.</li>
+      <li>In <i>Side by side</i>, drag to rotate both C4′ traces, scroll to zoom and double-click to reset.
+          Choose <i>Superpose</i> to inspect separation. Gold marks selected positions and edited sites.
+          In <i>Morph</i>, move the slider from A to B. This interpolates coordinates without simulating motion.</li>
+      <li>Choose a model number in the table to display it. Click a large displacement or
+          <i>Zoom to region in A</i> to return to the reference in 3D. Reopen the comparison to continue.</li>
+    </ol>
+    <h4>Check your result</h4>
+    <table>
+      <tr><th>Model 1 against model 2</th><th>Approximate result</th><th>How to read it</th></tr>
+      <tr><td>Pair F1</td><td>1.00</td><td>Both models have the same annotated pair set.</td></tr>
+      <tr><td>Global RMSD</td><td>8.95 Å</td><td>All matched C4′ atoms contribute to one least-squares fit.</td></tr>
+      <tr><td>Local RMSD</td><td>2.29 Å</td><td>Positions 12–17 are fitted again on their own.</td></tr>
+      <tr><td>Centroid shift</td><td>4.65 Å</td><td>The centre of the selected region moves this far in the global fit.</td></tr>
+    </table>
+    <p>The lower local RMSD shows that part of the global difference comes from the placement of the region.
+    Inspect <i>Largest shifts in A</i>, including position 18, and try a neighbouring range. A local fit needs
+    at least three shared C4′ atoms. A dash means the value is unavailable.</p>
+    <h4>Compare a prediction with an imported structure</h4>
+    <p>Keep the prediction as A. Change <i>Ensemble B</i> to the TAR NMR ensemble and choose its first model.
+    In the bundled example, pair 6–24 is lost from A to B and global RMSD is about 5.85 Å.
+    Expand <i>Reference stem movements</i> to compare each stem’s centroid shift with its local RMSD.
+    Click its outer-to-inner pair range to select both strands in A. A shortened stem appears as one
+    lost run and one gained run even if the number of stems stays constant. To use an experimental model as the reference,
+    open that ensemble in the viewer first and repeat with the prediction as B.</p>
+    <p>If B is missing from the list, open it as a separate ensemble and check both lengths. Equal length
+    alone does not establish correspondence. Verify the sequence and any missing positions first.
+    <a href="#t-report">Save the report</a> for the exact reference and region used.</p>
 
     <h3 id="t-zrna">Z-RNA: left-handed helices</h3>
     <p>Some GC-rich RNA helices turn into the left-handed <b>Z-form</b> at high salt, with 8-substituted purines or
@@ -504,7 +668,9 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
     <h3 id="t-style">Representations, colours, palettes and surface</h3>
     <ul>
       <li><b>Representations</b> (<kbd>1</kbd>–<kbd>5</kbd>): Cartoon, Cartoon + atoms, Sticks, Ball &amp; stick,
-          Spheres, for the whole RNA or, from the console, for part of it (<code>show sticks, switching</code>).</li>
+          Spheres, for the whole RNA or, from the console, for part of it (<code>show sticks, switching</code>).
+          In the <b>0.7.9 preview</b>, press <kbd>6</kbd> for <i>Backbone tube</i> to hide base slabs.
+          Press <kbd>1</kbd> to restore the cartoon.</li>
       <li><b>Colour schemes</b> (toolbar or <kbd>C</kbd>): Nucleotide, Helices, Structure elements (stem, hairpin loop,
           internal loop, bulge, multibranch loop, pseudoknot, exterior), Base pairing, Pairing frequency, Switching
           residues, Flexibility (RMSF), Displacement from previous, Position, Uniform, and, after the analyses,
@@ -525,6 +691,18 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
           <code>set transparency, 0.5, surface</code>): separate opacity for cartoon, bases, atoms, surface and the
           ensemble overlay, for example a 40 % surface over an opaque cartoon.</li>
     </ul>
+    <h4>Make the same region easy to recognise across views</h4>
+    <ol>
+      <li>Choose <i>Color &rsaquo; Structure elements</i>. Select a short stretch in the sequence bar and press
+          <kbd>L</kbd> until the selected residues show their names and numbers. The other label modes show
+          every tenth residue and the ends, all residues, or none.</li>
+      <li>Choose <i>Color &rsaquo; Palettes and custom colours</i>. Duplicate a palette before editing it.
+          Check the structure and the 2D inset. If a residue keeps its previous colour, check for a custom
+          colour applied to that residue.</li>
+      <li>Choose <i>View &rsaquo; Orthographic</i> to avoid perspective foreshortening.
+          Press <kbd>A</kbd> to rotate, press it again to stop, then press <kbd>R</kbd> to reset.
+          In a complex, toggle <i>View &rsaquo; Bound molecules</i> to see the RNA with and without its neighbours.</li>
+    </ol>
     <p class="ref">Reference: user guide <a href="guide/#13-representations-colours-and-styles">§13</a>.</p>
 
     <!-- ---------------- ANALYSE ---------------- -->
@@ -542,7 +720,7 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
               <b>share of the population</b> among these states (Boltzmann) and the number of models (click to step
               through them). The MFE and the ensemble free energy are shown for reference.</li>
           <li><b>Change the temperature</b> (0–95 °C) to look at thermo-switches, or open <i>Conditions</i> for salt
-              and ligands (<a href="#t-conditions">section 13</a>).</li>
+              and ligands (<a href="#t-conditions">conditions and ligands</a>).</li>
           <li><b>Choose states A and B.</b> RCV evaluates every point mutation (3 × length mutants) and draws a heat
               map of how each shifts the balance (&Delta;&Delta;G): <b>blue favours A, orange favours B</b>,
               saturating at ±4 kcal/mol. Hover a cell for the shift of the A/B equilibrium. The tables list the
@@ -562,6 +740,29 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
     <p class="muted">These are secondary-structure estimates; the 3D model scores are not used, and populations are
     not experimental values. A mutation that turns a pair non-canonical removes that pair from the state.</p>
     <p class="ref">Reference: user guide <a href="guide/#7-switch-analysis-switch-tab">§7</a>.</p>
+
+    <h3 id="t-landscape">Read the 2D energy landscape <span class="preview-tag">0.7.9 preview</span></h3>
+    <ol>
+      <li>Open the TAR prediction, select <i>Switch</i>, then open the conditions link and choose
+          <i>Standard conditions</i>. Click <i>Analyse</i> if prompted. ViennaRNA is required.</li>
+      <li>Match each point to a row by its state label. The origin is the lowest-energy displayed state.
+          The horizontal axis counts pairs present in only one of the two states. The vertical axis shows
+          how far the state lies above that reference in kcal/mol.</li>
+      <li>Hover over a point for its relative energy and share. Click it to show a model. Use the number
+          under <i>Models</i> to step through conformations that share that state.</li>
+    </ol>
+    <div class="try"><b>Check the bundled TAR prediction.</b> With the default settings at 37 °C, the ten models
+    group into two states with eight and two models. The second state differs by three pairs and lies about
+    3.2 kcal/mol higher. Its estimated share is about 0.6%, even though two of the ten models belong to it.</div>
+    <p><b>Share</b> normalises the Boltzmann weights over the displayed states. <b>P ensemble</b> refers to the
+    full 2D ensemble, which can include other structures. Point size shows share. The number of sampled
+    3D models cannot be used to infer their individual populations.</p>
+    <p><b>If there is no plot,</b> check that the table contains at least two distinct states. Modified RNAs
+    use the parent sequence here. Enabling probing in <a href="#t-conditions">Conditions</a> changes the plot
+    to a data-informed estimate. Reset to standard conditions for the example above.</p>
+    <p>For a candidate intermediate or switching time, use <a href="#t-pathway">Pathway</a> to examine routes
+    and barriers between the two states. An energy difference alone gives no switching time. Use the
+    <a href="#t-map">topology map</a> to explore how 3D conformations cluster.</p>
 
     <h3 id="t-pathway">Pathway A &rarr; B</h3>
     <p>The <b>Pathway</b> tab shows <b>how one conformation turns into another</b>. To start, choose A and B in the
@@ -669,16 +870,17 @@ rcv pathway tRNA.rcv --a conf_001 --b conf_005 --scan -o result.json   # command
       <li>optionally, <b>probing data as pseudo-energies</b> (<a href="#t-probing">next section</a>).</li>
     </ul>
     <p><i>Standard conditions</i> resets everything. Conditions are kept per ensemble, saved in <code>.rcv</code>
-    files and used by both the Switch and Pathway tabs, so you can compare, for example, the switching time with and
-    without ligand.</p>
+    files. Temperature, salt and ligand settings affect Switch and Pathway. The probing option adjusts
+    Switch populations. To compare two conditions, record the states and their shares, change one setting,
+    click <i>Apply</i> and compare the same structures by dot-bracket. Restore <i>Standard conditions</i> afterwards.</p>
 <pre><code>conditions 25, 150 mM, theophylline 10 µM
 conditions 37, no ligand
 conditions standard</code></pre>
     <p class="ref">Reference: user guide <a href="guide/#83-conditions-temperature-salt-and-ligands">§8.3</a>.</p>
 
     <h3 id="t-probing">Probing data (SHAPE, DMS)</h3>
-    <p>Chemical probing tells you which nucleotides are unpaired in solution. RCV uses it to check and reweight the
-    ensemble.</p>
+    <p>Chemical probing measures reactivity in solution. RCV uses the profile to check and reweight
+    an open ensemble. To guide a new prediction, see <a href="#t-guided">prediction inputs</a>.</p>
     <ol>
       <li><i>Tools &rsaquo; Load probing data (SHAPE / DMS)&hellip;</i> and choose a file: position and value
           (RNAstructure <code>.shape</code> and most lab formats), ShapeMapper <code>.map</code>, CSV with a
@@ -702,6 +904,11 @@ conditions standard</code></pre>
       <li>Optionally, use the reactivities as <b>pseudo-energies</b> for the 2D-state populations in the Conditions
           dialog (Deigan et al. 2009). These are data-informed estimates, not free energies.</li>
     </ol>
+    <div class="try"><b>Try it on the TAR prediction.</b> Paste the <a href="#t-guided">13-row practice profile</a>
+    into the loading dialog. Select <i>DMS</i>, turn off normalisation for these example values and click
+    <i>Load</i>. In <i>Details</i>, check coverage and switch models. AUC requires usable examples of both
+    paired and unpaired positions. If the result is blank, inspect coverage first. A single model has no
+    ensemble weights to redistribute.</div>
     <p>The profile, the fit and the weights are saved in <code>.rcv</code> files. Console:
     <code>probing file.shape, SHAPE</code> &middot; <code>probing clear</code>. Command line:
     <code>rcv probing x.rcv --data file.shape [--dms]</code>.</p>
@@ -749,7 +956,25 @@ conditions standard</code></pre>
           conformation, and the weights of a maximum-entropy reweighting of the ensemble that fits all datasets
           jointly.</li>
     </ol>
-    <p>Data and fits are saved in <code>.rcv</code> files and described in the methods text.</p>
+    <h4>Try a FRET fit on the TAR prediction</h4>
+    <p>Choose <i>FRET distances</i>, paste these two synthetic observations and click <i>Load</i>.
+    Positions count from 1 in the sequence. The default atom is C4′.</p>
+<pre><code>3 25 20 4
+5 18 E=0.42 R0=54</code></pre>
+    <p>The first row specifies a 20 Å distance with a 4 Å standard deviation. The second gives an efficiency
+    and a Förster radius of 54 Å. In <i>Details &rsaquo; Experimental data</i>, compare <i>FRET χ²</i>
+    across models. Lower values indicate closer agreement under the chosen errors. The example teaches
+    the format and cannot validate the TAR models.</p>
+    <ul>
+      <li><b>SAXS.</b> Supply one <code>q I(q) error</code> row per point. Check the reported q range in Å⁻¹,
+          then inspect the fitted curve alongside χ². A scale and background are fitted.</li>
+      <li><b>Cryo-EM.</b> Choose a map file and check the resolution and contour level. Compare map
+          correlations for the same map and settings. Higher values indicate closer agreement.</li>
+      <li><b>Joint fits.</b> Loading another file of the same type replaces the previous one.
+          Different types are fitted together. SHAPE/DMS reweighting remains separate.</li>
+    </ul>
+    <p>Save the project to retain the results. Keep the original density map outside the project.
+    After restarting RCV, reload the map before refitting.</p>
     <p class="ref">Reference: user guide <a href="guide/#84-probing-data-shape-dms">§8.4</a>.</p>
 
     <h3 id="t-advanced">Advanced analyses</h3>
@@ -775,6 +1000,23 @@ conditions standard</code></pre>
       <li><b>Details &rsaquo; Compare with another ensemble</b> of the same RNA (wild type and mutant, RCV and
           AlphaFold&nbsp;3): the regions that moved, RMSD, TM-score, local agreement and pairing differences.</li>
     </ul>
+    <h4>Screen several substitutions before running 3D predictions</h4>
+    <p>With the TAR prediction open, expand <i>Switch &rsaquo; Variants</i>, enter
+    <code>G3C, A4U, G3C+A4U</code> and choose <i>Analyse</i>. Commas separate candidates.
+    The plus sign combines edits in one candidate. Check any skipped entries against the residue
+    numbers shown in the viewer. Click a result to select the changed site and the position most affected.
+    Choose <i>3D</i> to prepare that candidate on the start page. For a paired 3D comparison or a modified
+    nucleotide, use the <a href="#t-variant">0.7.9 WT and variant workflow</a>.</p>
+    <h4>Inspect a region that changes</h4>
+    <ol>
+      <li>Open <i>Details &rsaquo; Structural motifs</i> and choose <i>Find motifs</i> for the current model.
+          Click a row to locate the motif in 2D and 3D. Inspect candidate non-canonical contacts in sticks view.</li>
+      <li>In <i>Details &rsaquo; Pockets</i>, choose a second model under <i>Compare with</i> and click
+          <i>Find pockets</i>. Select a row and check which residues line the site in each model.</li>
+      <li>To compare the two TAR ensembles in 0.7.8, open <i>Details &rsaquo; Compare with another ensemble</i>,
+          choose the other TAR entry and click <i>Compare</i>. For an independent fit of a selected region,
+          use the <a href="#t-compare">0.7.9 comparison dialog</a>.</li>
+    </ol>
     <p class="ref">Reference: user guide <a href="guide/#86-advanced-analyses-inside-the-tabs-074-075">§8.6</a>.</p>
 
     <h3 id="t-rnpdock">RNA&ndash;protein docking <span class="muted" style="font-size:14px;font-weight:400">(experimental, new in 0.7.8)</span></h3>
@@ -843,7 +1085,7 @@ conditions standard</code></pre>
           of one sequence.</td></tr>
       <tr><td>Descriptors</td><td>Base pairs, pseudoknotted pairs, stacks, radius of gyration, overlaps, C4′ RMSD to
           the first conformation and to the mean.</td></tr>
-      <tr><td>Measurements</td><td>Every distance, angle or dihedral you measure (<a href="#t-measure">section 8</a>).</td></tr>
+      <tr><td>Measurements</td><td>Every distance, angle or dihedral you measure (<a href="#t-measure">measurements</a>).</td></tr>
       <tr><td>Confidence, SHAPE agreement, data weight</td><td>After the confidence model and probing data
           (<a href="#t-confidence">15</a>, <a href="#t-probing">14</a>).</td></tr>
     </table>
@@ -873,6 +1115,19 @@ conditions standard</code></pre>
     and PDF files embed it, so figures look the same on every computer. Interface translations never change figure
     text.</p>
 
+    <h4>Check variation across all models</h4>
+    <ol>
+      <li>Open the TAR NMR ensemble, then <i>Export &rsaquo; Plot studio</i>. Choose <i>Pairwise RMSD matrix</i>.
+          Look for a zero diagonal and groups of similar models. When clustering is on, follow the row labels
+          because the display order can change.</li>
+      <li>Choose <i>RMSD to a reference</i> and set the reference to <i>Shown conformation</i>.
+          Compare the largest deviations with the corresponding row of the matrix.</li>
+      <li>Choose <i>Per-residue flexibility (RMSF)</i> and enable the pairing track. Look at the positions
+          under a peak in the sequence bar. RMSF measures variation in the aligned models.
+          It cannot determine how quickly those residues move.</li>
+      <li>Use <i>Export &rsaquo; Energy table (CSV)</i> for the model metrics or export the plot for a figure.
+          In the 0.7.9 preview, use the <a href="#t-report">quality report</a> for a region fitted independently.</li>
+    </ol>
     <h4>Plot studio</h4>
     <p>Publication plots of the ensemble at journal widths (single column 89 mm, 1.5 column 120 mm, double column
     183 mm, or custom), with font size in points, optional title and axis labels, as PDF/SVG (vector) or PNG/TIFF at
@@ -925,9 +1180,44 @@ conditions standard</code></pre>
     command log as a reproducible recipe. Check it against your protocol before use.</p>
     <p class="ref">Reference: user guide <a href="guide/#14-publication-output">§14</a>.</p>
 
+    <h3 id="t-report">Export a structure quality report <span class="preview-tag">0.7.9 preview</span></h3>
+    <ol>
+      <li>Choose the ensemble to use as A. Select the residues of interest or clear the selection.
+          If you want experimental consistency scores, first load the datasets for the relevant ensemble.</li>
+      <li>Open <i>Export &rsaquo; Structure quality report (JSON)</i>. This opens the
+          <a href="#t-compare">comparison dialog</a>. Choose the reference, ensemble B and region.
+          Click <i>Apply</i> after editing the region. Check that the reference label and sequence are correct.</li>
+      <li>Choose <i>Model table (CSV)</i> for a numeric summary of every model in B. Choose
+          <i>Save report (JSON)</i> for the reference, region, sequences, fits, per-position values and methods.
+          Changing <i>Model B</i> changes the picture. Both exports still include all models in B.</li>
+    </ol>
+    <h4>Read the three layers</h4>
+    <ol>
+      <li><b>Structure quality.</b> Look at global and local RMSD, centroid shift and the C3′ TM-score estimate.
+          The latter uses fixed position matching. A full alignment search can give a different result.
+          Pair F1 measures agreement with A. If A is a prediction, perfect agreement can still be wrong.
+          When neither model has pairs the score is undefined.</li>
+      <li><b>Prediction confidence.</b> Check the source before comparing numbers. The report uses RCV
+          predicted lDDT or imported AlphaFold 3 pLDDT on a 0–100 scale. Inspect the per-nucleotide values
+          in JSON alongside the <a href="#t-confidence">reliability panel</a>.</li>
+      <li><b>Experimental consistency.</b> Check SHAPE or DMS AUC, SAXS or FRET χ² and map correlation where
+          available. Empty fields indicate missing results. Record whether you used the data to guide prediction.</li>
+    </ol>
+    <p><b>Inspect the details.</b> In JSON, find <code>structure_quality</code> for a model.
+    <code>displacement_A</code> follows sequence order after the global fit. <code>shifted_regions</code>
+    groups consecutive positions moving more than 3 Å. <code>reference_stems</code> compares the placement
+    and shape of stems defined in A. The moving local fit uses up to five positions.</p>
+    <p>Heavy-atom overlaps per 1,000 atoms are a clash proxy. Stack counts and hydrogen-bond candidates
+    describe geometry. The 3.5 Å cutoff for annotated canonical and wobble pairs cannot confirm a bond.
+    Model ΔG uses nested 2D pairs. MFE and ensemble free energy are sequence baselines at 37 °C and can
+    repeat across rows. Do not interpret them as independent 3D energies.</p>
+    <div class="try"><b>Check your export.</b> Repeat the <a href="#t-compare">TAR example</a> with model 1 as
+    reference. In the CSV, the self-comparison should have zero RMSD and the second row of data should have
+    global RMSD near 8.95 Å. A blank local RMSD calls for a region with three or more shared C4′ atoms.</div>
+
     <h3 id="t-rcv">The .rcv file</h3>
-    <p>Save with <kbd>Ctrl+S</kbd> (<i>File &rsaquo; Save as .rcv</i>). One <code>.rcv</code> file holds <b>everything
-    about one RNA</b>: all conformations, energies, 2D structures and layouts, validation reports, provenance
+    <p>Save with <kbd>Ctrl+S</kbd> (<i>File &rsaquo; Save as .rcv file</i>). A project holds the following for
+    <b>one RNA</b> when available: all conformations, energies, 2D structures and layouts, validation reports, provenance
     (engine version, parameters, seeds, source-file checksums), conditions, probing data, and your view: camera,
     colours, selections, labels, measurements, annotations, scenes and the command log.</p>
     <ul>
@@ -946,6 +1236,26 @@ rcv extract my_rna.rcv -o pdb/           # back to PDB files (--multi: one multi
     <p>The same tools are in the <b>Tools</b> menu: <i>Convert structures to .rcv&hellip;</i>, <i>Inspect an .rcv
     file&hellip;</i>, <i>Extract conformations as PDB&hellip;</i></p>
     <p class="ref">Reference: user guide <a href="guide/#the-rcv-format-rcv1">the .rcv format</a>.</p>
+
+    <h3 id="t-library">Find and reopen saved projects</h3>
+    <ol>
+      <li>In the viewer, choose <i>File &rsaquo; Project library</i> or press <kbd>Ctrl+L</kbd>.
+          Search by name, sequence, folder or parameter. Filter by <i>Prediction runs</i>, <i>.rcv files</i>
+          or <i>Structures</i>. Sort by <i>Last used</i> to find a recent result.</li>
+      <li>Check the length, model count and path before opening a card. If a result is missing, expand
+          <i>Watched folders</i> and add the folder containing the prediction or project. If the file moved,
+          open it from its new location. Removing a card leaves the original file on disk.</li>
+      <li>After changing the view, adding annotations or loading data, press <kbd>Ctrl+S</kbd> to save a new
+          <code>.rcv</code> file. Reopen that file and check the selected model, annotations and data.</li>
+    </ol>
+    <h4>Archive a comparison <span class="preview-tag">0.7.9 preview</span></h4>
+    <p>A new built-in prediction records the input sequence, settings, versions and elapsed time alongside
+    its results and available model or template provenance. A viewer save includes the most recent 500 edit
+    summaries when available. To inspect an archive, open a copy as ZIP and look for <code>rcv.json</code>,
+    <code>session.json</code> and <code>quality.json</code>. The session is optional.</p>
+    <p>The embedded quality report uses the saved ensemble’s active model and selection. For two RNAs,
+    keep both project files, the <a href="#t-report">separately exported comparison</a> and any
+    <a href="#t-jobs">saved job logs</a> together. A project for one RNA does not include the other RNA.</p>
 
     <h3 id="t-console">Command console</h3>
     <p>Open the console with <kbd>`</kbd> (or the terminal button). Type one command per line, arguments separated
@@ -1042,10 +1352,10 @@ rcv engine predict …                    # the prediction engine itself (rnafol
     <table>
       <tr><th style="width:20%">Group</th><th>Keys</th></tr>
       <tr><td>Tools</td><td><kbd>V</kbd> select &middot; <kbd>G</kbd> pull (or <kbd>Alt</kbd>+drag) &middot; <kbd>B</kbd> paint &middot; <kbd>T</kbd> label &middot; <kbd>M</kbd> measure &middot; <kbd>Delete</kbd> remove the selected label</td></tr>
-      <tr><td>View</td><td><kbd>1</kbd>–<kbd>5</kbd> representation &middot; <kbd>C</kbd> colour scheme &middot; <kbd>U</kbd> surface &middot; <kbd>D</kbd> 2D window &middot; <kbd>`</kbd> console &middot; <kbd>E</kbd> overlay &middot; <kbd>P</kbd> putty &middot; <kbd>L</kbd> labels &middot; <kbd>F</kbd> centre on selection &middot; <kbd>R</kbd> reset &middot; <kbd>A</kbd> auto-rotate &middot; <kbd>S</kbd> snapshot</td></tr>
+      <tr><td>View</td><td><kbd>1</kbd>–<kbd>5</kbd> representation &middot; <kbd>6</kbd> backbone tube (0.7.9 preview) &middot; <kbd>C</kbd> colour scheme &middot; <kbd>U</kbd> surface &middot; <kbd>D</kbd> 2D window &middot; <kbd>`</kbd> console &middot; <kbd>E</kbd> overlay &middot; <kbd>P</kbd> putty &middot; <kbd>L</kbd> labels &middot; <kbd>F</kbd> centre on selection &middot; <kbd>R</kbd> reset &middot; <kbd>A</kbd> auto-rotate &middot; <kbd>S</kbd> snapshot</td></tr>
       <tr><td>Conformations</td><td><kbd>&larr;</kbd>/<kbd>&rarr;</kbd> previous/next &middot; <kbd>Home</kbd>/<kbd>End</kbd> first/last &middot; <kbd>Space</kbd> play</td></tr>
       <tr><td>Edit</td><td><kbd>Ctrl+Z</kbd> undo &middot; <kbd>Ctrl+Y</kbd> redo &middot; <kbd>Ctrl+A</kbd> select all &middot; <kbd>Ctrl+F</kbd> select (console) &middot; <kbd>Esc</kbd> cancel / clear</td></tr>
-      <tr><td>Files</td><td><kbd>Ctrl+N</kbd> new prediction &middot; <kbd>Ctrl+H</kbd> start page &middot; <kbd>Ctrl+O</kbd> open &middot; <kbd>Ctrl+Shift+F</kbd> fetch from the PDB &middot; <kbd>Ctrl+S</kbd> save .rcv &middot; <kbd>Ctrl+Shift+S</kbd> workspace &middot; <kbd>Ctrl+E</kbd> export image</td></tr>
+      <tr><td>Files</td><td><kbd>Ctrl+N</kbd> new prediction &middot; <kbd>Ctrl+H</kbd> start page &middot; <kbd>Ctrl+O</kbd> open &middot; <kbd>Ctrl+L</kbd> project library &middot; <kbd>Ctrl+Shift+F</kbd> fetch from the PDB &middot; <kbd>Ctrl+S</kbd> save .rcv &middot; <kbd>Ctrl+Shift+S</kbd> workspace &middot; <kbd>Ctrl+E</kbd> export image</td></tr>
       <tr><td>Window</td><td><kbd>H</kbd> only the 3D view &middot; <kbd>F11</kbd> full screen &middot; <kbd>Esc</kbd> restore a maximised panel &middot; <kbd>F1</kbd> user guide &middot; <kbd>?</kbd> keyboard and mouse</td></tr>
       <tr><td>Mouse</td><td>drag rotate &middot; right-drag pan &middot; wheel zoom &middot; Ctrl-drag roll &middot; left button = current tool &middot; double-click centre &middot; right-click residue menu</td></tr>
     </table>
