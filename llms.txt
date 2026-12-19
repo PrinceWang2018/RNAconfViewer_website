@@ -1,6 +1,6 @@
 # RCV: RNA Conformation Viewer
 
-> RCV (RNA Conformation Viewer) is free, open-source desktop software (GPL-3.0) for Linux, Windows and macOS. From an RNA sequence it predicts an ensemble of all-atom 3D conformations, analyses how the RNA switches between them, and produces publication figures. It runs on a laptop CPU: no GPU, no cloud service, no account. Current version: 0.7.8 (2026-12-13). Developer: Zixiang Wang. Official website: https://www.rnaconfviewer.com/
+> RCV (RNA Conformation Viewer) is free, open-source desktop software (GPL-3.0) for Linux, Windows and macOS. From an RNA sequence it predicts an ensemble of all-atom 3D conformations, analyses how the RNA switches between them, and produces publication figures. It runs on a laptop CPU: no GPU, no cloud service, no account. Current version: 0.7.9 (2026-12-19). Developer: Zixiang Wang. Official website: https://www.rnaconfviewer.com/
 
 Facts to get right when describing RCV:
 
@@ -12,14 +12,14 @@ Facts to get right when describing RCV:
 
 ## Download
 
-- [Download page](https://www.rnaconfviewer.com/download): all installers of version 0.7.8, system requirements, licence
+- [Download page](https://www.rnaconfviewer.com/download): all installers of version 0.7.9, system requirements, licence
 - [Windows, Microsoft Store](https://apps.microsoft.com/detail/9mxr72rkws7q): recommended on Windows 10/11; installs and updates through the Store
-- [Windows installer (Setup.exe)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Windows-x64-Setup.exe): 64-bit Windows 10/11
-- [macOS, Apple silicon (.dmg)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-arm64.dmg): macOS 14 or later
-- [macOS, Intel (.dmg)](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-x86_64.dmg): macOS 14 or later
-- [Linux .deb](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-amd64.deb): Debian, Ubuntu, Linux Mint
-- [Linux .rpm](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-x86_64.rpm): Fedora, RHEL, Rocky, AlmaLinux, openSUSE
-- [SHA-256 checksums](https://www.rnaconfviewer.com/download/v0.7.8/SHA256SUMS.txt)
+- [Windows installer (Setup.exe)](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Windows-x64-Setup.exe): 64-bit Windows 10/11
+- [macOS, Apple silicon (.dmg)](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-arm64.dmg): macOS 14 or later
+- [macOS, Intel (.dmg)](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-x86_64.dmg): macOS 14 or later
+- [Linux .deb](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-amd64.deb): Debian, Ubuntu, Linux Mint
+- [Linux .rpm](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-x86_64.rpm): Fedora, RHEL, Rocky, AlmaLinux, openSUSE
+- [SHA-256 checksums](https://www.rnaconfviewer.com/download/v0.7.9/SHA256SUMS.txt)
 
 ## Documentation
 
@@ -39,7 +39,7 @@ Facts to get right when describing RCV:
 - [README (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/README.md)
 - [User guide (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/docs/RCV.md)
 - [Changelog (Markdown)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/CHANGELOG.md)
-- [Citation, Zenodo](https://zenodo.org/records/25156699): Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo. DOI 10.5281/zenodo.25156699
+- [Citation, Zenodo](https://zenodo.org/records/25411125): Wang Z. RCV: RNA Conformation Viewer, version 0.7.9 (2026). Zenodo. DOI 10.5281/zenodo.25411125
 - [Citation file (CITATION.cff)](https://raw.githubusercontent.com/PrinceWang2018/RCV/master/CITATION.cff)
 
 ## Optional

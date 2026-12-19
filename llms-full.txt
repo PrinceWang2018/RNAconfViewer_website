@@ -11,13 +11,13 @@ RNA can adopt, shows how it switches between them, and turns the result into pub
 Structure prediction, ensemble and switching analysis and an interactive 3D/2D viewer are in one program that
 runs on a laptop CPU: no GPU, no cloud service, no account.
 
-- Current version: 0.7.8, released 2026-12-13
+- Current version: 0.7.9, released 2026-12-19
 - Platforms: Linux (64-bit), Windows 10/11 (64-bit), macOS 14 or later (Apple silicon and Intel)
 - Licence: GPL-3.0; free of charge, no paid version
 - Developer: Zixiang Wang
 - Website: https://www.rnaconfviewer.com/
 - Source code: https://github.com/PrinceWang2018/RCV
-- Citation: Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo. https://zenodo.org/records/25156699
+- Citation: Wang Z. RCV: RNA Conformation Viewer, version 0.7.9 (2026). Zenodo. https://zenodo.org/records/25411125
 
 Names: "RCV" is short for "RNA Conformation Viewer". Earlier releases were named RNAconfSwitch (0.4) and
 RNAconformer Viewer (0.3); RCV reads their settings, plugins and projects. The source repository on GitHub is
@@ -126,25 +126,25 @@ needs to be installed.
 
 Windows 10/11 (64-bit)
 - Microsoft Store (recommended; signed by Microsoft, updated automatically): https://apps.microsoft.com/detail/9mxr72rkws7q
-- Installer: https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Windows-x64-Setup.exe
+- Installer: https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Windows-x64-Setup.exe
   The Setup.exe is not code-signed yet: if Windows SmartScreen shows a warning, choose "More info", then
   "Run anyway", or use the Store version.
 
 macOS 14 or later
-- Apple silicon: https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-arm64.dmg
-- Intel: https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-x86_64.dmg
+- Apple silicon: https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-arm64.dmg
+- Intel: https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-x86_64.dmg
   Open the disk image and drag RCV to Applications. The first time, right-click RCV and choose Open (or System
   Settings > Privacy & Security > Open Anyway): the app is not yet notarised by Apple.
 
 Linux (64-bit)
-- Debian, Ubuntu, Linux Mint: https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-amd64.deb
+- Debian, Ubuntu, Linux Mint: https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-amd64.deb
 
-      sudo apt install ./RCV-0.7.8-Linux-amd64.deb
+      sudo apt install ./RCV-0.7.9-Linux-amd64.deb
 
-- Fedora, RHEL, Rocky, AlmaLinux, openSUSE: https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-x86_64.rpm
+- Fedora, RHEL, Rocky, AlmaLinux, openSUSE: https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-x86_64.rpm
 
-      sudo dnf install ./RCV-0.7.8-Linux-x86_64.rpm
-      sudo zypper install --allow-unsigned-rpm ./RCV-0.7.8-Linux-x86_64.rpm   # openSUSE
+      sudo dnf install ./RCV-0.7.9-Linux-x86_64.rpm
+      sudo zypper install --allow-unsigned-rpm ./RCV-0.7.9-Linux-x86_64.rpm   # openSUSE
 
   Start RCV from the applications menu or type `rcv` in a terminal.
 
@@ -157,7 +157,7 @@ From source (any system; Python 3.10 or later with numpy and scipy; ViennaRNA fo
     pip install pywebview                   # optional: native window
     rcv --demo                              # opens RCV with the HIV-1 TAR NMR ensemble and two predictions
 
-Checksums: https://www.rnaconfviewer.com/download/v0.7.8/SHA256SUMS.txt
+Checksums: https://www.rnaconfviewer.com/download/v0.7.9/SHA256SUMS.txt
 
 System requirements: 2 processor cores (8 or more recommended; predictions run in parallel), 4 GB of memory
 (16 GB recommended), any GPU with WebGL 2. An internet connection is not required; only the optional "Fetch

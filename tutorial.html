@@ -80,7 +80,7 @@
    "url": "https://www.rnaconfviewer.com/",
    "applicationCategory": "Science",
    "operatingSystem": "Windows 10, Windows 11, macOS 14 or later, Linux (64-bit)",
-   "softwareVersion": "0.7.8",
+   "softwareVersion": "0.7.9",
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -153,13 +153,13 @@
   <code>rcv --demo</code>): the HIV-1 TAR NMR ensemble (PDB 1ANR, 20 models), a prediction of HIV-1 TAR (29 nt) and
   a prediction of yeast tRNA<sup>Phe</sup> (76 nt). You can explore them without running a prediction.</p>
   <div class="tutorial-routes">
-    <p><b>Using the 0.7.8 installers?</b> <a href="#t-start">Open the demo</a>, <a href="#t-2d">follow a pair</a>,
+    <p><b>New to RCV?</b> <a href="#t-start">Open the demo</a>, <a href="#t-2d">follow a pair</a>,
       <a href="#t-switch">compare 2D states</a> and <a href="#t-export">export a figure</a>.
       The <a href="guide/">user guide</a> covers the released version.</p>
-    <p><b>Using the 0.7.9 source preview?</b> Start with the <a href="#t-compare">worked TAR comparison</a>,
+    <p><b>Compare conformations in RCV 0.7.9</b> Start with the <a href="#t-compare">worked TAR comparison</a>,
       <a href="#t-landscape">inspect the landscape</a> and <a href="#t-report">save the evidence</a>.
       For your own sequences, try <a href="#t-variant">WT and variant prediction</a> or
-      <a href="#t-guided">SHAPE/DMS guidance</a>. Features marked <b>0.7.9 preview</b> are absent from the 0.7.8 installers.</p>
+      <a href="#t-guided">SHAPE/DMS guidance</a>.</p>
   </div>
 
   <div class="tut">
@@ -306,9 +306,9 @@
     <a href="guide/#3-prediction-progress-and-batch-results">§3</a>,
     <a href="guide/#31-how-the-rcv-engine-builds-3d-models-073">§3.1</a>.</p>
 
-    <h3 id="t-guided">Guide a prediction with SHAPE or DMS <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-guided">Guide a prediction with SHAPE or DMS <span class="preview-tag">New in 0.7.9</span></h3>
     <p><b>Choose when to use your data.</b> To check an existing model, <a href="#t-probing">load a profile in the viewer</a>.
-    To guide which 2D structures seed a new prediction, attach the file on the start page. The 0.7.9 preview
+    To guide which 2D structures seed a new prediction, attach the file on the start page. RCV 0.7.9
     adds the reagent selector and carries the input profile into the viewer.</p>
     <ol>
       <li>Choose the built-in engine and enter one sequence. For the example, use <i>Fill in the demo sequence</i>
@@ -349,7 +349,7 @@
     RCV uses the consensus supported by covariation as a starting structure. Batch predictions ignore
     single-sequence probing and alignment files.</p>
 
-    <h3 id="t-jobs">Run and recover background jobs <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-jobs">Run and recover background jobs <span class="preview-tag">New in 0.7.9</span></h3>
     <ol>
       <li>Start a <a href="#t-predict">single prediction or batch</a>. On the progress screen choose
           <i>Run in background</i>. Keep RCV open. You can now inspect an existing ensemble or start another run.</li>
@@ -366,7 +366,7 @@
     <p>Jobs and logs last for the current session. After restarting RCV, use the
     <a href="#t-library">project library</a> to reopen saved results.</p>
 
-    <h3 id="t-variant">Predict a wild type and variant <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-variant">Predict a wild type and variant <span class="preview-tag">New in 0.7.9</span></h3>
     <p>Use this workflow to predict two complete 3D ensembles under the same settings. For a faster
     secondary-structure screen of multiple substitutions, use <a href="#t-advanced">Switch &rsaquo; Variants</a>.</p>
     <h4>Try one substitution</h4>
@@ -529,14 +529,14 @@ rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
     <ul>
       <li>nucleotides are <b>coloured exactly like the 3D structure</b>, in any scheme and with custom colours;</li>
       <li><b>hover</b> a nucleotide to highlight it in 3D and in the sequence bar (and the other way round);
-          <b>click</b> selects (Shift adds). In 0.7.8, double-click centres the 3D view on that nucleotide.</li>
+          <b>click</b> selects (Shift adds). Double-click to zoom to the nucleotide and its partner.</li>
       <li>when the conformation changes, the drawing <b>morphs with the 3D model</b>: pairs that break fade out in
           the first half, new pairs fade in during the second half and stay <b>orange</b>; pseudoknotted pairs are
           <b>purple</b> arcs;</li>
       <li>buttons move it to another corner and switch between small, medium and large; maximise it from its title
           bar.</li>
     </ul>
-    <h4>Inspect a pair <span class="preview-tag">0.7.9 preview</span></h4>
+    <h4>Inspect a pair <span class="preview-tag">New in 0.7.9</span></h4>
     <p>Hover over a paired nucleotide in the 2D inset, sequence bar or 3D view. The tooltip identifies its
     partner and distinguishes Watson–Crick and G–U wobble pairs. Double-click the nucleotide in the 2D inset
     to select and zoom to both partners. For an unpaired position you get just that nucleotide. Choose
@@ -551,7 +551,7 @@ rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
     in the sequence bar. Two consecutive models can have identical pairs even when their 3D shapes differ.</div>
     <p class="ref">Reference: user guide <a href="guide/#5-the-2d-structure-window">§5</a>.</p>
 
-    <h3 id="t-compare">Compare conformations and fit a region <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-compare">Compare conformations and fit a region <span class="preview-tag">New in 0.7.9</span></h3>
     <p><b>Do the same base pairs imply the same 3D shape?</b> Use the bundled TAR prediction to test this
     without computing anything new. The comparison matches sequence positions starting at 1. File residue
     numbers can start elsewhere.</p>
@@ -669,7 +669,7 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
     <ul>
       <li><b>Representations</b> (<kbd>1</kbd>–<kbd>5</kbd>): Cartoon, Cartoon + atoms, Sticks, Ball &amp; stick,
           Spheres, for the whole RNA or, from the console, for part of it (<code>show sticks, switching</code>).
-          In the <b>0.7.9 preview</b>, press <kbd>6</kbd> for <i>Backbone tube</i> to hide base slabs.
+          Press <kbd>6</kbd> for <i>Backbone tube</i> to hide base slabs.
           Press <kbd>1</kbd> to restore the cartoon.</li>
       <li><b>Colour schemes</b> (toolbar or <kbd>C</kbd>): Nucleotide, Helices, Structure elements (stem, hairpin loop,
           internal loop, bulge, multibranch loop, pseudoknot, exterior), Base pairing, Pairing frequency, Switching
@@ -741,7 +741,7 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
     not experimental values. A mutation that turns a pair non-canonical removes that pair from the state.</p>
     <p class="ref">Reference: user guide <a href="guide/#7-switch-analysis-switch-tab">§7</a>.</p>
 
-    <h3 id="t-landscape">Read the 2D energy landscape <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-landscape">Read the 2D energy landscape <span class="preview-tag">New in 0.7.9</span></h3>
     <ol>
       <li>Open the TAR prediction, select <i>Switch</i>, then open the conditions link and choose
           <i>Standard conditions</i>. Click <i>Analyse</i> if prompted. ViennaRNA is required.</li>
@@ -1126,7 +1126,7 @@ conditions standard</code></pre>
           under a peak in the sequence bar. RMSF measures variation in the aligned models.
           It cannot determine how quickly those residues move.</li>
       <li>Use <i>Export &rsaquo; Energy table (CSV)</i> for the model metrics or export the plot for a figure.
-          In the 0.7.9 preview, use the <a href="#t-report">quality report</a> for a region fitted independently.</li>
+          Use the <a href="#t-report">quality report</a> for a region fitted independently.</li>
     </ol>
     <h4>Plot studio</h4>
     <p>Publication plots of the ensemble at journal widths (single column 89 mm, 1.5 column 120 mm, double column
@@ -1180,7 +1180,7 @@ conditions standard</code></pre>
     command log as a reproducible recipe. Check it against your protocol before use.</p>
     <p class="ref">Reference: user guide <a href="guide/#14-publication-output">§14</a>.</p>
 
-    <h3 id="t-report">Export a structure quality report <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-report">Export a structure quality report <span class="preview-tag">New in 0.7.9</span></h3>
     <ol>
       <li>Choose the ensemble to use as A. Select the residues of interest or clear the selection.
           If you want experimental consistency scores, first load the datasets for the relevant ensemble.</li>
@@ -1248,7 +1248,7 @@ rcv extract my_rna.rcv -o pdb/           # back to PDB files (--multi: one multi
       <li>After changing the view, adding annotations or loading data, press <kbd>Ctrl+S</kbd> to save a new
           <code>.rcv</code> file. Reopen that file and check the selected model, annotations and data.</li>
     </ol>
-    <h4>Archive a comparison <span class="preview-tag">0.7.9 preview</span></h4>
+    <h4>Archive a comparison <span class="preview-tag">New in 0.7.9</span></h4>
     <p>A new built-in prediction records the input sequence, settings, versions and elapsed time alongside
     its results and available model or template provenance. A viewer save includes the most recent 500 edit
     summaries when available. To inspect an archive, open a copy as ZIP and look for <code>rcv.json</code>,
@@ -1352,7 +1352,7 @@ rcv engine predict …                    # the prediction engine itself (rnafol
     <table>
       <tr><th style="width:20%">Group</th><th>Keys</th></tr>
       <tr><td>Tools</td><td><kbd>V</kbd> select &middot; <kbd>G</kbd> pull (or <kbd>Alt</kbd>+drag) &middot; <kbd>B</kbd> paint &middot; <kbd>T</kbd> label &middot; <kbd>M</kbd> measure &middot; <kbd>Delete</kbd> remove the selected label</td></tr>
-      <tr><td>View</td><td><kbd>1</kbd>–<kbd>5</kbd> representation &middot; <kbd>6</kbd> backbone tube (0.7.9 preview) &middot; <kbd>C</kbd> colour scheme &middot; <kbd>U</kbd> surface &middot; <kbd>D</kbd> 2D window &middot; <kbd>`</kbd> console &middot; <kbd>E</kbd> overlay &middot; <kbd>P</kbd> putty &middot; <kbd>L</kbd> labels &middot; <kbd>F</kbd> centre on selection &middot; <kbd>R</kbd> reset &middot; <kbd>A</kbd> auto-rotate &middot; <kbd>S</kbd> snapshot</td></tr>
+      <tr><td>View</td><td><kbd>1</kbd>–<kbd>5</kbd> representation &middot; <kbd>6</kbd> backbone tube &middot; <kbd>C</kbd> colour scheme &middot; <kbd>U</kbd> surface &middot; <kbd>D</kbd> 2D window &middot; <kbd>`</kbd> console &middot; <kbd>E</kbd> overlay &middot; <kbd>P</kbd> putty &middot; <kbd>L</kbd> labels &middot; <kbd>F</kbd> centre on selection &middot; <kbd>R</kbd> reset &middot; <kbd>A</kbd> auto-rotate &middot; <kbd>S</kbd> snapshot</td></tr>
       <tr><td>Conformations</td><td><kbd>&larr;</kbd>/<kbd>&rarr;</kbd> previous/next &middot; <kbd>Home</kbd>/<kbd>End</kbd> first/last &middot; <kbd>Space</kbd> play</td></tr>
       <tr><td>Edit</td><td><kbd>Ctrl+Z</kbd> undo &middot; <kbd>Ctrl+Y</kbd> redo &middot; <kbd>Ctrl+A</kbd> select all &middot; <kbd>Ctrl+F</kbd> select (console) &middot; <kbd>Esc</kbd> cancel / clear</td></tr>
       <tr><td>Files</td><td><kbd>Ctrl+N</kbd> new prediction &middot; <kbd>Ctrl+H</kbd> start page &middot; <kbd>Ctrl+O</kbd> open &middot; <kbd>Ctrl+L</kbd> project library &middot; <kbd>Ctrl+Shift+F</kbd> fetch from the PDB &middot; <kbd>Ctrl+S</kbd> save .rcv &middot; <kbd>Ctrl+Shift+S</kbd> workspace &middot; <kbd>Ctrl+E</kbd> export image</td></tr>

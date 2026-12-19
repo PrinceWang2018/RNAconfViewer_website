@@ -429,7 +429,7 @@
         Compare predictions with experimental data and export your results.</p>
       <p>RCV (RNA Conformation Viewer) is free and open source. All analysis runs locally on your computer.</p>
       <div class="cta">
-        <a class="btn big" href="#download">Download RCV 0.7.8</a>
+        <a class="btn big" href="#download">Download RCV 0.7.9</a>
         <a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a>
         <a class="btn secondary" href="#tutorial">Get started</a>
         <a class="btn secondary" href="#cite">Cite RCV</a>
@@ -473,8 +473,8 @@
   </div>
 
   <div class="home-preview" id="preview">
-    <h3>What’s coming in RCV 0.7.9</h3>
-    <p>These workflows are in the source preview. The <a href="#download">current installers</a> provide RCV 0.7.8.</p>
+    <h3>New in RCV 0.7.9</h3>
+    <p>Choose a workflow to open its step-by-step tutorial.</p>
     <ul class="preview-links">
       <li><a href="#t-variant">Predict a wild type and variant</a>Run both RNAs with the same settings and inspect the changes in pairing and shape.</li>
       <li><a href="#t-compare">Compare conformations</a>Rotate aligned backbones together, superpose models and measure movement within a selected region.</li>
@@ -554,17 +554,20 @@
     <aside>
       <div class="sidebox">
         <h4>Available installers</h4>
-        <p style="margin:0">RCV 0.7.8 &middot; December 2026<br>
+        <p style="margin:0">RCV 0.7.9 &middot; December 2026<br>
         Linux &middot; Windows &middot; macOS<br>
         <a href="#download">Download</a> &middot; <a href="#releases">What's new</a></p>
       </div>
       <div class="sidebox">
         <h4>Try the TAR demo</h4>
-        <p>Open the <a href="#t-start">bundled ensembles</a> and <a href="#t-2d">follow a base pair</a> from the sequence to the 3D model. The <a href="#t-compare">0.7.9 preview exercise</a> compares two folds with identical pairs.</p>
+        <p>Open the <a href="#t-start">bundled ensembles</a> and <a href="#t-2d">follow a base pair</a> from the sequence to the 3D model. The <a href="#t-compare">comparison exercise</a> compares two folds with identical pairs.</p>
       </div>
       <div class="sidebox updates">
         <h4>News</h4>
         <dl class="news" style="margin:0">
+          <dt>2026-12-19</dt>
+          <dd>RCV 0.7.9 adds <a href="#t-compare">aligned comparisons</a>, WT and variant predictions,
+              a 2D energy landscape and quality reports. <a href="#releases">Release notes</a></dd>
           <dt>2026-12-13</dt>
           <dd>RCV 0.7.8: <b>RNA&ndash;protein docking</b> that keeps helices rigid and lets loops move, a
               <b>reliability index</b> reported for helices and loops apart, and RCV
@@ -609,24 +612,22 @@
   <p>RCV is free and open-source software (GPL-3.0). The installers include Python, the prediction engine,
   ViennaRNA, the demo data and the user guide; nothing else needs to be installed.</p>
 
-  <h3>RCV 0.7.8 <span class="muted" style="font-size:14px;font-weight:400">(December 2026)</span></h3>
-  <p>New in this version: <b>RNA&ndash;protein docking</b> against the conformations of an ensemble, with the
-  helices of the RNA held rigid and its loops re-sampled against the bound protein; the reliability of a model
-  reported for helices and loops apart, on the 0&ndash;100 scale of pLDDT; and a tab name in the right panel is
-  no longer cut off. <a href="#releases">Release notes</a>.</p>
+  <h3>RCV 0.7.9 <span class="muted" style="font-size:14px;font-weight:400">(December 2026)</span></h3>
+  <p>Compare aligned models, predict a wild type and variant together, guide folding with SHAPE or DMS
+  and export a quality report. <a href="#releases">Release notes</a>.</p>
 
   <div class="dl-grid">
     <div class="dl-card">
       <h4>Linux <span class="muted">64-bit</span></h4>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-amd64.deb">.deb</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-amd64.deb">.deb</a>
       Debian, Ubuntu, Linux Mint<br><span class="muted">Ubuntu 20.04, Debian 11 or newer</span></p>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-x86_64.rpm">.rpm</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-x86_64.rpm">.rpm</a>
       Fedora, RHEL, Rocky, AlmaLinux, openSUSE<br><span class="muted">Fedora 32, RHEL 9, openSUSE Leap 15.6 or newer</span></p>
       <p class="muted small">Adds the <code>rcv</code> command and a menu entry. <a href="#install">Install</a></p>
     </div>
     <div class="dl-card">
       <h4>Windows <span class="muted">10/11, 64-bit</span></h4>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Windows-x64-Setup.exe">Setup.exe</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Windows-x64-Setup.exe">Setup.exe</a>
       installer<br><span class="muted">Start-menu entries; <code>.rcv</code> and structure files open with RCV (optional)</span></p>
       <p><a class="store-badge" href="https://apps.microsoft.com/detail/9mxr72rkws7q" title="Get RCV from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="48" alt="Get it from Microsoft"></a><br>
       <span class="muted">Signed by Microsoft, no security prompt, updated automatically.</span></p>
@@ -634,17 +635,17 @@
     </div>
     <div class="dl-card">
       <h4>macOS <span class="muted">14 or later</span></h4>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-arm64.dmg">Apple Silicon</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-arm64.dmg">Apple Silicon</a>
       Macs with an M-series chip</p>
-      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-x86_64.dmg">Intel</a>
+      <p><a class="btn" href="https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-x86_64.dmg">Intel</a>
       Intel-based Macs</p>
       <p class="muted small">Drag RCV to Applications. <a href="#install">Install</a></p>
     </div>
   </div>
 
-  <p class="muted small">Installers are 65&ndash;71&nbsp;MB.
-  <a href="https://www.rnaconfviewer.com/download/v0.7.8/SHA256SUMS.txt">SHA-256 checksums</a> &middot;
-  <a href="https://github.com/PrinceWang2018/RCV/archive/refs/tags/v0.7.8.zip">source code (zip)</a>, Python 3.10 or later, see <a href="#install">Install</a> &middot;
+  <p class="muted small">
+  <a href="https://www.rnaconfviewer.com/download/v0.7.9/SHA256SUMS.txt">SHA-256 checksums</a> &middot;
+  <a href="https://github.com/PrinceWang2018/RCV/archive/refs/tags/v0.7.9.zip">source code (zip)</a>, Python 3.10 or later, see <a href="#install">Install</a> &middot;
   earlier versions on the <a href="https://github.com/PrinceWang2018/RNAconfViewer_website/releases">releases page</a>.
   Earlier releases were named RNAconfSwitch (0.4) and RNAconformer Viewer (0.3); their settings, plugins and
   projects are read by RCV 0.7.</p>
@@ -677,9 +678,9 @@
     <li>Download the <code>.deb</code> (Debian, Ubuntu, Linux Mint) or the <code>.rpm</code> (Fedora, RHEL, Rocky,
         AlmaLinux, openSUSE).</li>
     <li>Install it from the download folder:
-<pre><code>sudo apt install ./RCV-0.7.8-Linux-amd64.deb                 # Debian, Ubuntu, Linux Mint
-sudo dnf install ./RCV-0.7.8-Linux-x86_64.rpm                # Fedora, RHEL, Rocky, AlmaLinux
-sudo zypper install --allow-unsigned-rpm ./RCV-0.7.8-Linux-x86_64.rpm   # openSUSE</code></pre></li>
+<pre><code>sudo apt install ./RCV-0.7.9-Linux-amd64.deb                 # Debian, Ubuntu, Linux Mint
+sudo dnf install ./RCV-0.7.9-Linux-x86_64.rpm                # Fedora, RHEL, Rocky, AlmaLinux
+sudo zypper install --allow-unsigned-rpm ./RCV-0.7.9-Linux-x86_64.rpm   # openSUSE</code></pre></li>
     <li>Start RCV from the applications menu or type <code>rcv</code> in a terminal. Right-click the menu entry
         for <i>RCV with demo ensembles</i> and the <i>RCV User Guide</i>; <code>.rcv</code> files open with RCV, and
         the file manager offers RCV for structure files (<code>.pdb</code>, <code>.cif</code>).</li>
@@ -696,7 +697,7 @@ sudo zypper install --allow-unsigned-rpm ./RCV-0.7.8-Linux-x86_64.rpm   # openSU
       account, keeps it up to date and removes it cleanly; no security prompt appears.</p>
       <p><b>Setup.exe.</b></p>
       <ol>
-        <li>Download <code>RCV-0.7.8-Windows-x64-Setup.exe</code> and run it. Optionally create a desktop
+        <li>Download <code>RCV-0.7.9-Windows-x64-Setup.exe</code> and run it. Optionally create a desktop
             shortcut. <code>.rcv</code> files and structure files (<code>.pdb</code>, <code>.cif</code>,
             <code>.mmcif</code>, <code>.ent</code>) then open with RCV; untick the two boxes under
             <i>File types</i> to leave them with their present program.</li>
@@ -763,13 +764,13 @@ rcv               # opens the start page</code></pre>
   <code>rcv --demo</code>): the HIV-1 TAR NMR ensemble (PDB 1ANR, 20 models), a prediction of HIV-1 TAR (29 nt) and
   a prediction of yeast tRNA<sup>Phe</sup> (76 nt). You can explore them without running a prediction.</p>
   <div class="tutorial-routes">
-    <p><b>Using the 0.7.8 installers?</b> <a href="#t-start">Open the demo</a>, <a href="#t-2d">follow a pair</a>,
+    <p><b>New to RCV?</b> <a href="#t-start">Open the demo</a>, <a href="#t-2d">follow a pair</a>,
       <a href="#t-switch">compare 2D states</a> and <a href="#t-export">export a figure</a>.
       The <a href="guide/">user guide</a> covers the released version.</p>
-    <p><b>Using the 0.7.9 source preview?</b> Start with the <a href="#t-compare">worked TAR comparison</a>,
+    <p><b>Compare conformations in RCV 0.7.9</b> Start with the <a href="#t-compare">worked TAR comparison</a>,
       <a href="#t-landscape">inspect the landscape</a> and <a href="#t-report">save the evidence</a>.
       For your own sequences, try <a href="#t-variant">WT and variant prediction</a> or
-      <a href="#t-guided">SHAPE/DMS guidance</a>. Features marked <b>0.7.9 preview</b> are absent from the 0.7.8 installers.</p>
+      <a href="#t-guided">SHAPE/DMS guidance</a>.</p>
   </div>
 
   <div class="tut">
@@ -916,9 +917,9 @@ rcv               # opens the start page</code></pre>
     <a href="guide/#3-prediction-progress-and-batch-results">§3</a>,
     <a href="guide/#31-how-the-rcv-engine-builds-3d-models-073">§3.1</a>.</p>
 
-    <h3 id="t-guided">Guide a prediction with SHAPE or DMS <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-guided">Guide a prediction with SHAPE or DMS <span class="preview-tag">New in 0.7.9</span></h3>
     <p><b>Choose when to use your data.</b> To check an existing model, <a href="#t-probing">load a profile in the viewer</a>.
-    To guide which 2D structures seed a new prediction, attach the file on the start page. The 0.7.9 preview
+    To guide which 2D structures seed a new prediction, attach the file on the start page. RCV 0.7.9
     adds the reagent selector and carries the input profile into the viewer.</p>
     <ol>
       <li>Choose the built-in engine and enter one sequence. For the example, use <i>Fill in the demo sequence</i>
@@ -959,7 +960,7 @@ rcv               # opens the start page</code></pre>
     RCV uses the consensus supported by covariation as a starting structure. Batch predictions ignore
     single-sequence probing and alignment files.</p>
 
-    <h3 id="t-jobs">Run and recover background jobs <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-jobs">Run and recover background jobs <span class="preview-tag">New in 0.7.9</span></h3>
     <ol>
       <li>Start a <a href="#t-predict">single prediction or batch</a>. On the progress screen choose
           <i>Run in background</i>. Keep RCV open. You can now inspect an existing ensemble or start another run.</li>
@@ -976,7 +977,7 @@ rcv               # opens the start page</code></pre>
     <p>Jobs and logs last for the current session. After restarting RCV, use the
     <a href="#t-library">project library</a> to reopen saved results.</p>
 
-    <h3 id="t-variant">Predict a wild type and variant <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-variant">Predict a wild type and variant <span class="preview-tag">New in 0.7.9</span></h3>
     <p>Use this workflow to predict two complete 3D ensembles under the same settings. For a faster
     secondary-structure screen of multiple substitutions, use <a href="#t-advanced">Switch &rsaquo; Variants</a>.</p>
     <h4>Try one substitution</h4>
@@ -1139,14 +1140,14 @@ rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
     <ul>
       <li>nucleotides are <b>coloured exactly like the 3D structure</b>, in any scheme and with custom colours;</li>
       <li><b>hover</b> a nucleotide to highlight it in 3D and in the sequence bar (and the other way round);
-          <b>click</b> selects (Shift adds). In 0.7.8, double-click centres the 3D view on that nucleotide.</li>
+          <b>click</b> selects (Shift adds). Double-click to zoom to the nucleotide and its partner.</li>
       <li>when the conformation changes, the drawing <b>morphs with the 3D model</b>: pairs that break fade out in
           the first half, new pairs fade in during the second half and stay <b>orange</b>; pseudoknotted pairs are
           <b>purple</b> arcs;</li>
       <li>buttons move it to another corner and switch between small, medium and large; maximise it from its title
           bar.</li>
     </ul>
-    <h4>Inspect a pair <span class="preview-tag">0.7.9 preview</span></h4>
+    <h4>Inspect a pair <span class="preview-tag">New in 0.7.9</span></h4>
     <p>Hover over a paired nucleotide in the 2D inset, sequence bar or 3D view. The tooltip identifies its
     partner and distinguishes Watson–Crick and G–U wobble pairs. Double-click the nucleotide in the 2D inset
     to select and zoom to both partners. For an unpaired position you get just that nucleotide. Choose
@@ -1161,7 +1162,7 @@ rcv a.pdb b.pdb --separate  # every file as its own ensemble</code></pre>
     in the sequence bar. Two consecutive models can have identical pairs even when their 3D shapes differ.</div>
     <p class="ref">Reference: user guide <a href="guide/#5-the-2d-structure-window">§5</a>.</p>
 
-    <h3 id="t-compare">Compare conformations and fit a region <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-compare">Compare conformations and fit a region <span class="preview-tag">New in 0.7.9</span></h3>
     <p><b>Do the same base pairs imply the same 3D shape?</b> Use the bundled TAR prediction to test this
     without computing anything new. The comparison matches sequence positions starting at 1. File residue
     numbers can start elsewhere.</p>
@@ -1279,7 +1280,7 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
     <ul>
       <li><b>Representations</b> (<kbd>1</kbd>–<kbd>5</kbd>): Cartoon, Cartoon + atoms, Sticks, Ball &amp; stick,
           Spheres, for the whole RNA or, from the console, for part of it (<code>show sticks, switching</code>).
-          In the <b>0.7.9 preview</b>, press <kbd>6</kbd> for <i>Backbone tube</i> to hide base slabs.
+          Press <kbd>6</kbd> for <i>Backbone tube</i> to hide base slabs.
           Press <kbd>1</kbd> to restore the cartoon.</li>
       <li><b>Colour schemes</b> (toolbar or <kbd>C</kbd>): Nucleotide, Helices, Structure elements (stem, hairpin loop,
           internal loop, bulge, multibranch loop, pseudoknot, exterior), Base pairing, Pairing frequency, Switching
@@ -1351,7 +1352,7 @@ metric measure.d1                # plot d1 across the ensemble</code></pre>
     not experimental values. A mutation that turns a pair non-canonical removes that pair from the state.</p>
     <p class="ref">Reference: user guide <a href="guide/#7-switch-analysis-switch-tab">§7</a>.</p>
 
-    <h3 id="t-landscape">Read the 2D energy landscape <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-landscape">Read the 2D energy landscape <span class="preview-tag">New in 0.7.9</span></h3>
     <ol>
       <li>Open the TAR prediction, select <i>Switch</i>, then open the conditions link and choose
           <i>Standard conditions</i>. Click <i>Analyse</i> if prompted. ViennaRNA is required.</li>
@@ -1736,7 +1737,7 @@ conditions standard</code></pre>
           under a peak in the sequence bar. RMSF measures variation in the aligned models.
           It cannot determine how quickly those residues move.</li>
       <li>Use <i>Export &rsaquo; Energy table (CSV)</i> for the model metrics or export the plot for a figure.
-          In the 0.7.9 preview, use the <a href="#t-report">quality report</a> for a region fitted independently.</li>
+          Use the <a href="#t-report">quality report</a> for a region fitted independently.</li>
     </ol>
     <h4>Plot studio</h4>
     <p>Publication plots of the ensemble at journal widths (single column 89 mm, 1.5 column 120 mm, double column
@@ -1790,7 +1791,7 @@ conditions standard</code></pre>
     command log as a reproducible recipe. Check it against your protocol before use.</p>
     <p class="ref">Reference: user guide <a href="guide/#14-publication-output">§14</a>.</p>
 
-    <h3 id="t-report">Export a structure quality report <span class="preview-tag">0.7.9 preview</span></h3>
+    <h3 id="t-report">Export a structure quality report <span class="preview-tag">New in 0.7.9</span></h3>
     <ol>
       <li>Choose the ensemble to use as A. Select the residues of interest or clear the selection.
           If you want experimental consistency scores, first load the datasets for the relevant ensemble.</li>
@@ -1858,7 +1859,7 @@ rcv extract my_rna.rcv -o pdb/           # back to PDB files (--multi: one multi
       <li>After changing the view, adding annotations or loading data, press <kbd>Ctrl+S</kbd> to save a new
           <code>.rcv</code> file. Reopen that file and check the selected model, annotations and data.</li>
     </ol>
-    <h4>Archive a comparison <span class="preview-tag">0.7.9 preview</span></h4>
+    <h4>Archive a comparison <span class="preview-tag">New in 0.7.9</span></h4>
     <p>A new built-in prediction records the input sequence, settings, versions and elapsed time alongside
     its results and available model or template provenance. A viewer save includes the most recent 500 edit
     summaries when available. To inspect an archive, open a copy as ZIP and look for <code>rcv.json</code>,
@@ -1962,7 +1963,7 @@ rcv engine predict …                    # the prediction engine itself (rnafol
     <table>
       <tr><th style="width:20%">Group</th><th>Keys</th></tr>
       <tr><td>Tools</td><td><kbd>V</kbd> select &middot; <kbd>G</kbd> pull (or <kbd>Alt</kbd>+drag) &middot; <kbd>B</kbd> paint &middot; <kbd>T</kbd> label &middot; <kbd>M</kbd> measure &middot; <kbd>Delete</kbd> remove the selected label</td></tr>
-      <tr><td>View</td><td><kbd>1</kbd>–<kbd>5</kbd> representation &middot; <kbd>6</kbd> backbone tube (0.7.9 preview) &middot; <kbd>C</kbd> colour scheme &middot; <kbd>U</kbd> surface &middot; <kbd>D</kbd> 2D window &middot; <kbd>`</kbd> console &middot; <kbd>E</kbd> overlay &middot; <kbd>P</kbd> putty &middot; <kbd>L</kbd> labels &middot; <kbd>F</kbd> centre on selection &middot; <kbd>R</kbd> reset &middot; <kbd>A</kbd> auto-rotate &middot; <kbd>S</kbd> snapshot</td></tr>
+      <tr><td>View</td><td><kbd>1</kbd>–<kbd>5</kbd> representation &middot; <kbd>6</kbd> backbone tube &middot; <kbd>C</kbd> colour scheme &middot; <kbd>U</kbd> surface &middot; <kbd>D</kbd> 2D window &middot; <kbd>`</kbd> console &middot; <kbd>E</kbd> overlay &middot; <kbd>P</kbd> putty &middot; <kbd>L</kbd> labels &middot; <kbd>F</kbd> centre on selection &middot; <kbd>R</kbd> reset &middot; <kbd>A</kbd> auto-rotate &middot; <kbd>S</kbd> snapshot</td></tr>
       <tr><td>Conformations</td><td><kbd>&larr;</kbd>/<kbd>&rarr;</kbd> previous/next &middot; <kbd>Home</kbd>/<kbd>End</kbd> first/last &middot; <kbd>Space</kbd> play</td></tr>
       <tr><td>Edit</td><td><kbd>Ctrl+Z</kbd> undo &middot; <kbd>Ctrl+Y</kbd> redo &middot; <kbd>Ctrl+A</kbd> select all &middot; <kbd>Ctrl+F</kbd> select (console) &middot; <kbd>Esc</kbd> cancel / clear</td></tr>
       <tr><td>Files</td><td><kbd>Ctrl+N</kbd> new prediction &middot; <kbd>Ctrl+H</kbd> start page &middot; <kbd>Ctrl+O</kbd> open &middot; <kbd>Ctrl+L</kbd> project library &middot; <kbd>Ctrl+Shift+F</kbd> fetch from the PDB &middot; <kbd>Ctrl+S</kbd> save .rcv &middot; <kbd>Ctrl+Shift+S</kbd> workspace &middot; <kbd>Ctrl+E</kbd> export image</td></tr>
@@ -2281,6 +2282,15 @@ def compute(sequence, residues):
 <!-- ============================== RELEASE NOTES ============================== -->
 <section id="releases" class="page">
   <h2>Release Notes</h2>
+
+  <h3>RCV 0.7.9 &mdash; 19 December 2026</h3>
+  <ul>
+    <li><a href="#t-compare">Compare conformations</a> side by side or superposed. Fit a selected region separately and inspect changes in base pairing and movement.</li>
+    <li><a href="#t-variant">Predict a wild type and variant</a> with shared settings, follow background jobs and save their logs.</li>
+    <li>Use <a href="#t-guided">SHAPE or DMS</a> during folding and review the profile in the viewer.</li>
+    <li>Explore the <a href="#t-landscape">2D energy landscape</a> and export <a href="#t-report">quality, confidence and experimental agreement</a> as CSV or JSON.</li>
+    <li>Press <kbd>6</kbd> for a backbone tube or double-click a nucleotide in 2D to zoom to its pair in 3D. Includes rnafold3d 2.7.1.</li>
+  </ul>
 
   <h3>RCV 0.7.8 &mdash; 13 December 2026</h3>
   <p>RCV holds what a docking program is not given: several conformations of one RNA with the secondary structure
@@ -2860,15 +2870,15 @@ def compute(sequence, residues):
   email address is optional and used only to reply.</p>
 
   <h3 id="cite">How to cite</h3>
-  <p><a href="https://zenodo.org/records/25156699"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.25156699" style="vertical-align:middle"></a></p>
+  <p><a href="https://zenodo.org/records/25411125"><img src="https://zenodo.org/badge/1428242301.svg" alt="DOI: 10.5281/zenodo.25411125" style="vertical-align:middle"></a></p>
   <p>If you use RCV in your work, please cite:</p>
-  <pre><code>Wang Z. RCV: RNA Conformation Viewer, version 0.7.8 (2026). Zenodo.
-https://zenodo.org/records/25156699</code></pre>
+  <pre><code>Wang Z. RCV: RNA Conformation Viewer, version 0.7.9 (2026). Zenodo.
+https://zenodo.org/records/25411125</code></pre>
   <p>
     <a class="btn" href="cite/RCV.bib" download="RCV.bib">Download citation (BibTeX)</a>&nbsp;
     <a class="btn secondary" href="cite/RCV.ris" download="RCV.ris">RIS (EndNote, Zotero, Mendeley)</a>
   </p>
-  <p class="muted">This citation is for RCV 0.7.8 (DOI 10.5281/zenodo.25156699). For another release, open <a href="https://doi.org/10.5281/zenodo.24163503">RCV on Zenodo</a> and select the version you used under <i>Versions</i>.</p>
+  <p class="muted">This citation is for RCV 0.7.9 (DOI 10.5281/zenodo.25411125). For another release, open <a href="https://doi.org/10.5281/zenodo.24163503">RCV on Zenodo</a> and select the version you used under <i>Versions</i>.</p>
   <p>Please also cite ViennaRNA when you use predictions from sequence:<br>
   Lorenz R. et al. ViennaRNA Package 2.0. <i>Algorithms for Molecular Biology</i> 6, 26 (2011).</p>
   <p class="muted">The methods text generated by RCV (<i>Export &rsaquo; Methods text</i>) includes the exact versions and parameters of each run.</p>
